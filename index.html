@@ -10,6 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="presentation.css?v=regional-green-20261028" />
+    <link rel="stylesheet" href="allocations.css?v=20261211" />
   </head>
   <body>
     <svg class="icon-library" aria-hidden="true">
@@ -97,6 +98,48 @@
           </div>
         </div>
       </section>
+      <section class="allocation-comparison" id="allocationComparison" aria-labelledby="allocationTitle">
+        <div class="allocation-heading">
+          <div>
+            <h2 id="allocationTitle">Impacto da inclusão dos novos soldados</h2>
+            <span class="allocation-status" id="allocationStatus" role="status">Aguardando dados de alocação</span>
+            <p class="allocation-reference" id="allocationReference">Base anterior: 10/11/2026</p>
+          </div>
+          <div class="allocation-controls">
+            <label for="allocationBatch">Lote de alocação<select id="allocationBatch" disabled></select></label>
+            <div class="allocation-view" role="group" aria-label="Visualização da necessidade">
+              <button type="button" data-allocation-view="before" aria-pressed="false">Antes</button>
+              <button type="button" data-allocation-view="after" aria-pressed="false">Depois</button>
+              <button type="button" data-allocation-view="compare" aria-pressed="true">Comparar</button>
+            </div>
+          </div>
+        </div>
+        <p class="allocation-message" id="allocationMessage">A necessidade anterior está preservada. Os resultados após a inclusão serão exibidos quando a nova alocação for conferida.</p>
+        <div class="allocation-summary" aria-label="Resumo da comparação">
+          <article><h3>NECESSIDADE ANTERIOR</h3><strong id="allocationBefore">1.644</strong><small>PMs</small></article>
+          <article><h3>NOVOS POLICIAIS RECEBIDOS</h3><strong id="allocationReceived">—</strong><small>PMs confirmados</small></article>
+          <article><h3>NECESSIDADE APÓS ALOCAÇÃO</h3><strong id="allocationAfter">—</strong><small>PMs</small></article>
+          <article><h3>REDUÇÃO DA NECESSIDADE</h3><strong id="allocationPercent">—</strong><small>sobre a base anterior</small></article>
+        </div>
+        <div class="allocation-region-heading">
+          <div><h3>Comparação por região</h3><p>BPMs agrupados pelos CRPMs. Especializadas apresentadas separadamente.</p></div>
+          <div class="allocation-legend" aria-label="Legenda"><span><i aria-hidden="true"></i>Antes</span><span><i aria-hidden="true"></i>Depois</span></div>
+        </div>
+        <div id="allocationRegionRows"></div>
+        <p class="allocation-surplus" id="allocationSurplus" hidden></p>
+        <div class="allocation-footer">
+          <p>A comparação preserva a base anterior e evidencia o efeito dos lotes confirmados em cada unidade.</p>
+          <button class="allocation-unit-toggle" id="allocationUnitToggle" type="button" aria-expanded="false" aria-controls="allocationUnitDetails">Ver por unidade →</button>
+        </div>
+        <div class="allocation-unit-details" id="allocationUnitDetails" hidden>
+          <h3>Comparação por unidade</h3>
+          <div class="allocation-table-scroll" role="region" aria-label="Tabela de necessidade por unidade" tabindex="0">
+            <table><caption>Necessidade em PMs por batalhão e unidade especializada</caption><thead><tr><th scope="col">Unidade</th><th scope="col">Grupo</th><th scope="col">Antes</th><th scope="col">Recebidos</th><th scope="col">Depois</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
+          </div>
+          <p class="allocation-table-summary" id="allocationTableSummary"></p>
+        </div>
+        <noscript><p>Ative o JavaScript para consultar a comparação por região e por unidade.</p></noscript>
+      </section>
     </main>
     <div class="metric-modal" id="metricDetailModal" aria-hidden="true">
       <div class="metric-modal-backdrop" data-modal-close></div>
@@ -112,5 +155,8 @@
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="presentation.js?v=dados-consolidados-20261110"></script>
+    <script src="allocation-data.js?v=20261211"></script>
+    <script src="allocations.js?v=20261211"></script>
   </body>
 </html>
+

@@ -1,0 +1,62 @@
+/* Comparação histórica de alocação — estilos restritos à nova seção. */
+.allocation-comparison { min-width: 0; padding: clamp(20px, 2.4vw, 36px); border: 1px solid #97bfaa; border-radius: 17px; background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(238,248,242,.94)); box-shadow: 0 12px 30px rgba(10,50,35,.08); color: #174b35; }
+.allocation-comparison [hidden] { display: none !important; }
+.allocation-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; }
+.allocation-heading h2 { margin: 0 0 12px; font-size: clamp(22px, 2vw, 31px); letter-spacing: -.035em; line-height: 1.2; }
+.allocation-status { display: inline-block; padding: 7px 11px; border: 1px solid #dbc582; border-radius: 8px; background: #fff3cf; color: #715412; font-size: 11px; font-weight: 750; }
+.allocation-status.is-ready { border-color: #a7d1b9; color: #145c40; background: #d9f0e2; }
+.allocation-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.allocation-controls label { display: grid; gap: 5px; color: #436352; font-size: 11px; font-weight: 700; }
+.allocation-controls select { width: 230px; max-width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #b6d1c2; border-radius: 8px; background: #fff; color: #244d38; font-size: 12px; }
+.allocation-controls select:disabled { opacity: 1; color: #5a6e61; background: #edf3ef; cursor: default; }
+.allocation-view { display: flex; padding: 3px; border: 1px solid #b6d1c2; border-radius: 9px; background: #f9fcfa; }
+.allocation-view button { min-height: 33px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; color: #355d47; font-size: 12px; cursor: pointer; }
+.allocation-view button[aria-pressed="true"] { color: #fff; background: #145c40; box-shadow: 0 3px 8px #145c4020; }
+.allocation-comparison button:focus-visible, .allocation-comparison select:focus-visible { outline: 3px solid #40a776; outline-offset: 3px; }
+.allocation-reference { margin: 10px 0 0; color: #5b7365; font-size: 11px; }
+.allocation-message { max-width: 900px; margin: 10px 0 20px; color: #4b6958; font-size: 12px; line-height: 1.6; }
+.allocation-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.allocation-summary article { min-width: 0; padding: 18px; border: 1px solid #c3dfce; border-radius: 12px; background: linear-gradient(130deg, #dcefe4, #f1f9f4); }
+.allocation-summary h3 { min-height: 30px; margin: 0 0 18px; padding-left: 10px; border-left: 3px solid #50ac70; font-size: 11px; line-height: 1.4; }
+.allocation-summary strong { display: block; font-size: clamp(30px, 3.4vw, 48px); font-variant-numeric: tabular-nums; letter-spacing: -.05em; line-height: 1; }
+.allocation-summary small { display: block; margin-top: 6px; color: #466b55; font-size: 11px; }
+.allocation-region-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #bdd5c7; }
+.allocation-region-heading h3 { margin: 0; font-size: 20px; }
+.allocation-region-heading p { margin: 6px 0; color: #587363; font-size: 11px; line-height: 1.5; }
+.allocation-legend { display: flex; align-items: center; gap: 16px; color: #365842; font-size: 11px; }
+.allocation-legend span { display: flex; align-items: center; gap: 7px; }
+.allocation-legend i { width: 18px; height: 10px; border-radius: 3px; background: #92b28b; }
+.allocation-legend span:last-child i { background: #145c40; }
+.allocation-region { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(230px, 2fr) 140px; align-items: center; gap: 22px; padding: 18px 0; border-bottom: 1px solid #d4e3da; }
+.allocation-region-label strong { display: block; font-size: 12px; }
+.allocation-region-label span { display: block; margin-top: 5px; font-size: 10px; color: #587363; }
+.allocation-bars { display: grid; gap: 7px; }
+.allocation-bar-row { display: grid; grid-template-columns: 42px minmax(0, 1fr) 42px; align-items: center; gap: 9px; font-size: 12px; }
+.allocation-period { color: #607767; font-size: 10px; }
+.allocation-bar-row strong { font-variant-numeric: tabular-nums; }
+.allocation-bar-track { height: 14px; background: #e5eee8; border-radius: 4px; overflow: hidden; }
+.allocation-bar-track.is-pending { border: 1px dashed #c0d4c6; background: transparent; }
+.allocation-bar { display: block; height: 100%; border-radius: 4px; background: #92b28b; }
+.allocation-bar--after { background: #145c40; }
+.allocation-region-received { justify-self: end; padding: 8px 10px; border-radius: 9px; background: #e1efe5; color: #456851; font-size: 10px; font-weight: 700; text-align: center; }
+.allocation-surplus { padding: 12px; border-left: 3px solid #9ba95b; color: #546331; background: #f1f5de; font-size: 12px; line-height: 1.6; }
+.allocation-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; }
+.allocation-footer p { max-width: 690px; margin: 0; color: #587363; font-size: 11px; line-height: 1.6; }
+.allocation-unit-toggle { min-height: 40px; padding: 10px 16px; border: 1px solid #145c40; border-radius: 9px; color: #fff; background: #145c40; cursor: pointer; font-size: 12px; font-weight: 750; }
+.allocation-unit-toggle:hover { background: #0d3c2d; }
+.allocation-unit-details { margin-top: 22px; }
+.allocation-unit-details h3 { font-size: 18px; }
+.allocation-table-scroll { width: 100%; overflow-x: auto; border: 1px solid #bed4c6; border-radius: 10px; }
+.allocation-table-scroll table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12px; }
+.allocation-table-scroll caption { padding: 12px; text-align: left; color: #4c6b56; font-size: 11px; }
+.allocation-table-scroll td, .allocation-table-scroll th { padding: 11px 12px; border-bottom: 1px solid #dfebe3; text-align: right; white-space: nowrap; }
+.allocation-table-scroll th:first-child, .allocation-table-scroll td:nth-child(2), .allocation-table-scroll th:nth-child(2) { text-align: left; }
+.allocation-table-scroll thead { color: #fff; background: #145c40; }
+.allocation-table-scroll tbody th { color: #24543a; }
+.allocation-table-scroll tbody tr:nth-child(even) { background: #f2f8f4; }
+.allocation-table-summary { font-size: 12px; color: #365d43; line-height: 1.6; }
+@media (max-width: 1000px) { .allocation-region { grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) 120px; gap: 14px; } .allocation-controls { width: 100%; } }
+@media (max-width: 720px) { .allocation-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .allocation-summary article { padding: 14px; } .allocation-summary h3 { min-height: 32px; font-size: 10px; } .allocation-region { grid-template-columns: 1fr auto; gap: 12px; } .allocation-bars { grid-column: 1 / -1; grid-row: 2; } .allocation-region-received { grid-column: 2; grid-row: 1; max-width: 115px; } .allocation-comparison { padding: 18px; } .allocation-footer { align-items: stretch; flex-direction: column; } }
+@media (max-width: 420px) { .allocation-controls, .allocation-controls label { width: 100%; } .allocation-controls select { width: 100%; } .allocation-view { width: 100%; } .allocation-view button { flex: 1; padding: 7px; } .allocation-heading h2 { font-size: 22px; } }
+@media print { .allocation-comparison { break-before: page; box-shadow: none; } .allocation-controls, .allocation-unit-toggle { display: none; } .allocation-summary article, .allocation-region { break-inside: avoid; } }
+

@@ -1,0 +1,391 @@
+/* Somente totais por unidade. Nunca incluir nomes, matrículas ou processos individuais. */
+(function (root) {
+  const data = {
+  "schemaVersion": 1,
+  "baseline": {
+    "id": "necessidade-20261110",
+    "referenceDate": "2026-11-10",
+    "totalNeed": 1644,
+    "units": [
+      {
+        "id": "10º BPM",
+        "name": "10º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 41
+      },
+      {
+        "id": "11º BPM",
+        "name": "11º BPM",
+        "kind": "territorial",
+        "region": "norte",
+        "need": 45
+      },
+      {
+        "id": "12º BPM",
+        "name": "12º BPM",
+        "kind": "territorial",
+        "region": "metropolitana",
+        "need": 55
+      },
+      {
+        "id": "13º BPM",
+        "name": "13º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 49
+      },
+      {
+        "id": "14º BPM",
+        "name": "14º BPM",
+        "kind": "territorial",
+        "region": "metropolitana",
+        "need": 55
+      },
+      {
+        "id": "15º BPM",
+        "name": "15º BPM",
+        "kind": "territorial",
+        "region": "metropolitana",
+        "need": 41
+      },
+      {
+        "id": "16º BPM",
+        "name": "16º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 59
+      },
+      {
+        "id": "17º BPM",
+        "name": "17º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 26
+      },
+      {
+        "id": "18º BPM",
+        "name": "18º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 59
+      },
+      {
+        "id": "19º BPM",
+        "name": "19º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 55
+      },
+      {
+        "id": "1º BPM",
+        "name": "1º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 42
+      },
+      {
+        "id": "20º BPM",
+        "name": "20º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 47
+      },
+      {
+        "id": "21º BPM",
+        "name": "21º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 49
+      },
+      {
+        "id": "22º BPM",
+        "name": "22º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 36
+      },
+      {
+        "id": "23º BPM",
+        "name": "23º BPM",
+        "kind": "territorial",
+        "region": "metropolitana",
+        "need": 23
+      },
+      {
+        "id": "24º BPM",
+        "name": "24º BPM",
+        "kind": "territorial",
+        "region": "metropolitana",
+        "need": 36
+      },
+      {
+        "id": "25º BPM",
+        "name": "25º BPM",
+        "kind": "territorial",
+        "region": "metropolitana",
+        "need": 41
+      },
+      {
+        "id": "26º BPM",
+        "name": "26º BPM",
+        "kind": "territorial",
+        "region": "metropolitana",
+        "need": 51
+      },
+      {
+        "id": "27º BPM",
+        "name": "27º BPM",
+        "kind": "territorial",
+        "region": "norte",
+        "need": 24
+      },
+      {
+        "id": "28º BPM",
+        "name": "28º BPM",
+        "kind": "territorial",
+        "region": "norte",
+        "need": 63
+      },
+      {
+        "id": "29º BPM",
+        "name": "29º BPM",
+        "kind": "territorial",
+        "region": "norte",
+        "need": 38
+      },
+      {
+        "id": "2º BPM",
+        "name": "2º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 45
+      },
+      {
+        "id": "30º BPM",
+        "name": "30º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 37
+      },
+      {
+        "id": "31º BPM",
+        "name": "31º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 51
+      },
+      {
+        "id": "32º BPM",
+        "name": "32º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 44
+      },
+      {
+        "id": "33º BPM",
+        "name": "33º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 71
+      },
+      {
+        "id": "34º BPM",
+        "name": "34º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 35
+      },
+      {
+        "id": "3º BPM",
+        "name": "3º BPM",
+        "kind": "territorial",
+        "region": "norte",
+        "need": 57
+      },
+      {
+        "id": "4º BPM",
+        "name": "4º BPM",
+        "kind": "territorial",
+        "region": "norte",
+        "need": 36
+      },
+      {
+        "id": "5º BPM",
+        "name": "5º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 19
+      },
+      {
+        "id": "6º BPM",
+        "name": "6º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 33
+      },
+      {
+        "id": "7º BPM",
+        "name": "7º BPM",
+        "kind": "territorial",
+        "region": "norte",
+        "need": 32
+      },
+      {
+        "id": "8º BPM",
+        "name": "8º BPM",
+        "kind": "territorial",
+        "region": "capital",
+        "need": 41
+      },
+      {
+        "id": "9º BPM",
+        "name": "9º BPM",
+        "kind": "territorial",
+        "region": "sul",
+        "need": 35
+      },
+      {
+        "id": "BPGEP",
+        "name": "BPGEP",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 0
+      },
+      {
+        "id": "RAIO - 1º BPM",
+        "name": "RAIO - 1º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 8
+      },
+      {
+        "id": "RAIO - 2º BPM",
+        "name": "RAIO - 2º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 12
+      },
+      {
+        "id": "RAIO - 3º BPM",
+        "name": "RAIO - 3º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 3
+      },
+      {
+        "id": "RAIO - 4º BPM",
+        "name": "RAIO - 4º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 11
+      },
+      {
+        "id": "RAIO - 5º BPM",
+        "name": "RAIO - 5º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 13
+      },
+      {
+        "id": "RAIO - 6º BPM",
+        "name": "RAIO - 6º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 0
+      },
+      {
+        "id": "RAIO - 7º BPM",
+        "name": "RAIO - 7º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 1
+      },
+      {
+        "id": "RAIO - 8º BPM",
+        "name": "RAIO - 8º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 1
+      },
+      {
+        "id": "RAIO - 9º BPM",
+        "name": "RAIO - 9º BPM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 0
+      },
+      {
+        "id": "BEPI",
+        "name": "BEPI",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 2
+      },
+      {
+        "id": "BOPE",
+        "name": "BOPE",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 0
+      },
+      {
+        "id": "BPCHOQUE",
+        "name": "BPCHOQUE",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 0
+      },
+      {
+        "id": "BPMA",
+        "name": "BPMA",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 30
+      },
+      {
+        "id": "BPRE",
+        "name": "BPRE",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 6
+      },
+      {
+        "id": "BPTUR",
+        "name": "BPTUR",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 26
+      },
+      {
+        "id": "COTAM",
+        "name": "COTAM",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 16
+      },
+      {
+        "id": "COPAC",
+        "name": "COPAC",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 28
+      },
+      {
+        "id": "RPMONT",
+        "name": "RPMONT",
+        "kind": "specialized",
+        "region": "specialized",
+        "need": 16
+      }
+    ]
+  },
+  "batches": []
+};
+  function freeze(value) {
+    if (value && typeof value === "object") { Object.values(value).forEach(freeze); Object.freeze(value); }
+    return value;
+  }
+  if (typeof module === "object" && module.exports) module.exports = freeze(data);
+  else root.PERSONNEL_ALLOCATION_DATA = freeze(data);
+})(globalThis);

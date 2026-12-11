@@ -124,12 +124,7 @@ assert(html.includes('metric-before-reference'));
 assert(html.includes('<strong>1.644 PMs</strong>'));
 const mainCard = html.match(/data-detail="battalions"[\s\S]*?<div class="metric-main"><strong>([\d.]+)<\/strong>/);
 assert.equal(Number(mainCard[1].replaceAll('.', '')), actual.after);
-assert(html.includes('Acima da base'));
-assert(html.includes('Distribuição da necessidade'));
-assert(html.includes('role="tablist"'));
-assert(!html.includes('class="allocation-summary"'));
-assert(!html.includes('dashboard-ticker-track'));
-assert.equal((html.match(/role="tabpanel"/g)||[]).length,3);
-assert(html.includes('Como foi calculado'));
+assert(html.includes('Acima da necessidade-base'));
+assert(html.includes('REDUÇÃO PROJETADA'));
 console.log('Validated frozen baseline, 53 units, territorial regions and specialized subtotal, pending state, cumulative confirmed lots, planned lots, zero allocations, surplus isolation and invalid inputs.');
 

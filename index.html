@@ -10,8 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="presentation.css?v=regional-green-20261028" />
-    <link rel="stylesheet" href="allocations.css?v=clean-20261211" />
-    <link rel="stylesheet" href="clean-layout.css?v=clean-20261211" />
+    <link rel="stylesheet" href="allocations.css?v=restaurado-20261211" />
   </head>
   <body>
     <svg class="icon-library" aria-hidden="true">
@@ -35,12 +34,12 @@
         <div class="header-title">
           <span>Comando-Geral</span>
           <h1>Gestão de Pessoal e Expansão</h1>
-          
+          <p>Indicadores estratégicos consolidados · 2025–2026</p>
         </div>
         <div class="header-status">
-          <time class="header-updated" datetime="2026-12-11" aria-label="Atualizado em 11 de dezembro de 2026">11/12/2026</time>
+          <div class="date-block"><span id="currentDate">—</span><strong id="currentTime">--:--</strong></div>
           <a class="situational-map-button" href="mapa/" target="_blank" rel="noopener" aria-label="Abrir a análise situacional no mapa em uma nova aba">
-            <svg aria-hidden="true"><use href="#icon-map"></use></svg><span>Análise situacional</span>
+            <svg aria-hidden="true"><use href="#icon-map"></use></svg><span>ANÁLISE SITUACIONAL</span>
           </a>
           <button class="screen-button" id="fullscreenButton" type="button" title="Exibir em tela cheia">
             <svg><use href="#icon-screen"></use></svg><span>Tela cheia</span>
@@ -48,96 +47,111 @@
         </div>
       </header>
 
+      <section class="context-strip" aria-label="Contexto da apresentação">
+        <div class="context-heading"><i></i><div><strong>Panorama executivo integrado</strong><span>Os quatro cards consolidam os indicadores estratégicos e os projetos de expansão</span></div></div>
+        <div class="context-filters">
+          <div class="context-item"><svg><use href="#icon-calendar"></use></svg><span>Referência</span><strong>2025–2026</strong></div>
+          <div class="context-item"><svg><use href="#icon-location"></use></svg><span>Última atualização</span><strong>11/12/2026</strong></div>
+        </div>
+        <div class="online-status"><i></i><span>4 indicadores consolidados</span></div>
+      </section>
+
       <section class="metrics" aria-label="Indicadores principais">
         <article class="metric-card metric-card--green metric-card--interactive" data-detail="exits" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar os 1.218 registros consolidados no estudo de perda de efetivo">
-          <div class="metric-top"><span>Perda de efetivo</span><div class="metric-icon metric-icon--exits"><img src="assets/icone-saidas-efetivo.jpeg" alt="Carteira de identidade funcional da Polícia Militar do Ceará"></div></div>
+          <div class="metric-top"><span>PERDA DE EFETIVO</span><div class="metric-icon metric-icon--exits"><img src="assets/icone-saidas-efetivo.jpeg" alt="Carteira de identidade funcional da Polícia Militar do Ceará"></div></div>
           <div class="metric-main"><strong>1.218</strong><small>registros considerados</small></div>
           <div class="metric-foot"><i></i><span>Dados consolidados de 2025–2026</span></div>
-          <span class="metric-detail-hint" aria-hidden="true">›</span>
+          <span class="metric-detail-hint">Detalhar <b>→</b></span>
         </article>
         <article class="metric-card metric-card--gold metric-card--interactive" data-detail="pog" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar o Projeto de Efetivo 2027 a 2030, total consolidado de 1.986 policiais necessários">
-          <div class="metric-top"><span>Projeto 2027–2030</span><div class="metric-icon metric-icon--picture"><img src="assets/icone-deficit-efetivo.png" alt="Ícone do projeto de efetivo"></div></div>
-          <div class="metric-main"><strong>1.986</strong><small>PMs projetados</small></div>
+          <div class="metric-top"><span>PROJETO DE EFETIVO 2027–2030</span><div class="metric-icon metric-icon--picture"><img src="assets/icone-deficit-efetivo.png" alt="Ícone do projeto de efetivo"></div></div>
+          <div class="metric-main"><strong>1.986</strong><small>policiais necessários</small></div>
           <div class="metric-foot"><i></i><span>Soma consolidada dos três eixos estratégicos</span></div>
-          <span class="metric-detail-hint" aria-hidden="true">›</span>
+          <span class="metric-detail-hint">Detalhar <b>→</b></span>
         </article>
         <article class="metric-card metric-card--olive metric-card--interactive" data-detail="restructuring" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar os 410 policiais necessários à transição do Decreto 34.820 de 2022 para o Decreto 36.491 de 2025">
-          <div class="metric-top"><span>Reestruturação</span><div class="metric-icon metric-icon--restructuring"><img src="assets/icone-reestruturacao-batalhoes.jpeg" alt="Símbolo da reestruturação dos batalhões do interior e do litoral"></div></div>
-          <div class="metric-main"><strong>410</strong><small>PMs no estudo</small></div>
+          <div class="metric-top"><span>Reestruturação dos batalhões do interior e do litoral</span><div class="metric-icon metric-icon--restructuring"><img src="assets/icone-reestruturacao-batalhoes.jpeg" alt="Símbolo da reestruturação dos batalhões do interior e do litoral"></div></div>
+          <div class="metric-main"><strong>410</strong><small>policiais necessários - Dec.: 34.820/2022 para o Dec.: 36.491/2025</small></div>
           <div class="metric-foot"><i></i><span>Reforço para os 9 batalhões analisados</span></div>
-          <span class="metric-detail-hint" aria-hidden="true">›</span>
+          <span class="metric-detail-hint">Detalhar <b>→</b></span>
         </article>
-        <article class="metric-card metric-card--forest metric-card--interactive" data-detail="battalions" data-allocation-summary data-compact tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar a necessidade projetada de 489 PMs após a classificação, com referência anterior de 1.644 PMs">
-          <div class="metric-top"><span>Necessidade projetada</span><div class="metric-icon"><svg><use href="#icon-users"></use></svg></div></div>
-          <div class="metric-main"><strong>489</strong><small>PMs</small></div>
-          <p class="metric-before-reference"><span>Antes:</span><strong>1.644 PMs</strong></p>
-          <p class="metric-change-reference allocation-change allocation-change--gain" title="Redução projetada de 1.155 PMs na necessidade">−70,3%</p>
+        <article class="metric-card metric-card--forest metric-card--interactive" data-detail="battalions" data-allocation-summary tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar a necessidade projetada de 489 PMs após a classificação, com referência anterior de 1.644 PMs">
+          <div class="metric-top"><span>BATALHÕES - Análise situacional de Efetivo</span><div class="metric-icon"><svg><use href="#icon-users"></use></svg></div></div>
+          <div class="metric-main"><strong>489</strong><small>PMs · necessidade projetada após classificação</small></div>
+          <p class="metric-before-reference"><span>ANTES</span><strong>1.644 PMs</strong></p>
+          <p class="metric-change-reference allocation-change allocation-change--gain">−1.155 PMs de necessidade · −70,3%</p>
           <div class="metric-foot"><i></i><span>316 BPMs + 173 especializadas · apresentação a confirmar</span></div>
-          <span class="metric-detail-hint" aria-hidden="true">›</span>
+          <span class="metric-detail-hint">Detalhar <b>→</b></span>
         </article>
       </section>
-      <section class="dashboard-ticker" id="dashboardTicker" aria-label="Efetivo territorial de referência, base anterior">
-        <strong class="reference-strip-heading">Efetivo de referência <small>base anterior</small></strong>
-        <div class="dashboard-ticker-group">
-          <span>CAPITAL (1º E 5º CRPM) <strong>3.683 PMs</strong></span>
-          <span>METROPOLITANA (2º E 6º CRPM) <strong>2.121 PMs</strong></span>
-          <span>NORTE (3º E 7º CRPM) <strong>1.996 PMs</strong></span>
-          <span>SUL (4º E 8º CRPM) <strong>2.441 PMs</strong></span>
+      <section class="dashboard-ticker" id="dashboardTicker" aria-label="Efetivo territorial por região" tabindex="0">
+        <div class="dashboard-ticker-track">
+          <div class="dashboard-ticker-group">
+            <span>CAPITAL (1º E 5º CRPM) <strong>3.683 PMs</strong></span>
+            <span>METROPOLITANA (2º E 6º CRPM) <strong>2.121 PMs</strong></span>
+            <span>NORTE (3º E 7º CRPM) <strong>1.996 PMs</strong></span>
+            <span>SUL (4º E 8º CRPM) <strong>2.441 PMs</strong></span>
+          </div>
+          <div class="dashboard-ticker-group" aria-hidden="true">
+            <span>CAPITAL (1º E 5º CRPM) <strong>3.683 PMs</strong></span>
+            <span>METROPOLITANA (2º E 6º CRPM) <strong>2.121 PMs</strong></span>
+            <span>NORTE (3º E 7º CRPM) <strong>1.996 PMs</strong></span>
+            <span>SUL (4º E 8º CRPM) <strong>2.441 PMs</strong></span>
+          </div>
         </div>
       </section>
       <section class="allocation-comparison" id="allocationComparison" aria-labelledby="allocationTitle">
         <div class="allocation-heading">
-          <div><h2 id="allocationTitle">Distribuição da necessidade</h2><p class="allocation-source" id="allocationSource">Lote: 1.491 classificados · BCG 224 · 04/12/2026</p></div>
-          <span class="allocation-status" id="allocationStatus" role="status">Projeção · apresentação a confirmar</span>
-        </div>
-        <div class="allocation-toolbar">
-          <div class="allocation-tabs" role="tablist" aria-label="Detalhamento da necessidade">
-            <button type="button" id="allocationTab-regions" role="tab" data-allocation-tab="regions" aria-selected="true" aria-controls="allocationPanel-regions">Por região</button>
-            <button type="button" id="allocationTab-crpms" role="tab" data-allocation-tab="crpms" aria-selected="false" aria-controls="allocationPanel-crpms" tabindex="-1">Por CRPM</button>
-            <button type="button" id="allocationTab-units" role="tab" data-allocation-tab="units" aria-selected="false" aria-controls="allocationPanel-units" tabindex="-1">Por batalhão</button>
+          <div>
+            <h2 id="allocationTitle">Impacto da classificação dos novos policiais</h2>
+            <span class="allocation-status" id="allocationStatus" role="status">Aguardando dados de alocação</span>
+            <p class="allocation-reference" id="allocationReference">Base anterior: 10/11/2026</p>
           </div>
-          <div class="allocation-legend" id="allocationChartLegend" aria-label="Legenda"><span><i aria-hidden="true"></i>Antes</span><span><i aria-hidden="true"></i>Projetado</span></div>
+          <div class="allocation-controls">
+            <label for="allocationBatch">Lote de alocação<select id="allocationBatch" disabled></select></label>
+            <div class="allocation-view" role="group" aria-label="Visualização da necessidade">
+              <button type="button" data-allocation-view="before" aria-pressed="false">Antes</button>
+              <button type="button" data-allocation-view="after" aria-pressed="false">Depois</button>
+              <button type="button" data-allocation-view="compare" aria-pressed="true">Comparar</button>
+            </div>
+          </div>
         </div>
-        <div id="allocationPanel-regions" role="tabpanel" aria-labelledby="allocationTab-regions" tabindex="0">
-          <div id="allocationRegionRows"></div>
+        <p class="allocation-message" id="allocationMessage">A necessidade anterior está preservada. Os resultados após a inclusão serão exibidos quando a nova alocação for conferida.</p>
+        <div class="allocation-summary" aria-label="Resumo da comparação">
+          <article><h3>NECESSIDADE ANTERIOR</h3><strong id="allocationBefore">1.644</strong><small>PMs</small></article>
+          <article><h3>POLICIAIS CLASSIFICADOS NO LOTE</h3><strong id="allocationReceived">—</strong><small>classificações registradas</small></article>
+          <article><h3>NECESSIDADE PROJETADA APÓS CLASSIFICAÇÃO</h3><strong id="allocationAfter">—</strong><small>PMs</small></article>
+          <article><h3>REDUÇÃO PROJETADA DA NECESSIDADE</h3><strong id="allocationPercent">—</strong><small>sobre a base anterior</small></article>
         </div>
-        <div id="allocationPanel-crpms" role="tabpanel" aria-labelledby="allocationTab-crpms" tabindex="0" hidden>
+        <div class="allocation-region-heading">
+          <div><h3>Comparação por região</h3><p>BPMs agrupados pelos CRPMs. Especializadas apresentadas separadamente.</p></div>
+          <div class="allocation-legend" aria-label="Legenda"><span><i aria-hidden="true"></i>Antes</span><span><i aria-hidden="true"></i>Depois</span></div>
+        </div>
+        <div id="allocationRegionRows"></div>
+        <div class="personnel-color-legend" aria-label="Cores das variações">
+          <span class="allocation-change allocation-change--gain">+ efetivo / − necessidade</span>
+          <span class="allocation-change allocation-change--loss">− efetivo / + necessidade</span>
+          <span class="allocation-change allocation-change--neutral">Sem alteração</span>
+        </div>
+        <p class="allocation-surplus" id="allocationSurplus" hidden></p>
+        <details class="allocation-crpm-details">
+          <summary>Ver comparação por CRPM</summary>
           <div class="allocation-table-scroll" role="region" aria-label="Comparação da necessidade por CRPM" tabindex="0">
-            <table><caption>BPMs territoriais · valores em PMs · abatimento por batalhão</caption><thead><tr><th scope="col">CRPM</th><th scope="col">Antes</th><th scope="col">Classificados</th><th scope="col">Atendida</th><th scope="col">Projetada</th><th scope="col">Variação</th><th scope="col">Acima da base</th></tr></thead><tbody id="allocationCrpmRows"></tbody></table>
+            <table><caption>BPMs territoriais, com abatimento em cada batalhão e sem compensação entre unidades</caption><thead><tr><th scope="col">CRPM</th><th scope="col">Antes</th><th scope="col">Classificados/alocados</th><th scope="col">Necessidade atendida</th><th scope="col">Depois projetado</th><th scope="col">Variação da necessidade</th><th scope="col">Acima da necessidade-base</th></tr></thead><tbody id="allocationCrpmRows"></tbody></table>
           </div>
-          <p class="allocation-table-summary" id="allocationCrpmSummary"></p>
+        </details>
+        <div class="allocation-footer">
+          <p>Base preservada de 10/11/2026. O cenário isola o lote de classificação e mantém as demais movimentações fora do cálculo.</p>
+          <button class="allocation-unit-toggle" id="allocationUnitToggle" type="button" aria-expanded="false" aria-controls="allocationUnitDetails">Ver por unidade →</button>
         </div>
-        <div id="allocationPanel-units" role="tabpanel" aria-labelledby="allocationTab-units" tabindex="0" hidden>
-          <div class="allocation-table-scroll" role="region" aria-label="Tabela de necessidade por batalhão e especializada" tabindex="0">
-            <table><caption>Batalhões e especializadas · valores em PMs</caption><thead><tr><th scope="col">Unidade</th><th scope="col">CRPM / Grupo</th><th scope="col">Antes</th><th scope="col">Classificados</th><th scope="col">Projetada</th><th scope="col">Variação</th><th scope="col">Acima da base</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
+        <div class="allocation-unit-details" id="allocationUnitDetails" hidden>
+          <h3>Comparação por unidade</h3>
+          <div class="allocation-table-scroll" role="region" aria-label="Tabela de necessidade por unidade" tabindex="0">
+            <table><caption>Necessidade em PMs por batalhão e unidade especializada</caption><thead><tr><th scope="col">Unidade</th><th scope="col">CRPM / Grupo</th><th scope="col">Antes</th><th scope="col">Classificados/alocados</th><th scope="col">Depois projetado</th><th scope="col">Variação da necessidade</th><th scope="col">Acima da necessidade-base</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
           </div>
           <p class="allocation-table-summary" id="allocationTableSummary"></p>
         </div>
-        <details class="allocation-disclosure">
-          <summary>Como foi calculado</summary>
-          <div class="allocation-disclosure-body">
-            <p class="allocation-message" id="allocationMessage">A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.</p>
-            <p>Para cada unidade: necessidade projetada = máximo entre zero e necessidade anterior menos classificados. O excedente de um batalhão não compensa automaticamente a necessidade de outro.</p>
-            <p class="allocation-surplus" id="allocationSurplus" hidden></p>
-            <p>As especializadas permanecem com 173 PMs de necessidade, em grupo separado. Zero significa cobertura da necessidade-base deste estudo.</p>
-            <div class="personnel-color-legend" aria-label="Cores das variações">
-              <span class="allocation-change allocation-change--gain">+ efetivo / − necessidade</span>
-              <span class="allocation-change allocation-change--loss">− efetivo / + necessidade</span>
-              <span class="allocation-change allocation-change--neutral">Sem alteração</span>
-            </div>
-          </div>
-        </details>
-        <details class="allocation-disclosure">
-          <summary>Fontes e atualização</summary>
-          <div class="allocation-disclosure-body">
-            <p class="allocation-reference" id="allocationReference">Base anterior: 10/11/2026</p>
-            <label class="allocation-batch-label" for="allocationBatch">Lote de classificação<select id="allocationBatch" disabled></select></label>
-            <p>Classificação registrada em 04/12/2026, BCG 224, Nota 1378, origem COGEIC/CAL. Foram conferidos 1.491 registros distintos e publicados somente quantitativos por unidade.</p>
-            <p>O lote é descontado uma única vez da necessidade-base. Ele não foi somado ao relatório de ativos de dezembro. Os outros estudos e o efetivo de referência permanecem preservados.</p>
-            <p>Última atualização do painel: 11/12/2026.</p>
-          </div>
-        </details>
-        <noscript><p>Ative o JavaScript para consultar as comparações por região, CRPM e batalhão.</p></noscript>
+        <noscript><p>Ative o JavaScript para consultar a comparação por região e por unidade.</p></noscript>
       </section>
     </main>
     <div class="metric-modal" id="metricDetailModal" aria-hidden="true">
@@ -153,9 +167,9 @@
       </section>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="presentation.js?v=clean-20261211"></script>
+    <script src="presentation.js?v=restaurado-20261211"></script>
     <script src="allocation-data.js?v=classificacao-20261211"></script>
-    <script src="allocations.js?v=clean-20261211"></script>
+    <script src="allocations.js?v=restaurado-20261211"></script>
   </body>
 </html>
 

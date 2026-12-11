@@ -5,7 +5,6 @@ const toast = document.querySelector('#toast');
 let toastTimer;
 
 function updateDateTime() {
-  if (!dateElement || !timeElement) return;
   const now = new Date();
   dateElement.textContent = now.toLocaleDateString('pt-BR', {
     weekday: 'long',

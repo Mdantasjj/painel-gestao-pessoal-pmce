@@ -14,7 +14,7 @@ Conciliação: 1.471 PMs de necessidade territorial anterior; 1.491 classificado
 
 CRPMs (antes / classificados / depois): 1º 233/372/0; 2º 129/197/0; 3º 176/152/27; 4º 285/134/151; 5º 191/284/0; 6º 173/206/0; 7º 119/88/31; 8º 165/58/107.
 
-O card situacional superior passa a identificar expressamente os 1.644 como necessidade-base anterior à classificação. Os quatro estudos originais e o ticker de efetivo não são recalculados por esta projeção.
+O card situacional superior destaca 489 PMs de necessidade projetada, com 1.644 PMs identificados como ANTES e composição 316 BPMs + 173 especializadas. O valor é derivado do mesmo cálculo da seção de comparação. O detalhamento abre com a projeção e identifica os quadros históricos como referência anterior. A base de cálculo de 1.644, os demais estudos e o ticker não são alterados.
 
 ## Base preservada
 
@@ -59,3 +59,11 @@ node tests/validate_allocation_comparison.js
 
 Conferir visualmente as opções Antes, Depois e Comparar, a tabela por unidade e a versão para celular. Após atualizar a base de alocação, incrementar a versão do recurso no `index.html` para evitar cache antigo. Os documentos de antes e depois das atualizações anteriores continuam fora desta funcionalidade.
 
+
+## Organização visual compacta — 11/12/2026
+
+Aplicada a prévia aprovada: cabeçalho compacto, quatro cards em uma linha no desktop, faixa regional fixa e uma única área de distribuição. As abas Por região, Por CRPM e Por batalhão exibem uma visão de cada vez e aceitam navegação por setas, Home e End. Metodologia e fontes iniciam recolhidas. Não há segundo conjunto de quatro cards no painel inicial.
+
+O card principal mostra 489 PMs, Antes: 1.644 PMs e redução projetada de 70,3%. A visão regional compara os números anteriores e projetados e destaca a variação da necessidade; o lote de 1.491 aparece no contexto. Os 336 acima da necessidade-base permanecem nas tabelas e na metodologia. Ganhos de efetivo e reduções da necessidade usam verde; perdas de efetivo e aumentos da necessidade usam vermelho; ausência de alteração usa cinza, sempre com sinais e rótulos.
+
+Nenhum dado de origem, necessidade-base, classificação ou critério de cálculo foi alterado pela reorganização. A fonte nominal não é publicada.

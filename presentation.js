@@ -5,6 +5,7 @@ const toast = document.querySelector('#toast');
 let toastTimer;
 
 function updateDateTime() {
+  if (!dateElement || !timeElement) return;
   const now = new Date();
   dateElement.textContent = now.toLocaleDateString('pt-BR', {
     weekday: 'long',
@@ -1061,7 +1062,7 @@ function recalculateRestructuringFromConsolidatedStrength() {
     card.setAttribute('aria-label', `Detalhar os ${study.total} policiais necessários à transição do Decreto 34.820 de 2022 para o Decreto 36.491 de 2025`);
   }
   const battalionCard = document.querySelector('.metric-card[data-detail="battalions"]');
-  if (battalionCard) {
+  if (battalionCard && !battalionCard.hasAttribute('data-allocation-summary')) {
     battalionCard.querySelector('.metric-main strong').textContent = consolidated.total;
     battalionCard.querySelector('.metric-foot span').textContent = `${format(adjustedBattalionSituationalNeed)} BPMs + ${format(additionalTotal)} reestruturação + ${format(adjustedSpecializedNeed)} especializadas`;
     battalionCard.setAttribute('aria-label', `Detalhar a necessidade consolidada ajustada de ${consolidated.total} policiais nos 34 batalhões e nas unidades especializadas`);
@@ -1294,7 +1295,8 @@ function renderBattalionExitValue(total, note, unavailable = false) {
 function renderBattalionSignedValue(total, note) {
   if (total == null) return '<span class="battalion-exit-value is-unavailable"><strong>—</strong><small>não individualizado</small></span>';
   const value = total > 0 ? `+${total.toLocaleString('pt-BR')}` : total.toLocaleString('pt-BR');
-  return `<span class="battalion-exit-value"><strong>${value}</strong><small>${note}</small></span>`;
+  const tone = total > 0 ? 'gain' : total < 0 ? 'loss' : 'neutral';
+  return `<span class="battalion-exit-value allocation-change--${tone}"><strong>${value}</strong><small>${note}</small></span>`;
 }
 
 function renderBattalionOptionalValue(total, note) {
@@ -1305,8 +1307,10 @@ function renderBattalionOptionalValue(total, note) {
 
 function renderBattalionLossValue(record) {
   if (record.losses == null) return renderBattalionExitValue(0, 'após movimentações', true);
-  if (Object.hasOwn(battalionLossAdjustments, record.name)) return renderBattalionExitValue(record.losses, 'Perdas anteriores');
-  return renderBattalionExitValue(record.losses, 'após movimentações');
+  const note = Object.hasOwn(battalionLossAdjustments, record.name) ? 'Perdas anteriores' : 'após movimentações';
+  const tone = record.losses > 0 ? 'loss' : 'neutral';
+  return renderBattalionExitValue(record.losses, note)
+    .replace('battalion-exit-value', 'battalion-exit-value allocation-change--' + tone);
 }
 
 function renderBattalionTotalNeedValue(record) {
@@ -2054,6 +2058,27 @@ function renderMetricDetail(key) {
   metricDetailContent.dataset.detail = key;
   metricDetailEyebrow.textContent = data.eyebrow;
   metricDetailTitle.textContent = data.title;
+  let allocation = null;
+  if (key === 'battalions' && window.PersonnelAllocationComparison && window.PERSONNEL_ALLOCATION_DATA) {
+    try { allocation = window.PersonnelAllocationComparison.compare(window.PERSONNEL_ALLOCATION_DATA); } catch {}
+  }
+  let allocationOverview = '';
+  if (allocation?.ready) {
+    const formatAllocation = (value) => value.toLocaleString('pt-BR');
+    metricDetailEyebrow.textContent = allocation.projected ? 'Classificação registrada · impacto projetado' : 'Após alocação';
+    metricDetailTitle.textContent = formatAllocation(allocation.after) + ' PMs de necessidade ' + (allocation.projected ? 'projetada' : 'após alocação');
+    allocationOverview = `
+      <div class="allocation-summary" aria-label="Resumo da necessidade após classificação">
+        <article><h3>NECESSIDADE ANTERIOR</h3><strong>${formatAllocation(allocation.before)}</strong><small>PMs</small></article>
+        <article><h3>CLASSIFICADOS/ALOCADOS</h3><strong>${formatAllocation(allocation.received)}</strong><small>PMs</small></article>
+        <article><h3>NECESSIDADE ${allocation.projected ? 'PROJETADA' : 'APÓS ALOCAÇÃO'}</h3><strong>${formatAllocation(allocation.after)}</strong><small>PMs</small></article>
+        <article><h3>NECESSIDADE ATENDIDA</h3><strong>${formatAllocation(allocation.reduction)}</strong><small>PMs</small></article>
+      </div>
+      <p class="detail-methodology">O lote é descontado uma única vez da necessidade de cada unidade, sem compensação entre batalhões. ${allocation.projected ? 'A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.' : ''}</p>
+      <a class="allocation-modal-link" id="allocationFullComparison" href="#allocationComparison">Ver comparação por CRPM e batalhão →</a>
+      <h3 class="allocation-modal-heading">Referência anterior à classificação — ${formatAllocation(allocation.before)} PMs</h3>
+      <p class="detail-methodology">Os quadros e a memória de cálculo abaixo preservam a base anterior; o resultado após a classificação está resumido acima e detalhado na seção de comparação.</p>`;
+  }
   const stats = data.stats.map(([label, value, note]) => `<div class="detail-stat"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`).join('');
   const breakdown = data.breakdown.map(([label, share, value, rowColor]) => {
     const hasTerritory = ['pog', 'restructuring'].includes(key) && getPogTerritory(label);
@@ -2092,6 +2117,7 @@ function renderMetricDetail(key) {
       ${key === 'battalions' ? `<div id="battalionTableResult">${detailTable}</div>` : detailTable}
     </section>`;
   metricDetailContent.innerHTML = `
+    ${allocationOverview}
     ${key === 'battalions' ? renderRegionalPersonnelNeeds() : `<div class="detail-hero-grid">
       <div class="detail-total-card" style="--detail-accent:${data.accent}">
         <span>Total apresentado</span><div><strong>${data.total}</strong><small>${data.unit}</small></div>
@@ -2111,6 +2137,11 @@ function renderMetricDetail(key) {
     ${pogImplementations}
     ${data.note ? `<p class="detail-methodology">${data.note}</p>` : ''}`;
   if (key === 'restructuring') renderRestructuringUnitDetail('33º BPM');
+  document.querySelector('#allocationFullComparison')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    closeMetricDetail();
+    document.querySelector('#allocationComparison')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 }
 
 function openMetricDetail(card) {
@@ -2215,3 +2246,4 @@ document.addEventListener('fullscreenchange', () => {
 
 updateDateTime();
 setInterval(updateDateTime, 30000);
+

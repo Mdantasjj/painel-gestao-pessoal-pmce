@@ -1,4 +1,25 @@
 /* Comparação histórica de alocação — estilos restritos à nova seção. */
+.metric-card[data-allocation-summary] .metric-before-reference { display: inline-flex; align-items: baseline; gap: 8px; margin: 10px 0 0; padding: 5px 9px; border: 1px solid #a8cdb8; border-radius: 7px; background: rgba(255,255,255,.65); color: #315d46; }
+.metric-card[data-allocation-summary] .metric-before-reference span { font-size: 9px; font-weight: 750; letter-spacing: .06em; }
+.metric-card[data-allocation-summary] .metric-before-reference strong { font-size: 13px; font-variant-numeric: tabular-nums; }
+.allocation-modal-heading { margin: 20px 0 12px; color: #315d46; font-size: 15px; }
+.allocation-change { display: inline-block; padding: 5px 9px; border-radius: 7px; font-size: 11px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.allocation-change--gain { color: #166534 !important; background-color: #e5f4e9 !important; }
+.allocation-change--loss { color: #a21c2b !important; background-color: #fff0f0 !important; }
+.allocation-change--neutral { color: #56616b !important; background-color: #edf0f2 !important; }
+.battalion-exit-value.allocation-change--gain strong { color: #166534; }
+.battalion-exit-value.allocation-change--loss strong { color: #a21c2b; }
+.battalion-exit-value.allocation-change--neutral strong { color: #56616b; }
+.battalion-exit-value[class*="allocation-change--"] { padding: 4px 7px; border-radius: 6px; }
+.personnel-color-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
+.metric-card[data-allocation-summary] .metric-change-reference { display: block; width: fit-content; margin: 8px 0 0; line-height: 1.4; }
+.metric-card[data-allocation-summary] .metric-before-reference { color: #56616b; background: #edf0f2; border-color: #d1d9df; }
+.allocation-modal-link { display: inline-block; margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: #145c40; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; }
+@media (max-width: 560px) {
+  .metric-dialog[data-detail="battalions"] .metric-dialog-header { height: auto; max-height: none; min-height: 110px; flex-shrink: 0; align-items: flex-start; gap: 12px; padding: 14px; }
+  .metric-dialog[data-detail="battalions"] .metric-dialog-header > div:first-child { min-width: 0; flex: 1; }
+  .metric-dialog[data-detail="battalions"] .metric-dialog-header h2 { font-size: 20px; line-height: 1.2; }
+}
 .allocation-comparison { min-width: 0; padding: clamp(20px, 2.4vw, 36px); border: 1px solid #97bfaa; border-radius: 17px; background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(238,248,242,.94)); box-shadow: 0 12px 30px rgba(10,50,35,.08); color: #174b35; }
 .allocation-comparison [hidden] { display: none !important; }
 .allocation-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; }

@@ -117,6 +117,43 @@
       percent: ready ? before ? (before - after) * 100 / before : 0 : null };
   }
   const format = (value) => value == null ? '—' : value.toLocaleString('pt-BR');
+  const formatSigned = (value) => value == null ? '—' : value > 0 ? '+' + format(value) : value < 0 ? '−' + format(-value) : '0';
+  function changeTone(value, metric = 'strength') {
+    if (value == null || value === 0) return 'neutral';
+    return (metric === 'need' ? value < 0 : value > 0) ? 'gain' : 'loss';
+  }
+  function syncMainCard(document, data) {
+    const result = compare(data);
+    const card = document.querySelector('.metric-card[data-allocation-summary]');
+    if (!card) return result;
+    card.querySelector('.metric-main strong').textContent = format(result.ready ? result.after : result.before);
+    card.querySelector('.metric-main small').textContent = result.ready
+      ? 'PMs'
+      : 'PMs · necessidade-base anterior à classificação';
+    card.querySelector('.metric-before-reference strong').textContent = format(result.before) + ' PMs';
+    const badge = card.querySelector('.metric-change-reference');
+    badge.hidden = !result.ready;
+    if (result.ready) {
+      const difference = result.after - result.before;
+      badge.className = 'metric-change-reference allocation-change allocation-change--' + changeTone(difference, 'need');
+      badge.textContent = difference === 0 ? 'Sem alteração na necessidade'
+        : formatSigned(difference) + ' PMs de necessidade · ' +
+          formatSigned(Number((difference * 100 / Math.max(1, result.before)).toFixed(1))) + '%';
+      badge.title = badge.textContent;
+      if (card.hasAttribute('data-compact') && difference !== 0) badge.textContent = formatSigned(Number((difference * 100 / Math.max(1, result.before)).toFixed(1))) + '%';
+    }
+    const territorial = result.units.filter((unit) => unit.kind === 'territorial');
+    const specialized = result.units.filter((unit) => unit.kind === 'specialized');
+    card.querySelector('.metric-foot span').textContent = result.ready
+      ? format(sum(territorial, 'after')) + ' BPMs + ' + format(sum(specialized, 'after')) + ' especializadas' +
+        (result.projected ? ' · apresentação a confirmar' : '')
+      : 'Base preservada · aguardando alocação';
+    card.setAttribute('aria-label', result.ready
+      ? 'Detalhar a necessidade ' + (result.projected ? 'projetada' : 'após alocação') + ' de ' + format(result.after) +
+        ' PMs, com referência anterior de ' + format(result.before) + ' PMs'
+      : 'Detalhar a necessidade-base de ' + format(result.before) + ' PMs');
+    return result;
+  }
   function mount(document, data) {
     const section = document && document.querySelector('#allocationComparison');
     if (!section) return;
@@ -126,53 +163,67 @@
       section.querySelector('#allocationMessage').textContent = 'A base de comparação precisa ser conferida.';
       return;
     }
+    syncMainCard(document, data);
     const select = section.querySelector('#allocationBatch');
-    const modes = section.querySelectorAll('[data-allocation-view]');
-    const details = section.querySelector('#allocationUnitDetails');
-    const button = section.querySelector('#allocationUnitToggle');
-    const tbody = section.querySelector('#allocationUnitRows');
+    const tabs = [...section.querySelectorAll('[data-allocation-tab]')];
     const graph = section.querySelector('#allocationRegionRows');
-    let view = 'compare';
     function element(tag, className, value) {
       const node = document.createElement(tag);
       if (className) node.className = className;
       if (value !== undefined) node.textContent = value;
       return node;
     }
-    function value(id, number, suffix) {
-      section.querySelector(id).textContent = number == null ? '—' : format(number) + (suffix || '');
+    function selectTab(id, focus = false) {
+      const selected = tabs.find((tab) => tab.dataset.allocationTab === id);
+      if (!selected) return;
+      tabs.forEach((tab) => {
+        const active = tab === selected;
+        tab.setAttribute('aria-selected', String(active));
+        tab.tabIndex = active ? 0 : -1;
+        section.querySelector('#allocationPanel-' + tab.dataset.allocationTab).hidden = !active;
+      });
+      section.querySelector('#allocationChartLegend').hidden = id !== 'regions';
+      if (focus) selected.focus();
     }
-    const option = element('option', '', 'Aguardando primeiro lote');
-    option.value = '';
-    select.append(option);
-    data.batches.filter((batch) => batch.status !== 'planned').forEach((batch) => {
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab.dataset.allocationTab));
+      tab.addEventListener('keydown', (event) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        event.preventDefault();
+        const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+          : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        selectTab(tabs[next].dataset.allocationTab, true);
+      });
+    });
+    const available = data.batches.filter((batch) => batch.status !== 'planned');
+    if (!available.length) {
+      const option = element('option', '', 'Aguardando primeiro lote');
+      option.value = '';
+      select.append(option);
+    }
+    available.forEach((batch) => {
       const option = element('option', '', batch.label + ' · ' + batch.date.split('-').reverse().join('/'));
       option.value = batch.id;
       select.append(option);
     });
-    select.disabled = select.options.length === 1;
-    if (!select.disabled) {
-      option.remove();
-      select.value = select.options[select.options.length - 1].value;
-    }
-    const refDate = data.baseline.referenceDate.split('-').reverse().join('/');
-    section.querySelector('#allocationReference').textContent = 'Base anterior: ' + refDate;
+    select.disabled = available.length < 2;
+    if (available.length) select.value = available[available.length - 1].id;
+    section.querySelector('#allocationReference').textContent =
+      'Base anterior: ' + data.baseline.referenceDate.split('-').reverse().join('/');
     function render() {
       const comparison = compare(data, select.value || undefined);
       status.textContent = comparison.ready
-        ? comparison.projected ? 'Classificação registrada · impacto projetado' : 'Alocação confirmada'
+        ? comparison.projected ? 'Projeção · apresentação a confirmar' : 'Alocação confirmada'
         : 'Aguardando dados de alocação';
       status.classList.toggle('is-ready', comparison.ready && !comparison.projected);
+      const sourceLabel = comparison.ready ? select.selectedOptions[0].textContent : 'Aguardando primeiro lote';
+      section.querySelector('#allocationSource').textContent = comparison.ready
+        ? 'Lote: ' + format(comparison.received) + ' classificados · ' + sourceLabel : sourceLabel;
       section.querySelector('#allocationMessage').textContent = comparison.ready
         ? comparison.projected
-          ? 'Lote selecionado: ' + select.selectedOptions[0].textContent + '. A simulação considera todos os classificados disponíveis nos destinos. A apresentação efetiva ainda precisa ser confirmada. O lote é descontado uma única vez da necessidade-base, sem soma ao relatório de ativos de dezembro.'
+          ? 'A simulação considera todos os classificados disponíveis nos destinos. A apresentação efetiva ainda precisa ser confirmada. O lote é descontado uma única vez da necessidade-base, sem soma ao relatório de ativos de dezembro.'
           : 'Resultado acumulado até o lote selecionado. O reforço é abatido na própria unidade.'
-        : 'A necessidade anterior está preservada. Os resultados após a inclusão serão exibidos quando a nova alocação for conferida.';
-      value('#allocationBefore', comparison.before);
-      value('#allocationReceived', comparison.received);
-      value('#allocationAfter', comparison.after);
-      section.querySelector('#allocationPercent').textContent = comparison.percent == null ? '—'
-        : comparison.percent.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+        : 'A necessidade anterior está preservada. Os resultados serão exibidos quando houver alocação registrada.';
       const extra = section.querySelector('#allocationSurplus');
       extra.hidden = !comparison.surplus;
       extra.textContent = comparison.surplus
@@ -182,64 +233,74 @@
       comparison.regions.forEach((region) => {
         const row = element('div', 'allocation-region');
         const label = element('div', 'allocation-region-label');
-        label.append(element('strong', '', region.name), element('span', '', region.commands));
+        label.append(element('strong', '', region.name),
+          element('span', '', region.id === 'specialized' && comparison.ready && region.received === 0
+            ? 'Sem classificação neste lote' : region.commands));
         const chart = element('div', 'allocation-bars');
         ['before', 'after'].forEach((key) => {
-          if (view === 'before' && key === 'after' || view === 'after' && key === 'before') return;
           const barRow = element('div', 'allocation-bar-row');
-          const period = key === 'before' ? 'Antes' : 'Depois';
-          barRow.append(element('span', 'allocation-period', period));
+          const period = key === 'before' ? 'Antes' : 'Projetado';
           const track = element('div', 'allocation-bar-track');
           if (region[key] != null) {
             const fill = element('span', 'allocation-bar allocation-bar--' + key);
             fill.style.width = (region[key] * 100 / scale) + '%';
             track.append(fill);
           } else track.classList.add('is-pending');
-          barRow.append(track, element('strong', '', format(region[key])));
-          barRow.setAttribute('aria-label', period + ': ' + (region[key] == null ? 'aguardando dados' : format(region[key]) + ' PMs'));
+          barRow.append(element('span', 'allocation-period', period), track, element('strong', '', format(region[key])));
+          barRow.setAttribute('aria-label', period + ': ' +
+            (region[key] == null ? 'aguardando dados' : format(region[key]) + ' PMs'));
           chart.append(barRow);
         });
-        const delta = element('span', 'allocation-region-received',
-          region.received == null ? 'Aguardando alocação' : '+' + format(region.received) + ' PMs');
+        const difference = region.after == null ? null : region.after - region.before;
+        const delta = element('span', 'allocation-region-received allocation-change--' + changeTone(difference, 'need'),
+          difference == null ? 'Aguardando dados' : difference === 0 ? 'Sem alteração' : formatSigned(difference) + ' PMs');
         row.append(label, chart, delta);
         graph.append(row);
       });
-      tbody.replaceChildren();
       const crpmBody = section.querySelector('#allocationCrpmRows');
       crpmBody.replaceChildren();
       comparison.crpms.forEach((crpm) => {
         const row = document.createElement('tr');
         const heading = element('th', '', crpm.name);
         heading.scope = 'row';
-        row.append(heading);
-        [crpm.before, crpm.received, crpm.reduction, crpm.after, crpm.surplus]
-          .forEach((cell) => row.append(element('td', '', format(cell))));
+        row.append(heading, element('td', '', format(crpm.before)),
+          element('td', 'allocation-change--' + changeTone(crpm.received), formatSigned(crpm.received)),
+          element('td', '', format(crpm.reduction)), element('td', '', format(crpm.after)));
+        const difference = crpm.after == null ? null : crpm.after - crpm.before;
+        row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference)),
+          element('td', '', format(crpm.surplus)));
         crpmBody.append(row);
       });
-      [...comparison.units].sort((left, right) => {
-        const kind = Number(left.kind === 'specialized') - Number(right.kind === 'specialized');
-        return kind || left.name.localeCompare(right.name, 'pt-BR', { numeric: true });
-      }).forEach((unit) => {
+      section.querySelector('#allocationCrpmSummary').textContent = comparison.ready
+        ? 'BPMs territoriais: ' + format(sum(comparison.crpms, 'before')) + ' PMs antes → ' +
+          format(sum(comparison.crpms, 'after')) + ' PMs de necessidade projetada. Especializadas em grupo separado.'
+        : 'Aguardando alocação para comparar os resultados.';
+      const tbody = section.querySelector('#allocationUnitRows');
+      tbody.replaceChildren();
+      [...comparison.units].sort((left, right) =>
+        Number(left.kind === 'specialized') - Number(right.kind === 'specialized') ||
+        left.name.localeCompare(right.name, 'pt-BR', { numeric: true })).forEach((unit) => {
         const row = document.createElement('tr');
         const heading = element('th', '', unit.name);
         heading.scope = 'row';
-        row.append(heading);
-        [unit.crpm || 'Especializada', format(unit.before), format(unit.received), format(unit.after), format(unit.surplus)].forEach((cell) => row.append(element('td', '', cell)));
+        row.append(heading, element('td', '', unit.crpm || 'Especializada'),
+          element('td', '', format(unit.before)),
+          element('td', 'allocation-change--' + changeTone(unit.received), formatSigned(unit.received)),
+          element('td', '', format(unit.after)));
+        const difference = unit.after == null ? null : unit.after - unit.before;
+        row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference)),
+          element('td', '', format(unit.surplus)));
         tbody.append(row);
       });
       section.querySelector('#allocationTableSummary').textContent = 'Total: ' + format(comparison.before) +
-        ' PMs antes · ' + format(comparison.received) + ' classificados/alocados · ' + format(comparison.after) + ' de necessidade projetada · ' + format(comparison.surplus) + ' acima da necessidade-base nas respectivas unidades.';
-      modes.forEach((mode) => mode.setAttribute('aria-pressed', String(mode.dataset.allocationView === view)));
+        ' PMs antes · ' + format(comparison.received) + ' classificados · ' + format(comparison.after) +
+        ' de necessidade projetada · ' + format(comparison.surplus) + ' acima da necessidade-base nas respectivas unidades.';
     }
-    modes.forEach((mode) => mode.addEventListener('click', () => { view = mode.dataset.allocationView; render(); }));
     select.addEventListener('change', render);
-    button.addEventListener('click', () => {
-      details.hidden = !details.hidden;
-      button.setAttribute('aria-expanded', String(!details.hidden));
-      button.textContent = details.hidden ? 'Ver por unidade →' : 'Recolher unidades ↑';
-    });
+    selectTab('regions');
     render();
   }
-  return { validateData, compare, mount };
+
+  return { validateData, compare, mount, syncMainCard, changeTone };
 });
 

@@ -8,7 +8,8 @@ function load(name) {
   vm.runInNewContext(fs.readFileSync(path.join(root, name), 'utf8'), sandbox);
   return sandbox.module.exports;
 }
-const data = load('allocation-data.js');
+const publishedData = load('allocation-data.js');
+const data = Object.freeze({ ...publishedData, batches: Object.freeze([]) });
 const { compare, validateData } = load('allocations.js');
 const clone = () => JSON.parse(JSON.stringify(data));
 const waiting = compare(data);
@@ -80,6 +81,40 @@ const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 assert(html.indexOf('id="allocationComparison"')>html.indexOf('id="dashboardTicker"'));
 assert(html.indexOf('src="allocation-data.js')<html.indexOf('src="allocations.js'));
 assert(!html.includes('30,4%'));
-assert.equal(data.batches.length,0,'No simulated allocations may be published');
+assert.equal(data.batches.length,0,'Empty fixture must stay separate from published lots');
+const actual = compare(publishedData);
+assert.equal(publishedData.batches.length, 1);
+assert.equal(publishedData.batches[0].status, 'classified');
+assert.equal(publishedData.batches[0].id, 'classificacao-bcg224-20261204');
+assert.equal(publishedData.batches[0].records.length, 34);
+assert.equal(actual.projected, true);
+assert.equal(actual.before, 1644);
+assert.equal(actual.received, 1491);
+assert.equal(actual.after, 489);
+assert.equal(actual.reduction, 1155);
+assert.equal(actual.surplus, 336);
+assert.deepEqual(Array.from(actual.regions, r => r.after), [0, 0, 58, 258, 173]);
+assert.deepEqual(Array.from(actual.crpms, r => r.received), [372, 197, 152, 134, 284, 206, 88, 58]);
+assert.deepEqual(Array.from(actual.crpms, r => r.after), [0, 0, 27, 151, 0, 0, 31, 107]);
+const actualTerritorial = actual.units.filter(r => r.kind === 'territorial');
+assert.equal(actualTerritorial.reduce((s,r) => s+r.after, 0), 316);
+assert.equal(actualTerritorial.filter(r => r.after === 0).length, 18);
+assert.equal(actualTerritorial.filter(r => r.surplus > 0).length, 16);
+for (const unit of actualTerritorial) {
+  assert.equal(unit.crpm, sandbox.records.find(r => r.name === unit.id).crpm);
+  assert.equal(unit.after, Math.max(0, unit.before-unit.received));
+}
+assert.equal(actual.units.filter(r => r.kind === 'specialized').reduce((s,r) => s+r.received,0), 0);
+assert.equal(actual.units.filter(r => r.kind === 'specialized').reduce((s,r) => s+r.after,0), 173);
+fixture=clone();
+fixture.batches=[batch('classificado',[{unitId:eligible.id,received:5}],'classified')];
+assert.equal(compare(fixture).projected,true);
+assert.equal(compare(fixture).after,1639);
+fixture.batches[0].status='confirmed';
+assert.equal(compare(fixture).projected,false);
+assert.equal(compare(fixture).after,1639);
+assert(html.includes('necessidade-base anterior à classificação'));
+assert(html.includes('Acima da necessidade-base'));
+assert(html.includes('REDUÇÃO PROJETADA'));
 console.log('Validated frozen baseline, 53 units, territorial regions and specialized subtotal, pending state, cumulative confirmed lots, planned lots, zero allocations, surplus isolation and invalid inputs.');
 

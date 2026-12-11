@@ -45,6 +45,10 @@
 .allocation-unit-toggle { min-height: 40px; padding: 10px 16px; border: 1px solid #145c40; border-radius: 9px; color: #fff; background: #145c40; cursor: pointer; font-size: 12px; font-weight: 750; }
 .allocation-unit-toggle:hover { background: #0d3c2d; }
 .allocation-unit-details { margin-top: 22px; }
+.allocation-crpm-details { margin-top: 20px; }
+.allocation-crpm-details summary { width: fit-content; padding: 10px 14px; border: 1px solid #b6d1c2; border-radius: 8px; background: #edf6f0; color: #145c40; font-size: 12px; font-weight: 750; cursor: pointer; }
+.allocation-crpm-details summary:focus-visible { outline: 3px solid #40a776; outline-offset: 3px; }
+.allocation-crpm-details[open] summary { margin-bottom: 12px; }
 .allocation-unit-details h3 { font-size: 18px; }
 .allocation-table-scroll { width: 100%; overflow-x: auto; border: 1px solid #bed4c6; border-radius: 10px; }
 .allocation-table-scroll table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12px; }

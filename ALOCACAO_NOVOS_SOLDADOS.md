@@ -1,6 +1,20 @@
 # Comparação de alocação dos novos soldados
 
-A seção abaixo do ticker preserva a necessidade publicada em 10/11/2026: **1.644 PMs**, em 53 unidades (34 BPMs e 19 especializadas). A interface foi incluída em 11/12/2026, sem alocações cadastradas e sem números simulados.
+A seção abaixo do ticker preserva a necessidade publicada em 10/11/2026: **1.644 PMs**, em 53 unidades (34 BPMs e 19 especializadas). A interface foi incluída em 11/12/2026 e passou a apresentar o lote de classificação registrado em 04/12/2026, com impacto projetado e apresentação efetiva ainda a confirmar.
+
+## Lote de classificação registrado
+
+Fonte local: MOVIMENTAÇÕES ATUAL GESTÃO - 2025-2026.xlsx, SHA-256 5441d7c489e2cf99d8b1032e36661f16a5daf20381c875c78209af5b844d6cb4. A fonte nominal não é publicada.
+
+Recorte: linhas 4229 a 5719, modalidade CLASSIFICAÇÃO, data 04/12/2026, graduação registrada AL-SD PM, origem COGEIC/CAL, BCG 224, Nota 1378. Foram conferidos 1.491 identificadores distintos, sem duplicidade no lote, e 34 batalhões de destino. A contagem foi confrontada com o XML do XLSX. Somente totais por batalhão são publicados.
+
+O status `classified` registra a classificação, sem afirmar apresentação efetiva. O resultado é uma projeção que considera todos os classificados disponíveis nos destinos. Não foram acrescentados os 1.491 ao relatório de ativos de 10/12/2026, nem utilizados os cenários anteriores de 1.551 ou 2.085. O lote é descontado uma única vez da necessidade-base preservada.
+
+Conciliação: 1.471 PMs de necessidade territorial anterior; 1.491 classificados; 1.155 de necessidade atendida; 316 de necessidade territorial restante; 336 destinados acima da necessidade-base dos respectivos batalhões, sem compensação entre unidades. As especializadas mantêm 173, totalizando **489 PMs de necessidade projetada** e redução de 70,3% sobre os 1.644 anteriores. Os 336 não representam disponibilidade para transferência.
+
+CRPMs (antes / classificados / depois): 1º 233/372/0; 2º 129/197/0; 3º 176/152/27; 4º 285/134/151; 5º 191/284/0; 6º 173/206/0; 7º 119/88/31; 8º 165/58/107.
+
+O card situacional superior passa a identificar expressamente os 1.644 como necessidade-base anterior à classificação. Os quatro estudos originais e o ticker de efetivo não são recalculados por esta projeção.
 
 ## Base preservada
 
@@ -17,17 +31,17 @@ Cada lote tem:
 - `label`: descrição pública curta;
 - `date`: data de referência no formato AAAA-MM-DD, em ordem cronológica;
 - `baselineId`: `necessidade-20261110`;
-- `status`: `planned` ou `confirmed`;
+- `status`: `planned`, `classified` (classificação registrada; impacto projetado) ou `confirmed` (alocação efetivamente confirmada);
 - `records`: lista de objetos com somente `unitId` e `received` (inteiro não negativo).
 
 Os lotes são **incrementais**. Se a nova planilha trouxer valores acumulados, conciliar os registros e incluir apenas o acréscimo ainda não contado. Uma retificação deve corrigir o lote original, em vez de cadastrar novamente o mesmo reforço. Antes da publicação, conferir origem, quantidade, apresentação efetiva e eventual inclusão anterior nos saldos SAPM. A validação de IDs não detecta repetição de pessoas entre arquivos de origem; essa conferência ocorre localmente, antes de agregar.
 
-Lotes planejados não alteram os resultados. O seletor exibe os lotes confirmados e o resultado acumulado até o lote escolhido. Sem lote confirmado, recebido, depois e percentual são desconhecidos (`—`), nunca zero. Unidades omitidas em um lote confirmado recebem zero naquele lote; publicar somente lotes previamente conciliados e completos.
+Lotes planejados não alteram os resultados. O seletor exibe lotes classificados ou confirmados e o resultado acumulado até o lote escolhido. Se houver lote classificado no recorte, o resultado é identificado como projetado. Sem lote classificado ou confirmado, recebido, depois e percentual são desconhecidos (`—`), nunca zero. Unidades omitidas em um lote recebem zero naquele lote; publicar somente lotes previamente conciliados e completos. A confirmação de apresentação deve atualizar o status do lote original, sem cadastrar novamente as mesmas pessoas.
 
 ## Cálculo
 
 Para cada unidade:
-- recebidos = soma dos reforços confirmados até o lote selecionado;
+- recebidos = soma dos classificados ou reforços confirmados até o lote selecionado; se houver classificação sem apresentação confirmada, o resultado é projetado;
 - necessidade depois = máximo(0, necessidade anterior − recebidos);
 - reforço além da necessidade = máximo(0, recebidos − necessidade anterior).
 

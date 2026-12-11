@@ -16,6 +16,17 @@
     { id: 'specialized', name: 'ESPECIALIZADAS', commands: 'Unidades sem vínculo territorial na base' }
   ];
   const count = (value) => Number.isSafeInteger(value) && value >= 0;
+  const crpmByUnit = {
+    '1º BPM': 8, '2º BPM': 4, '3º BPM': 3, '4º BPM': 7,
+    '5º BPM': 1, '6º BPM': 1, '7º BPM': 3, '8º BPM': 5,
+    '9º BPM': 8, '10º BPM': 4, '11º BPM': 7, '12º BPM': 2,
+    '13º BPM': 4, '14º BPM': 6, '15º BPM': 6, '16º BPM': 5,
+    '17º BPM': 1, '18º BPM': 1, '19º BPM': 5, '20º BPM': 1,
+    '21º BPM': 1, '22º BPM': 5, '23º BPM': 2, '24º BPM': 6,
+    '25º BPM': 6, '26º BPM': 2, '27º BPM': 3, '28º BPM': 3,
+    '29º BPM': 7, '30º BPM': 8, '31º BPM': 8, '32º BPM': 4,
+    '33º BPM': 4, '34º BPM': 4
+  };
   const text = (value) => typeof value === 'string' && value.trim().length > 0;
   const sum = (items, key) => items.reduce((total, item) => total + item[key], 0);
   function keys(object, allowed) {
@@ -50,7 +61,7 @@
       keys(batch, ['id', 'label', 'date', 'baselineId', 'status', 'records']);
       if (!text(batch.id) || !text(batch.label) || batches.has(batch.id) ||
           batch.baselineId !== base.id || !date(batch.date) || batch.date < previousDate ||
-          !['planned', 'confirmed'].includes(batch.status) ||
+          !['planned', 'classified', 'confirmed'].includes(batch.status) ||
           !Array.isArray(batch.records) || !batch.records.length) throw new Error('Lote inválido.');
       batches.add(batch.id);
       previousDate = batch.date;
@@ -70,7 +81,7 @@
     validateData(data);
     const index = throughId == null ? data.batches.length - 1 : data.batches.findIndex((batch) => batch.id === throughId);
     if (throughId != null && index < 0) throw new Error('Lote não encontrado.');
-    const batches = data.batches.slice(0, index + 1).filter((batch) => batch.status === 'confirmed');
+    const batches = data.batches.slice(0, index + 1).filter((batch) => batch.status !== 'planned');
     const received = new Map();
     batches.forEach((batch) => batch.records.forEach((record) => {
       received.set(record.unitId, (received.get(record.unitId) || 0) + record.received);
@@ -78,7 +89,7 @@
     const ready = batches.length > 0;
     const units = data.baseline.units.map((unit) => {
       const allocated = ready ? received.get(unit.id) || 0 : null;
-      return { ...unit, before: unit.need, received: allocated,
+      return { ...unit, crpm: crpmByUnit[unit.id] ? crpmByUnit[unit.id] + 'º CRPM' : null, before: unit.need, received: allocated,
         after: ready ? Math.max(0, unit.need - allocated) : null,
         surplus: ready ? Math.max(0, allocated - unit.need) : null };
     });
@@ -89,9 +100,17 @@
         after: ready ? sum(members, 'after') : null,
         surplus: ready ? sum(members, 'surplus') : null };
     });
+    const crpms = Array.from({ length: 8 }, (_, index) => {
+      const name = (index + 1) + 'º CRPM';
+      const members = units.filter((unit) => unit.crpm === name);
+      const before = sum(members, 'before');
+      const after = ready ? sum(members, 'after') : null;
+      return { name, before, after, received: ready ? sum(members, 'received') : null,
+        reduction: ready ? before - after : null, surplus: ready ? sum(members, 'surplus') : null };
+    });
     const before = data.baseline.totalNeed;
     const after = ready ? sum(units, 'after') : null;
-    return { ready, units, regions: groups, before,
+    return { ready, projected: batches.some((batch) => batch.status === 'classified'), units, crpms, regions: groups, before,
       received: ready ? sum(units, 'received') : null, after,
       surplus: ready ? sum(units, 'surplus') : null,
       reduction: ready ? before - after : null,
@@ -126,7 +145,7 @@
     const option = element('option', '', 'Aguardando primeiro lote');
     option.value = '';
     select.append(option);
-    data.batches.filter((batch) => batch.status === 'confirmed').forEach((batch) => {
+    data.batches.filter((batch) => batch.status !== 'planned').forEach((batch) => {
       const option = element('option', '', batch.label + ' · ' + batch.date.split('-').reverse().join('/'));
       option.value = batch.id;
       select.append(option);
@@ -140,10 +159,14 @@
     section.querySelector('#allocationReference').textContent = 'Base anterior: ' + refDate;
     function render() {
       const comparison = compare(data, select.value || undefined);
-      status.textContent = comparison.ready ? 'Alocação confirmada' : 'Aguardando dados de alocação';
-      status.classList.toggle('is-ready', comparison.ready);
+      status.textContent = comparison.ready
+        ? comparison.projected ? 'Classificação registrada · impacto projetado' : 'Alocação confirmada'
+        : 'Aguardando dados de alocação';
+      status.classList.toggle('is-ready', comparison.ready && !comparison.projected);
       section.querySelector('#allocationMessage').textContent = comparison.ready
-        ? 'Resultado acumulado até o lote selecionado. O reforço é abatido na própria unidade.'
+        ? comparison.projected
+          ? 'Lote selecionado: ' + select.selectedOptions[0].textContent + '. A simulação considera todos os classificados disponíveis nos destinos. A apresentação efetiva ainda precisa ser confirmada. O lote é descontado uma única vez da necessidade-base, sem soma ao relatório de ativos de dezembro.'
+          : 'Resultado acumulado até o lote selecionado. O reforço é abatido na própria unidade.'
         : 'A necessidade anterior está preservada. Os resultados após a inclusão serão exibidos quando a nova alocação for conferida.';
       value('#allocationBefore', comparison.before);
       value('#allocationReceived', comparison.received);
@@ -153,7 +176,7 @@
       const extra = section.querySelector('#allocationSurplus');
       extra.hidden = !comparison.surplus;
       extra.textContent = comparison.surplus
-        ? format(comparison.surplus) + ' PMs recebidos além da necessidade das respectivas unidades; sem abatimento em outras unidades.' : '';
+        ? format(comparison.surplus) + ' PMs destinados acima da necessidade-base das respectivas unidades, sem abatimento em outras unidades. Esse valor não indica disponibilidade para transferência.' : '';
       const scale = Math.max(1, ...comparison.regions.map((region) => region.before));
       graph.replaceChildren();
       comparison.regions.forEach((region) => {
@@ -182,16 +205,30 @@
         graph.append(row);
       });
       tbody.replaceChildren();
-      comparison.units.forEach((unit) => {
+      const crpmBody = section.querySelector('#allocationCrpmRows');
+      crpmBody.replaceChildren();
+      comparison.crpms.forEach((crpm) => {
+        const row = document.createElement('tr');
+        const heading = element('th', '', crpm.name);
+        heading.scope = 'row';
+        row.append(heading);
+        [crpm.before, crpm.received, crpm.reduction, crpm.after, crpm.surplus]
+          .forEach((cell) => row.append(element('td', '', format(cell))));
+        crpmBody.append(row);
+      });
+      [...comparison.units].sort((left, right) => {
+        const kind = Number(left.kind === 'specialized') - Number(right.kind === 'specialized');
+        return kind || left.name.localeCompare(right.name, 'pt-BR', { numeric: true });
+      }).forEach((unit) => {
         const row = document.createElement('tr');
         const heading = element('th', '', unit.name);
         heading.scope = 'row';
         row.append(heading);
-        [regions.find((r) => r.id === unit.region).name, format(unit.before), format(unit.received), format(unit.after)].forEach((cell) => row.append(element('td', '', cell)));
+        [unit.crpm || 'Especializada', format(unit.before), format(unit.received), format(unit.after), format(unit.surplus)].forEach((cell) => row.append(element('td', '', cell)));
         tbody.append(row);
       });
       section.querySelector('#allocationTableSummary').textContent = 'Total: ' + format(comparison.before) +
-        ' PMs antes · ' + format(comparison.received) + ' recebidos · ' + format(comparison.after) + ' após a alocação.';
+        ' PMs antes · ' + format(comparison.received) + ' classificados/alocados · ' + format(comparison.after) + ' de necessidade projetada · ' + format(comparison.surplus) + ' acima da necessidade-base nas respectivas unidades.';
       modes.forEach((mode) => mode.setAttribute('aria-pressed', String(mode.dataset.allocationView === view)));
     }
     modes.forEach((mode) => mode.addEventListener('click', () => { view = mode.dataset.allocationView; render(); }));

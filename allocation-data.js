@@ -380,7 +380,153 @@
       }
     ]
   },
-  "batches": []
+  "batches": [
+    {
+      "id": "classificacao-bcg224-20261204",
+      "label": "Classificação · BCG 224 · Nota 1378",
+      "date": "2026-12-04",
+      "baselineId": "necessidade-20261110",
+      "status": "classified",
+      "records": [
+        {
+          "unitId": "1º BPM",
+          "received": 13
+        },
+        {
+          "unitId": "2º BPM",
+          "received": 14
+        },
+        {
+          "unitId": "3º BPM",
+          "received": 56
+        },
+        {
+          "unitId": "4º BPM",
+          "received": 14
+        },
+        {
+          "unitId": "5º BPM",
+          "received": 47
+        },
+        {
+          "unitId": "6º BPM",
+          "received": 46
+        },
+        {
+          "unitId": "7º BPM",
+          "received": 24
+        },
+        {
+          "unitId": "8º BPM",
+          "received": 74
+        },
+        {
+          "unitId": "9º BPM",
+          "received": 15
+        },
+        {
+          "unitId": "10º BPM",
+          "received": 22
+        },
+        {
+          "unitId": "11º BPM",
+          "received": 40
+        },
+        {
+          "unitId": "12º BPM",
+          "received": 83
+        },
+        {
+          "unitId": "13º BPM",
+          "received": 30
+        },
+        {
+          "unitId": "14º BPM",
+          "received": 55
+        },
+        {
+          "unitId": "15º BPM",
+          "received": 41
+        },
+        {
+          "unitId": "16º BPM",
+          "received": 87
+        },
+        {
+          "unitId": "17º BPM",
+          "received": 57
+        },
+        {
+          "unitId": "18º BPM",
+          "received": 70
+        },
+        {
+          "unitId": "19º BPM",
+          "received": 73
+        },
+        {
+          "unitId": "20º BPM",
+          "received": 78
+        },
+        {
+          "unitId": "21º BPM",
+          "received": 74
+        },
+        {
+          "unitId": "22º BPM",
+          "received": 50
+        },
+        {
+          "unitId": "23º BPM",
+          "received": 37
+        },
+        {
+          "unitId": "24º BPM",
+          "received": 54
+        },
+        {
+          "unitId": "25º BPM",
+          "received": 56
+        },
+        {
+          "unitId": "26º BPM",
+          "received": 77
+        },
+        {
+          "unitId": "27º BPM",
+          "received": 27
+        },
+        {
+          "unitId": "28º BPM",
+          "received": 45
+        },
+        {
+          "unitId": "29º BPM",
+          "received": 34
+        },
+        {
+          "unitId": "30º BPM",
+          "received": 9
+        },
+        {
+          "unitId": "31º BPM",
+          "received": 21
+        },
+        {
+          "unitId": "32º BPM",
+          "received": 22
+        },
+        {
+          "unitId": "33º BPM",
+          "received": 27
+        },
+        {
+          "unitId": "34º BPM",
+          "received": 19
+        }
+      ]
+    }
+  ]
 };
   function freeze(value) {
     if (value && typeof value === "object") { Object.values(value).forEach(freeze); Object.freeze(value); }

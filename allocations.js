@@ -155,10 +155,12 @@
   function mount(document, data) {
     const section = document && document.querySelector('#allocationComparison');
     if (!section) return;
-    const status = section.querySelector('#allocationStatus');
     try { validateData(data); } catch {
-      status.textContent = 'Comparação indisponível';
-      section.querySelector('#allocationMessage').textContent = 'A base de comparação precisa ser conferida.';
+      const error = document.createElement('p');
+      error.className = 'allocation-message';
+      error.setAttribute('role', 'alert');
+      error.textContent = 'Comparação indisponível. A base de comparação precisa ser conferida.';
+      section.replaceChildren(error);
       return;
     }
     syncMainCard(document, data);
@@ -191,19 +193,8 @@
       option.remove();
       select.value = select.options[select.options.length - 1].value;
     }
-    const refDate = data.baseline.referenceDate.split('-').reverse().join('/');
-    section.querySelector('#allocationReference').textContent = 'Base anterior: ' + refDate;
     function render() {
       const comparison = compare(data, select.value || undefined);
-      status.textContent = comparison.ready
-        ? comparison.projected ? 'Classificação registrada · impacto projetado' : 'Alocação confirmada'
-        : 'Aguardando dados de alocação';
-      status.classList.toggle('is-ready', comparison.ready && !comparison.projected);
-      section.querySelector('#allocationMessage').textContent = comparison.ready
-        ? comparison.projected
-          ? 'Lote selecionado: ' + select.selectedOptions[0].textContent + '. A simulação considera todos os classificados disponíveis nos destinos. A apresentação efetiva ainda precisa ser confirmada. O lote é descontado uma única vez da necessidade-base, sem soma ao relatório de ativos de dezembro.'
-          : 'Resultado acumulado até o lote selecionado. O reforço é abatido na própria unidade.'
-        : 'A necessidade anterior está preservada. Os resultados após a inclusão serão exibidos quando a nova alocação for conferida.';
       value('#allocationBefore', comparison.before);
       value('#allocationReceived', comparison.received);
       value('#allocationAfter', comparison.after);

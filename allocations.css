@@ -45,7 +45,9 @@
 .allocation-legend span { display: flex; align-items: center; gap: 7px; }
 .allocation-legend i { width: 18px; height: 10px; border-radius: 3px; background: #92b28b; }
 .allocation-legend span:last-child i { background: #145c40; }
-.allocation-region { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(230px, 2fr) 140px; align-items: center; gap: 22px; padding: 18px 0; border-bottom: 1px solid #d4e3da; }
+.allocation-region { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(230px, 2fr) 140px; align-items: center; gap: 22px; padding: 18px 14px; border-bottom: 1px solid #d4e3da; }
+#allocationRegionRows > .allocation-region:nth-child(odd) { background: #ffffff; }
+#allocationRegionRows > .allocation-region:nth-child(even) { background: #e6f1e9; }
 .allocation-region-label strong { display: block; font-size: 12px; }
 .allocation-region-label span { display: block; margin-top: 5px; font-size: 10px; color: #587363; }
 .allocation-bars { display: grid; gap: 7px; }

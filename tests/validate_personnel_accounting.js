@@ -460,11 +460,34 @@ assert.equal(total(sandbox.regions, row => row.territorialNeed), 1471);
 assert.equal(total(sandbox.regions, row => row.specializedShare), 173);
 assert.equal(total(sandbox.regions, row => row.totalNeed), number(details.battalions.total));
 
-// Ticker totals refer to territorial strength, not the regional need cards.
+// The ticker uses the December snapshot; the historical need baseline stays frozen.
 const ticker = html.match(/<section class="dashboard-ticker"[\s\S]*?<\/section>/)[0];
-for (const [commands, expected] of [[[1, 5], 3683], [[2, 6], 2121], [[3, 7], 1996], [[4, 8], 2441]]) {
-  assert.equal(total(commands, n => details.battalions.crpmTotals[`${n}º CRPM`]), expected);
-  assert(ticker.includes(`<strong>${expected.toLocaleString('pt-BR')} PMs</strong>`));
+const tickerData = JSON.parse(fs.readFileSync(path.join(root, 'data/ticker-efetivo-20261210.json'), 'utf8'));
+assert.equal(tickerData.referenceDate, '2026-12-10');
+assert(ticker.includes('data-reference-date="2026-12-10"'));
+assert.equal(tickerData.classifiedBatchAdded, 0);
+assert.equal(tickerData.units.length, 34);
+assert.deepEqual(tickerData.units.map(unit => unit.battalion).sort((a, b) => a - b), Array.from({length: 34}, (_, i) => i + 1));
+const tickerSourceRows = tickerData.units.flatMap(unit => unit.sourceRows);
+assert.equal(new Set(tickerSourceRows).size, tickerSourceRows.length, 'Each source row must be counted once');
+assert.equal(tickerSourceRows.length, tickerData.sourceRowCount);
+assert.equal(total(tickerData.units, unit => unit.strength), 10013);
+assert.equal(tickerData.total, 10013);
+for (const unit of tickerData.units) {
+  assert(Number.isInteger(unit.strength) && unit.strength >= 0);
+  assert.equal(details.battalions.crpmByUnit[`${unit.battalion}º BPM`], `${unit.crpm}º CRPM`);
 }
+for (const command of tickerData.crpms) {
+  assert.equal(command.strength, total(tickerData.units.filter(unit => unit.crpm === command.crpm), unit => unit.strength));
+}
+for (const [i, commands, expected] of [[0, [1, 5], 3315], [1, [2, 6], 2046], [2, [3, 7], 2100], [3, [4, 8], 2552]]) {
+  const region = tickerData.regions[i];
+  assert.deepEqual(region.crpms, commands);
+  assert.equal(region.strength, expected);
+  assert.equal(total(tickerData.units.filter(unit => commands.includes(unit.crpm)), unit => unit.strength), expected);
+  const label = `${region.name} (${commands[0]}º E ${commands[1]}º CRPM) <strong>${expected.toLocaleString('pt-BR')} PMs</strong>`;
+  assert.equal(ticker.split(label).length - 1, 2, 'Both copies of the animated ticker must match the snapshot');
+}
+assert.equal(total(tickerData.regions, region => region.strength), tickerData.total);
 console.log('Validated all table totals, four regional need cards and territorial ticker.');
 

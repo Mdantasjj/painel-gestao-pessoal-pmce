@@ -1,0 +1,442 @@
+{
+  "referenceDate": "2026-12-10",
+  "sourceFile": "RelatorioQtdAtivo_(10.12.2026_12h11min)_.xls",
+  "sourceSha256": "cf67232a6a053774e8514a565aabb035b87576a4c4c3149af357a71f77b5ca87",
+  "sheet": "Resumo",
+  "scope": "34 BPMs territoriais, incluindo sedes e unidades subordinadas; sem sedes dos CRPMs e sem especializadas",
+  "method": "Soma dos efetivos do relatorio, com cada linha de origem atribuida a um unico BPM. Nenhum acrescimo do lote de 1491 classificados.",
+  "classifiedBatchAdded": 0,
+  "total": 10013,
+  "sourceRowCount": 123,
+  "units": [
+    {
+      "battalion": 1,
+      "crpm": 8,
+      "strength": 296,
+      "sourceRows": [
+        319,
+        324,
+        325
+      ]
+    },
+    {
+      "battalion": 2,
+      "crpm": 4,
+      "strength": 560,
+      "sourceRows": [
+        283,
+        290,
+        291,
+        292,
+        293,
+        295,
+        296
+      ]
+    },
+    {
+      "battalion": 3,
+      "crpm": 3,
+      "strength": 451,
+      "sourceRows": [
+        241,
+        246,
+        247,
+        248,
+        249
+      ]
+    },
+    {
+      "battalion": 4,
+      "crpm": 7,
+      "strength": 227,
+      "sourceRows": [
+        264,
+        268,
+        269
+      ]
+    },
+    {
+      "battalion": 5,
+      "crpm": 1,
+      "strength": 355,
+      "sourceRows": [
+        150,
+        157,
+        158,
+        159
+      ]
+    },
+    {
+      "battalion": 6,
+      "crpm": 1,
+      "strength": 333,
+      "sourceRows": [
+        155,
+        174,
+        175,
+        176
+      ]
+    },
+    {
+      "battalion": 7,
+      "crpm": 3,
+      "strength": 331,
+      "sourceRows": [
+        242,
+        251,
+        252,
+        253
+      ]
+    },
+    {
+      "battalion": 8,
+      "crpm": 5,
+      "strength": 287,
+      "sourceRows": [
+        181,
+        186,
+        187
+      ]
+    },
+    {
+      "battalion": 9,
+      "crpm": 8,
+      "strength": 316,
+      "sourceRows": [
+        320,
+        327,
+        328,
+        329,
+        330
+      ]
+    },
+    {
+      "battalion": 10,
+      "crpm": 4,
+      "strength": 215,
+      "sourceRows": [
+        284,
+        298,
+        299
+      ]
+    },
+    {
+      "battalion": 11,
+      "crpm": 7,
+      "strength": 433,
+      "sourceRows": [
+        265,
+        271,
+        272,
+        273
+      ]
+    },
+    {
+      "battalion": 12,
+      "crpm": 2,
+      "strength": 301,
+      "sourceRows": [
+        203,
+        207,
+        208
+      ]
+    },
+    {
+      "battalion": 13,
+      "crpm": 4,
+      "strength": 152,
+      "sourceRows": [
+        285,
+        301,
+        302,
+        303,
+        305
+      ]
+    },
+    {
+      "battalion": 14,
+      "crpm": 6,
+      "strength": 350,
+      "sourceRows": [
+        221,
+        226,
+        227
+      ]
+    },
+    {
+      "battalion": 15,
+      "crpm": 6,
+      "strength": 254,
+      "sourceRows": [
+        222,
+        229,
+        230
+      ]
+    },
+    {
+      "battalion": 16,
+      "crpm": 5,
+      "strength": 353,
+      "sourceRows": [
+        182,
+        189,
+        190,
+        191
+      ]
+    },
+    {
+      "battalion": 17,
+      "crpm": 1,
+      "strength": 349,
+      "sourceRows": [
+        151,
+        161,
+        162
+      ]
+    },
+    {
+      "battalion": 18,
+      "crpm": 1,
+      "strength": 357,
+      "sourceRows": [
+        152,
+        164,
+        165
+      ]
+    },
+    {
+      "battalion": 19,
+      "crpm": 5,
+      "strength": 402,
+      "sourceRows": [
+        183,
+        193,
+        194,
+        195
+      ]
+    },
+    {
+      "battalion": 20,
+      "crpm": 1,
+      "strength": 356,
+      "sourceRows": [
+        153,
+        167,
+        168,
+        169
+      ]
+    },
+    {
+      "battalion": 21,
+      "crpm": 1,
+      "strength": 306,
+      "sourceRows": [
+        154,
+        171,
+        172
+      ]
+    },
+    {
+      "battalion": 22,
+      "crpm": 5,
+      "strength": 217,
+      "sourceRows": [
+        184,
+        197,
+        198
+      ]
+    },
+    {
+      "battalion": 23,
+      "crpm": 2,
+      "strength": 353,
+      "sourceRows": [
+        204,
+        210,
+        211,
+        212,
+        213
+      ]
+    },
+    {
+      "battalion": 24,
+      "crpm": 6,
+      "strength": 282,
+      "sourceRows": [
+        223,
+        232,
+        233
+      ]
+    },
+    {
+      "battalion": 25,
+      "crpm": 6,
+      "strength": 183,
+      "sourceRows": [
+        224,
+        235,
+        236
+      ]
+    },
+    {
+      "battalion": 26,
+      "crpm": 2,
+      "strength": 323,
+      "sourceRows": [
+        205,
+        215,
+        216
+      ]
+    },
+    {
+      "battalion": 27,
+      "crpm": 3,
+      "strength": 222,
+      "sourceRows": [
+        243,
+        255,
+        256
+      ]
+    },
+    {
+      "battalion": 28,
+      "crpm": 3,
+      "strength": 181,
+      "sourceRows": [
+        244,
+        258,
+        259
+      ]
+    },
+    {
+      "battalion": 29,
+      "crpm": 7,
+      "strength": 255,
+      "sourceRows": [
+        266,
+        275,
+        276,
+        278
+      ]
+    },
+    {
+      "battalion": 30,
+      "crpm": 8,
+      "strength": 230,
+      "sourceRows": [
+        321,
+        332,
+        333,
+        335
+      ]
+    },
+    {
+      "battalion": 31,
+      "crpm": 8,
+      "strength": 174,
+      "sourceRows": [
+        322,
+        337,
+        338
+      ]
+    },
+    {
+      "battalion": 32,
+      "crpm": 4,
+      "strength": 237,
+      "sourceRows": [
+        286,
+        307,
+        308
+      ]
+    },
+    {
+      "battalion": 33,
+      "crpm": 4,
+      "strength": 152,
+      "sourceRows": [
+        287,
+        310,
+        311
+      ]
+    },
+    {
+      "battalion": 34,
+      "crpm": 4,
+      "strength": 220,
+      "sourceRows": [
+        288,
+        313,
+        314
+      ]
+    }
+  ],
+  "crpms": [
+    {
+      "crpm": 1,
+      "strength": 2056
+    },
+    {
+      "crpm": 2,
+      "strength": 977
+    },
+    {
+      "crpm": 3,
+      "strength": 1185
+    },
+    {
+      "crpm": 4,
+      "strength": 1536
+    },
+    {
+      "crpm": 5,
+      "strength": 1259
+    },
+    {
+      "crpm": 6,
+      "strength": 1069
+    },
+    {
+      "crpm": 7,
+      "strength": 915
+    },
+    {
+      "crpm": 8,
+      "strength": 1016
+    }
+  ],
+  "regions": [
+    {
+      "name": "CAPITAL",
+      "crpms": [
+        1,
+        5
+      ],
+      "strength": 3315
+    },
+    {
+      "name": "METROPOLITANA",
+      "crpms": [
+        2,
+        6
+      ],
+      "strength": 2046
+    },
+    {
+      "name": "NORTE",
+      "crpms": [
+        3,
+        7
+      ],
+      "strength": 2100
+    },
+    {
+      "name": "SUL",
+      "crpms": [
+        4,
+        8
+      ],
+      "strength": 2552
+    }
+  ]
+}

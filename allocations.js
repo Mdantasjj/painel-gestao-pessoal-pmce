@@ -116,8 +116,12 @@
       reduction: ready ? before - after : null,
       percent: ready ? before ? (before - after) * 100 / before : 0 : null };
   }
-  const format = (value) => value == null ? '—' : value.toLocaleString('pt-BR');
-  const formatSigned = (value) => value == null ? '—' : value > 0 ? '+' + format(value) : value < 0 ? '−' + format(-value) : '0';
+  const format = (value, options) => value == null ? '—' : value.toLocaleString('pt-BR', options);
+  function formatSigned(value, options) {
+    if (value == null) return '—';
+    const amount = format(Math.abs(value), options);
+    return value > 0 ? '+' + amount : value < 0 ? '−' + amount : amount;
+  }
   function changeTone(value, metric = 'strength') {
     if (value == null || value === 0) return 'neutral';
     return (metric === 'need' ? value < 0 : value > 0) ? 'gain' : 'loss';
@@ -240,6 +244,7 @@
         row.append(element('td', '', format(crpm.surplus)));
         crpmBody.append(row);
       });
+      const unitNumberOptions = { minimumIntegerDigits: 2 };
       [...comparison.units].sort((left, right) => {
         const kind = Number(left.kind === 'specialized') - Number(right.kind === 'specialized');
         return kind || left.name.localeCompare(right.name, 'pt-BR', { numeric: true });
@@ -249,12 +254,12 @@
         heading.scope = 'row';
         row.append(heading);
         row.append(element('td', '', unit.crpm || 'Especializada'));
-        row.append(element('td', '', format(unit.before)));
-        row.append(element('td', 'allocation-change--' + changeTone(unit.received), formatSigned(unit.received)));
-        row.append(element('td', '', format(unit.after)));
+        row.append(element('td', '', format(unit.before, unitNumberOptions)));
+        row.append(element('td', 'allocation-change--' + changeTone(unit.received), formatSigned(unit.received, unitNumberOptions)));
+        row.append(element('td', '', format(unit.after, unitNumberOptions)));
         const difference = unit.after == null ? null : unit.after - unit.before;
-        row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference)));
-        row.append(element('td', '', format(unit.surplus)));
+        row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference, unitNumberOptions)));
+        row.append(element('td', '', format(unit.surplus, unitNumberOptions)));
         tbody.append(row);
       });
       section.querySelector('#allocationTableSummary').textContent = 'Total: ' + format(comparison.before) +

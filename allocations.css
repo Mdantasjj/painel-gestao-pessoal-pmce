@@ -39,27 +39,28 @@
 .allocation-summary strong { display: block; font-size: clamp(30px, 3.4vw, 48px); font-variant-numeric: tabular-nums; letter-spacing: -.05em; line-height: 1; }
 .allocation-summary small { display: block; margin-top: 6px; color: #466b55; font-size: 11px; }
 .allocation-region-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #bdd5c7; }
-.allocation-region-heading h3 { margin: 0; font-size: 20px; }
-.allocation-region-heading p { margin: 6px 0; color: #587363; font-size: 11px; line-height: 1.5; }
-.allocation-legend { display: flex; align-items: center; gap: 16px; color: #365842; font-size: 11px; }
+.allocation-region-heading h3 { margin: 0; font-size: 22px; font-weight: 700; }
+.allocation-region-heading p { margin: 6px 0; color: #587363; font-size: 13px; font-weight: 700; line-height: 1.5; }
+.allocation-legend { display: flex; align-items: center; gap: 16px; color: #365842; font-size: 13px; font-weight: 700; }
 .allocation-legend span { display: flex; align-items: center; gap: 7px; }
 .allocation-legend i { width: 18px; height: 10px; border-radius: 3px; background: #92b28b; }
 .allocation-legend span:last-child i { background: #145c40; }
 .allocation-region { display: grid; grid-template-columns: minmax(180px, 1fr) minmax(230px, 2fr) 140px; align-items: center; gap: 22px; padding: 18px 14px; border-bottom: 1px solid #d4e3da; }
 #allocationRegionRows > .allocation-region:nth-child(odd) { background: #ffffff; }
 #allocationRegionRows > .allocation-region:nth-child(even) { background: #e6f1e9; }
-.allocation-region-label strong { display: block; font-size: 12px; }
-.allocation-region-label span { display: block; margin-top: 5px; font-size: 10px; color: #587363; }
+.allocation-region-label strong { display: block; font-size: 16px; font-weight: 700; }
+.allocation-region-label span { display: block; margin-top: 5px; font-size: 13px; font-weight: 700; color: #587363; }
 .allocation-bars { display: grid; gap: 7px; }
 @media (min-width: 721px) { .allocation-bars { width: min(88%, 840px); } }
-.allocation-bar-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 42px; align-items: center; gap: 9px; font-size: 12px; }
-.allocation-period { color: #39594b; font-size: 15px; font-weight: 700; }
-.allocation-bar-row strong { font-variant-numeric: tabular-nums; }
+.allocation-bar-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 42px; align-items: center; gap: 9px; font-size: 16px; }
+.allocation-period { color: #39594b; font-size: 17px; font-weight: 700; }
+.allocation-bar-row strong { font-weight: 700; font-variant-numeric: tabular-nums; }
 .allocation-bar-track { height: 14px; background: #e5eee8; border-radius: 4px; overflow: hidden; }
 .allocation-bar-track.is-pending { border: 1px dashed #c0d4c6; background: transparent; }
 .allocation-bar { display: block; height: 100%; border-radius: 4px; background: #92b28b; }
 .allocation-bar--after { background: #145c40; }
-.allocation-region-received { justify-self: end; padding: 8px 10px; border-radius: 9px; background: #e1efe5; color: #456851; font-size: 10px; font-weight: 700; text-align: center; }
+.allocation-region-received { justify-self: end; padding: 8px 10px; border-radius: 9px; background: #e1efe5; color: #456851; font-size: 14px; font-weight: 700; text-align: center; }
+#allocationRegionRows + .personnel-color-legend .allocation-change { font-size: 13px; font-weight: 700; }
 .allocation-surplus { padding: 12px; border-left: 3px solid #9ba95b; color: #546331; background: #f1f5de; font-size: 12px; line-height: 1.6; }
 .allocation-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; }
 .allocation-footer p { max-width: 690px; margin: 0; color: #587363; font-size: 11px; line-height: 1.6; }

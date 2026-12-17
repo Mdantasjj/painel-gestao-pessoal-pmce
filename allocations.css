@@ -52,8 +52,8 @@
 .allocation-region-label span { display: block; margin-top: 5px; font-size: 10px; color: #587363; }
 .allocation-bars { display: grid; gap: 7px; }
 @media (min-width: 721px) { .allocation-bars { width: min(88%, 840px); } }
-.allocation-bar-row { display: grid; grid-template-columns: 54px minmax(0, 1fr) 42px; align-items: center; gap: 9px; font-size: 12px; }
-.allocation-period { color: #39594b; font-size: 13px; font-weight: 700; }
+.allocation-bar-row { display: grid; grid-template-columns: 56px minmax(0, 1fr) 42px; align-items: center; gap: 9px; font-size: 12px; }
+.allocation-period { color: #39594b; font-size: 15px; font-weight: 700; }
 .allocation-bar-row strong { font-variant-numeric: tabular-nums; }
 .allocation-bar-track { height: 14px; background: #e5eee8; border-radius: 4px; overflow: hidden; }
 .allocation-bar-track.is-pending { border: 1px dashed #c0d4c6; background: transparent; }

@@ -12,7 +12,6 @@
 .battalion-exit-value.allocation-change--neutral strong { color: #56616b; }
 .battalion-exit-value[class*="allocation-change--"] { padding: 4px 7px; border-radius: 6px; }
 .personnel-color-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
-.metric-card[data-allocation-summary] .metric-change-reference { display: block; width: fit-content; margin: 8px 0 0; line-height: 1.4; }
 .metric-card[data-allocation-summary] .metric-before-reference { color: #56616b; background: #edf0f2; border-color: #d1d9df; }
 .allocation-modal-link { display: inline-block; margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: #145c40; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; }
 @media (max-width: 560px) {

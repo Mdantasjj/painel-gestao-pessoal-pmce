@@ -18,7 +18,6 @@
 .metrics .metric-card[data-allocation-summary] .metric-before-reference { width: fit-content; max-width: 100%; margin: 7px 0 0; padding: 3px 7px; gap: 6px; }
 .metrics .metric-card[data-allocation-summary] .metric-before-reference span { font-size: 11px; }
 .metrics .metric-card[data-allocation-summary] .metric-before-reference strong { font-size: 14px; }
-.metrics .metric-card[data-allocation-summary] .metric-change-reference { max-width: 100%; margin: 6px 0 0; padding: 3px 6px; font-size: 12px; line-height: 1.35; }
 .metrics .metric-card[data-allocation-summary] .metric-foot { margin-top: 10px; }
 @media (min-width: 1600px) {
   .metrics > .metric-card { min-height: 216px; padding: 18px 18px 44px; }

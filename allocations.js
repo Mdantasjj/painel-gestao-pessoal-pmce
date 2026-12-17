@@ -131,15 +131,6 @@
       ? result.projected ? 'PMs · necessidade projetada após classificação' : 'PMs · necessidade após alocação'
       : 'PMs · necessidade-base anterior à classificação';
     card.querySelector('.metric-before-reference strong').textContent = format(result.before) + ' PMs';
-    const badge = card.querySelector('.metric-change-reference');
-    badge.hidden = !result.ready;
-    if (result.ready) {
-      const difference = result.after - result.before;
-      badge.className = 'metric-change-reference allocation-change allocation-change--' + changeTone(difference, 'need');
-      badge.textContent = difference === 0 ? 'Sem alteração na necessidade'
-        : formatSigned(difference) + ' PMs de necessidade · ' +
-          formatSigned(Number((difference * 100 / Math.max(1, result.before)).toFixed(1))) + '%';
-    }
     const territorial = result.units.filter((unit) => unit.kind === 'territorial');
     const specialized = result.units.filter((unit) => unit.kind === 'specialized');
     card.querySelector('.metric-foot span').textContent = result.ready

@@ -36,7 +36,7 @@
 .allocation-summary article { min-width: 0; padding: 18px; border: 1px solid #c3dfce; border-radius: 12px; background: linear-gradient(130deg, #dcefe4, #f1f9f4); }
 .allocation-summary h3 { min-height: 30px; margin: 0 0 18px; padding-left: 10px; border-left: 3px solid #50ac70; font-size: 11px; line-height: 1.4; }
 .allocation-summary strong { display: block; font-size: clamp(30px, 3.4vw, 48px); font-variant-numeric: tabular-nums; letter-spacing: -.05em; line-height: 1; }
-.allocation-summary small { display: block; margin-top: 6px; color: #466b55; font-size: 11px; }
+.allocation-summary small { display: block; margin-top: 6px; color: #466b55; font-size: 14px; font-weight: 700; line-height: 1.4; }
 .allocation-region-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 26px; padding-top: 22px; border-top: 1px solid #bdd5c7; }
 .allocation-region-heading h3 { margin: 0; font-size: 22px; font-weight: 700; }
 .allocation-region-heading p { margin: 6px 0; color: #587363; font-size: 13px; font-weight: 700; line-height: 1.5; }

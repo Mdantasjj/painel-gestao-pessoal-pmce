@@ -148,6 +148,5 @@
 .cotam-line b { color: #9a263a; }
 .allocation-unit-details .allocation-table-scroll table { font-size: clamp(16px, 1.35vw, 24px); }
 .allocation-unit-details .allocation-table-scroll thead th:first-child { min-width: 160px; }
-.allocation-unit-details .allocation-table-scroll thead th:nth-child(6) { width: 1%; }
 @media print { .allocation-comparison { break-before: page; box-shadow: none; } .allocation-controls, .allocation-detail-actions { display: none; } .allocation-summary article, .allocation-region { break-inside: avoid; } }
 

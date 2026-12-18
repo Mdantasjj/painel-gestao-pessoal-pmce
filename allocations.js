@@ -308,7 +308,6 @@
         row.append(heading);
         row.append(element('td', '', format(crpm.before)));
         row.append(element('td', 'allocation-change--' + changeTone(crpm.received), formatSigned(crpm.received)));
-        row.append(element('td', 'allocation-change--' + changeTone(crpm.transfer), formatSigned(crpm.transfer, {minimumIntegerDigits: 2})));
         row.append(element('td', '', format(crpm.reduction)));
         row.append(element('td', '', format(crpm.after)));
         const difference = crpm.after == null ? null : crpm.after - crpm.before;
@@ -328,7 +327,6 @@
         row.append(element('td', '', unit.crpm || 'Especializada'));
         row.append(element('td', '', format(unit.before, unitNumberOptions)));
         row.append(element('td', 'allocation-change--' + changeTone(unit.received), formatSigned(unit.received, unitNumberOptions)));
-        row.append(element('td', 'allocation-change--' + changeTone(unit.transfer), formatSigned(unit.transfer, unitNumberOptions)));
         row.append(element('td', '', format(unit.after, unitNumberOptions)));
         const difference = unit.after == null ? null : unit.after - unit.before;
         row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference, unitNumberOptions)));

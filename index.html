@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="presentation.css?v=regional-green-20261028" />
-    <link rel="stylesheet" href="allocations.css?v=botoes-alinhados-20261218" />
+    <link rel="stylesheet" href="allocations.css?v=reforco-adicional-20261218" />
     <link rel="stylesheet" href="compact-cards.css?v=sem-selo-20261217" />
   </head>
   <body>
@@ -116,9 +116,9 @@
         </div>
         <div class="allocation-summary" aria-label="Resumo da comparação">
           <article><h3>NECESSIDADE PESQUISADA NAS OPM 2025-2026</h3><strong id="allocationBefore">1.644</strong><small><b>PMs</b> - Policiais Militares</small></article>
-          <article><h3>POLICIAIS CLASSIFICADOS COM O ESTUDO TÉCNICO 2026.2</h3><strong id="allocationReceived">—</strong><small>Classificações registradas</small></article>
-          <article><h3>NECESSIDADE PROJETADA APÓS CLASSIFICAÇÃO</h3><strong id="allocationAfter">—</strong><small><b>PMs</b> - Policiais Militares</small></article>
-          <article><h3>REDUÇÃO PROJETADA DA NECESSIDADE</h3><strong id="allocationPercent">—</strong><small>Sobre a base anterior</small></article>
+          <article><h3>EFETIVO CLASSIFICADO COM O ESTUDO TÉCNICO 2026.2</h3><strong id="allocationReceived">—</strong><small>Classificações registradas</small></article>
+          <article><h3>NECESSIDADE REMANESCENTE</h3><strong id="allocationAfter">—</strong><small><b>PMs</b> - Policiais Militares</small></article>
+          <article><h3>REDUÇÃO DA NECESSIDADE</h3><strong id="allocationPercent">—</strong><small>Sobre a necessidade pesquisada</small></article>
         </div>
         <div class="allocation-region-heading">
           <div><h3>Comparação por região</h3><p>BPMs agrupados pelos CRPMs. Especializadas apresentadas separadamente.</p></div>
@@ -135,17 +135,17 @@
           <button class="allocation-crpm-toggle" id="allocationCrpmToggle" type="button" aria-expanded="false" aria-controls="allocationCrpmDetails">Ver comparação por CRPM</button>
           <button class="allocation-unit-toggle" id="allocationUnitToggle" type="button" aria-expanded="false" aria-controls="allocationUnitDetails">Ver por unidade →</button>
         </div>
-        <p class="allocation-reference-note">Base preservada de 10/11/2026. O cenário isola o lote de classificação e mantém as demais movimentações fora do cálculo.</p>
+        <p class="allocation-reference-note">A projeção considera a necessidade pesquisada em 10/11/2026 e a classificação selecionada. As demais movimentações ficam fora do cálculo.</p>
         <div class="allocation-crpm-details" id="allocationCrpmDetails" hidden>
           <div class="allocation-table-scroll" role="region" aria-label="Comparação da necessidade por CRPM" tabindex="0">
-            <table><caption>O total por CRPM soma os valores calculados em cada batalhão.</caption><thead><tr><th scope="col">CRPM</th><th scope="col">Antes</th><th scope="col">Classificados/alocados</th><th scope="col">Necessidade atendida</th><th scope="col">Depois projetado</th><th scope="col">Variação da necessidade</th><th scope="col">PMs além da necessidade</th></tr></thead><tbody id="allocationCrpmRows"></tbody></table>
+            <table><caption>O total por CRPM soma os valores calculados em cada batalhão.</caption><thead><tr><th scope="col">CRPM</th><th scope="col">Necessidade pesquisada</th><th scope="col">Efetivo classificado</th><th scope="col">Necessidade atendida</th><th scope="col">Necessidade remanescente</th><th scope="col">Redução da necessidade</th><th scope="col">Reforço adicional</th></tr></thead><tbody id="allocationCrpmRows"></tbody></table>
           </div>
         </div>
         <div class="allocation-unit-details" id="allocationUnitDetails" hidden>
           <h3>Comparação por unidade</h3>
-          <p class="allocation-unit-guide" id="allocationUnitGuide"><strong>Como ler a última coluna.</strong> Se faltavam 24 PMs e 27 foram classificados para a unidade, aparecem <strong>03</strong> PMs além da necessidade. Com 24 classificados ou menos, aparece <strong>00</strong>.</p>
+          <p class="allocation-unit-guide" id="allocationUnitGuide"><strong>Reforço adicional</strong> é a quantidade de PMs classificados acima da necessidade pesquisada em cada unidade. Se faltavam 24 PMs e foram classificados 27, o reforço adicional é de <strong>03</strong> PMs. Com 24 classificados ou menos, a coluna mostra <strong>00</strong>.</p>
           <div class="allocation-table-scroll" role="region" aria-label="Tabela de necessidade por unidade" aria-describedby="allocationUnitGuide" tabindex="0">
-            <table><caption>Necessidade em PMs por batalhão e unidade especializada</caption><thead><tr><th scope="col">Unidade</th><th scope="col">CRPM / Grupo</th><th scope="col">Antes</th><th scope="col">Classificados/<wbr>alocados</th><th scope="col">Depois projetado</th><th scope="col">Variação da necessidade</th><th scope="col">PMs além da necessidade</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
+            <table><caption>Necessidade em PMs por batalhão e unidade especializada</caption><thead><tr><th scope="col">Unidade</th><th scope="col">CRPM / Grupo</th><th scope="col">Necessidade pesquisada</th><th scope="col">Efetivo classificado</th><th scope="col">Necessidade remanescente</th><th scope="col">Redução da necessidade</th><th scope="col">Reforço adicional</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
           </div>
           <p class="allocation-table-summary" id="allocationTableSummary"></p>
         </div>
@@ -165,9 +165,9 @@
       </section>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="presentation.js?v=restaurado-20261211"></script>
+    <script src="presentation.js?v=reforco-adicional-20261218"></script>
     <script src="allocation-data.js?v=classificacao-20261211"></script>
-    <script src="allocations.js?v=botoes-alinhados-20261218"></script>
+    <script src="allocations.js?v=reforco-adicional-20261218"></script>
   </body>
 </html>
 

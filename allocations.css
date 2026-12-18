@@ -21,13 +21,13 @@
 }
 .allocation-comparison { min-width: 0; padding: clamp(20px, 2.4vw, 36px); border: 1px solid #97bfaa; border-radius: 17px; background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(238,248,242,.94)); box-shadow: 0 12px 30px rgba(10,50,35,.08); color: #174b35; }
 .allocation-comparison [hidden] { display: none !important; }
-.allocation-heading { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; }
+.allocation-heading { margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px 24px; }
 .allocation-heading h2 { margin: 0 0 12px; font-size: clamp(22px, 2vw, 31px); letter-spacing: -.035em; line-height: 1.2; }
-.allocation-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.allocation-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px 24px; }
 .allocation-controls label { display: grid; gap: 5px; color: #436352; font-size: 11px; font-weight: 700; }
 .allocation-controls select { width: 230px; max-width: 100%; min-height: 40px; padding: 8px 10px; border: 1px solid #b6d1c2; border-radius: 8px; background: #fff; color: #244d38; font-size: 12px; }
 .allocation-controls select:disabled { opacity: 1; color: #5a6e61; background: #edf3ef; cursor: default; }
-.allocation-view { display: flex; padding: 3px; border: 1px solid #b6d1c2; border-radius: 9px; background: #f9fcfa; }
+.allocation-view { display: flex; gap: 6px; padding: 3px; border: 1px solid #b6d1c2; border-radius: 9px; background: #f9fcfa; }
 .allocation-view button { min-height: 33px; padding: 7px 12px; border: 0; border-radius: 6px; background: transparent; color: #355d47; font-size: 12px; cursor: pointer; }
 .allocation-view button[aria-pressed="true"] { color: #fff; background: #145c40; box-shadow: 0 3px 8px #145c4020; }
 .allocation-comparison button:focus-visible, .allocation-comparison select:focus-visible { outline: 3px solid #40a776; outline-offset: 3px; }
@@ -78,6 +78,7 @@
 .allocation-table-scroll td, .allocation-table-scroll th { padding: 11px 12px; border-bottom: 1px solid #dfebe3; text-align: right; white-space: nowrap; }
 .allocation-table-scroll th:first-child, .allocation-table-scroll td:nth-child(2), .allocation-table-scroll th:nth-child(2) { text-align: left; }
 .allocation-table-scroll thead { color: #fff; background: #145c40; }
+.allocation-crpm-details thead th { white-space: normal; }
 .allocation-table-scroll tbody th { color: #24543a; }
 .allocation-table-scroll tbody tr:nth-child(even) { background: #f2f8f4; }
 .allocation-unit-details .allocation-table-scroll table {

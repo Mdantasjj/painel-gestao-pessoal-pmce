@@ -200,7 +200,8 @@
       const extra = section.querySelector('#allocationSurplus');
       extra.hidden = !comparison.surplus;
       extra.textContent = comparison.surplus
-        ? format(comparison.surplus) + ' PMs além da necessidade nas unidades de destino. Esse total é a soma da última coluna da tabela por unidade.' : '';
+        ? 'Reforço adicional de efetivo: ' + format(comparison.surplus) + ' PMs em ' +
+          format(comparison.units.filter((unit) => unit.surplus > 0).length) + ' unidades. O total corresponde à soma da última coluna da tabela por unidade.' : '';
       const scale = Math.max(1, ...comparison.regions.map((region) => region.before));
       graph.replaceChildren();
       comparison.regions.forEach((region) => {
@@ -264,8 +265,9 @@
         row.append(element('td', '', format(unit.surplus, unitNumberOptions)));
         tbody.append(row);
       });
-      section.querySelector('#allocationTableSummary').textContent = 'Total: ' + format(comparison.before) +
-        ' PMs antes · ' + format(comparison.received) + ' classificados/alocados · ' + format(comparison.after) + ' de necessidade projetada · ' + format(comparison.surplus) + ' PMs além da necessidade nas unidades de destino.';
+      section.querySelector('#allocationTableSummary').textContent = 'Necessidade pesquisada: ' + format(comparison.before) +
+        ' PMs · Efetivo classificado: ' + format(comparison.received) + ' PMs · Necessidade remanescente: ' +
+        format(comparison.after) + ' PMs · Reforço adicional: ' + format(comparison.surplus) + ' PMs.';
       modes.forEach((mode) => mode.setAttribute('aria-pressed', String(mode.dataset.allocationView === view)));
     }
     modes.forEach((mode) => mode.addEventListener('click', () => { view = mode.dataset.allocationView; render(); }));

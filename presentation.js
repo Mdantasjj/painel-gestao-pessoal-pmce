@@ -2068,10 +2068,10 @@ function renderMetricDetail(key) {
     metricDetailTitle.textContent = formatAllocation(allocation.after) + ' PMs de necessidade ' + (allocation.projected ? 'projetada' : 'após alocação');
     allocationOverview = `
       <div class="allocation-summary" aria-label="Resumo da necessidade após classificação">
-        <article><h3>NECESSIDADE ANTERIOR</h3><strong>${formatAllocation(allocation.before)}</strong><small>PMs</small></article>
-        <article><h3>CLASSIFICADOS/ALOCADOS</h3><strong>${formatAllocation(allocation.received)}</strong><small>PMs</small></article>
-        <article><h3>NECESSIDADE ${allocation.projected ? 'PROJETADA' : 'APÓS ALOCAÇÃO'}</h3><strong>${formatAllocation(allocation.after)}</strong><small>PMs</small></article>
-        <article><h3>NECESSIDADE ATENDIDA</h3><strong>${formatAllocation(allocation.reduction)}</strong><small>PMs</small></article>
+        <article><h3>NECESSIDADE PESQUISADA</h3><strong>${formatAllocation(allocation.before)}</strong><small>PMs</small></article>
+        <article><h3>EFETIVO CLASSIFICADO</h3><strong>${formatAllocation(allocation.received)}</strong><small>PMs</small></article>
+        <article><h3>NECESSIDADE REMANESCENTE</h3><strong>${formatAllocation(allocation.after)}</strong><small>PMs</small></article>
+        <article><h3>REDUÇÃO DA NECESSIDADE</h3><strong>${formatAllocation(allocation.reduction)}</strong><small>PMs</small></article>
       </div>
       <p class="detail-methodology">O lote é descontado uma única vez da necessidade de cada unidade, sem compensação entre batalhões. ${allocation.projected ? 'A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.' : ''}</p>
       <a class="allocation-modal-link" id="allocationFullComparison" href="#allocationComparison">Ver comparação por CRPM e batalhão →</a>

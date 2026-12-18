@@ -129,43 +129,48 @@
     const ready = batches.length > 0;
     // O recorte é independente do histórico e exclui os 1.491 já presentes no lote.
     // A referência do painel é 10/11, mas o SAPM de movimentos fecha em 30/09 (BPGEP em 04/11).
-    const transfers = new Map();
     const study = data.movements;
+    const changes = new Map();
     if (study && batches.some(batch => batch.id === study.batchId)) {
-      for (const record of study.units) {
-        transfers.set(record.unitId, sum(record.changes, 'entered') - sum(record.changes, 'left'));
-      }
+      for (const record of study.units) changes.set(record.unitId, record.changes);
     }
-    const units = data.baseline.units.map((unit) => {
+    // O lote não faz parte das entradas de changes. Só a necessidade tem piso zero.
+    const units = data.baseline.units.map(unit => {
+      const modes = changes.get(unit.id) || [];
       const allocated = ready ? received.get(unit.id) || 0 : null;
-      const transfer = transfers.get(unit.id) || 0;
-      const gap = unit.need - transfer - allocated;
-      return { ...unit, transfer, crpm: crpmByUnit[unit.id] ? crpmByUnit[unit.id] + 'º CRPM' : null, before: unit.need, received: allocated,
-        after: ready ? Math.max(0, gap) : null,
-        surplus: ready ? Math.min(allocated, Math.max(0, -gap)) : null };
+      const incoming = sum(modes, 'entered');
+      const outgoing = sum(modes, 'left');
+      const transferredIn = modes.find(m => m.mode === 'TRANSFERÊNCIA')?.entered || 0;
+      const exchanges = modes.find(m => m.mode === 'PERMUTA - CONSENSUAL')?.entered || 0;
+      const entries = ready ? incoming + allocated : null;
+      const net = ready ? entries - outgoing : null;
+      const after = ready ? Math.max(0, unit.need - net) : null;
+      const additional = ready ? Math.max(0, net - unit.need) : null;
+      return { ...unit, crpm: crpmByUnit[unit.id] ? crpmByUnit[unit.id] + 'º CRPM' : null,
+        before: unit.need, received: allocated, entries, transferredIn, exchanges, otherIn: incoming - transferredIn,
+        outgoing, transfer: incoming - outgoing, net, after, additional,
+        covered: ready ? Math.max(0, unit.need - after) : null,
+        surplus: ready ? Math.min(allocated, additional) : null };
     });
-    const groups = regions.map((region) => {
-      const members = units.filter((unit) => unit.region === region.id);
-      return { ...region, transfer: sum(members, 'transfer'), before: sum(members, 'before'),
-        received: ready ? sum(members, 'received') : null,
-        after: ready ? sum(members, 'after') : null,
-        surplus: ready ? sum(members, 'surplus') : null };
-    });
+    // Somar o que cada unidade recebeu e o que conseguiu atender, sem compensação entre destinos.
+    function summarize(members) {
+      const result = { before: sum(members, 'before'), transfer: sum(members, 'transfer') };
+      for (const key of ['entries', 'received', 'transferredIn', 'exchanges', 'otherIn', 'outgoing',
+                         'net', 'covered', 'after', 'additional', 'surplus']) {
+        result[key] = ready ? sum(members, key) : null;
+      }
+      result.reduction = ready ? result.before - result.after : null;
+      return result;
+    }
+    const groups = regions.map(region => ({ ...region,
+      ...summarize(units.filter(unit => unit.region === region.id)) }));
     const crpms = Array.from({ length: 8 }, (_, index) => {
       const name = (index + 1) + 'º CRPM';
-      const members = units.filter((unit) => unit.crpm === name);
-      const before = sum(members, 'before');
-      const after = ready ? sum(members, 'after') : null;
-      return { name, before, after, transfer: sum(members, 'transfer'), received: ready ? sum(members, 'received') : null,
-        reduction: ready ? before - after : null, surplus: ready ? sum(members, 'surplus') : null };
+      return { name, ...summarize(units.filter(unit => unit.crpm === name)) };
     });
-    const before = data.baseline.totalNeed;
-    const after = ready ? sum(units, 'after') : null;
-    return { ready, projected: batches.some((batch) => batch.status === 'classified'), units, crpms, regions: groups, before,
-      received: ready ? sum(units, 'received') : null, after,
-      surplus: ready ? sum(units, 'surplus') : null,
-      reduction: ready ? before - after : null,
-      percent: ready ? before ? (before - after) * 100 / before : 0 : null };
+    const total = summarize(units);
+    return { ready, projected: batches.some(batch => batch.status === 'classified'), units, crpms, regions: groups,
+      ...total, percent: ready ? total.before ? total.reduction * 100 / total.before : 0 : null };
   }
   function format(value, options) {
     if (value == null) return '—';
@@ -251,44 +256,18 @@
       const extra = section.querySelector('#allocationSurplus');
       extra.hidden = !comparison.surplus;
       extra.textContent = comparison.surplus
-        ? 'Reforço estratégico de efetivo: ' + format(comparison.surplus) + ' PMs em ' +
-          format(comparison.units.filter((unit) => unit.surplus > 0).length) + ' unidades. O total corresponde à soma da última coluna da tabela por unidade.' : '';
-      const detail = section.querySelector('#cotamTransfers');
+        ? 'Reforço estratégico de efetivo · ' + format(comparison.surplus) + ' PMs do lote em ' +
+          format(comparison.units.filter(unit => unit.surplus > 0).length) +
+          ' unidades. Essa parcela já está incluída no saldo adicional.' : '';
       const movementPanel = section.querySelector('#unitMovements');
       const study = data.movements;
-      movementPanel.hidden = detail.hidden = !study || !comparison.ready;
-      if (!detail.hidden) {
-        const cotam = comparison.units.find(u => u.id === 'COTAM');
-        const record = study.units.find(r => r.unitId === 'COTAM');
-        const sent = sum(study.origins, 'count');
-        section.querySelector('#cotamFlow').textContent = format(sent) + ' transferências recebidas em 27/11/2026';
-        section.querySelector('#cotamImpact').textContent = 'De outubro a 10/12, foram ' +
-          format(sum(record.changes, 'entered')) + ' entradas (108 transferências e 3 permutas) e ' +
-          format(sum(record.changes, 'left')) + ' saídas (1 transferência e 4 permutas). Saldo de ' +
-          formatSigned(cotam.transfer) + ' PMs. A necessidade pesquisada passou de ' + format(cotam.before) +
-          ' para ' + format(cotam.after) + '.';
-        const lists = section.querySelector('#cotamOrigins');
-        lists.replaceChildren();
-        for (const group of [...comparison.crpms.map(row => row.name), 'Especializadas']) {
-          const members = study.origins.filter(item => {
-            const unit = comparison.units.find(u => u.id === item.origin);
-            return (unit.crpm || 'Especializadas') === group;
-          }).sort((a, b) => a.origin.localeCompare(b.origin, 'pt-BR', {numeric: true}));
-          if (!members.length) continue;
-          const block = element('div', 'cotam-group');
-          block.append(element('strong', '', group + ' · ' + format(sum(members, 'count'), {minimumIntegerDigits: 2}) + ' PMs'));
-          members.forEach(item => {
-            const line = element('div', 'cotam-line');
-            line.append(element('span', '', item.origin), element('b', '', formatSigned(-item.count, {minimumIntegerDigits: 2})));
-            block.append(line);
-          });
-          lists.append(block);
-        }
+      movementPanel.hidden = !study || !comparison.ready;
+      if (!movementPanel.hidden) {
         const picker = section.querySelector('#movementUnit');
         const period = section.querySelector('#movementPeriod');
         if (!picker.options.length) {
           study.units.forEach(item => picker.append(new Option(item.unitId, item.unitId)));
-          picker.value = 'COTAM';
+          picker.value = study.units[0].unitId;
         }
         const updateMovement = () => {
           const unit = comparison.units.find(u => u.id === picker.value);
@@ -346,35 +325,37 @@
           chart.append(barRow);
         });
         const delta = element('span', 'allocation-region-received',
-          region.received == null ? 'Aguardando alocação' : formatSigned(region.received + region.transfer) + ' PMs');
-        delta.classList.add('allocation-change--' + changeTone(region.received + region.transfer));
+          region.received == null ? 'Aguardando alocação' : formatSigned(region.net) + ' PMs');
+        delta.classList.add('allocation-change--' + changeTone(region.net));
         row.append(label, chart, delta);
         graph.append(row);
       });
       tbody.replaceChildren();
       const crpmBody = section.querySelector('#allocationCrpmRows');
       crpmBody.replaceChildren();
-      comparison.crpms.forEach((crpm) => {
-        const row = document.createElement('tr');
-        const heading = element('th', '', crpm.name);
-        heading.scope = 'row';
-        row.append(heading);
-        row.append(element('td', '', format(crpm.before)));
-        row.append(element('td', 'allocation-change--' + changeTone(crpm.received), formatSigned(crpm.received)));
-        row.append(element('td', '', format(crpm.reduction)));
-        row.append(element('td', '', format(crpm.after)));
-        const difference = crpm.after == null ? null : crpm.after - crpm.before;
-        row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference)));
-        row.append(element('td', '', format(crpm.surplus)));
-        crpmBody.append(row);
-      });
-      const unitNumberOptions = { minimumIntegerDigits: 2 };
-      [...comparison.units].sort((left, right) => {
-        const kind = Number(left.kind === 'specialized') - Number(right.kind === 'specialized');
-        return kind || left.name.localeCompare(right.name, 'pt-BR', { numeric: true });
-      }).forEach((unit) => {
-        const row = document.createElement('tr');
+      const digits = { minimumIntegerDigits: 2 };
+      const fields = [
+        ['entries', 'Entradas totais'], ['transferredIn', 'Transferências'], ['received', 'Lote 2026.2'],
+        ['otherIn', 'Outras entradas'], ['outgoing', 'Saídas'], ['net', 'Saldo de efetivo'],
+        ['before', 'Necessidade pesquisada'], ['covered', 'Atendida'], ['after', 'Remanescente'],
+        ['additional', 'Saldo adicional'], ['surplus', 'Do lote']
+      ];
+      function appendValues(row, item) {
+        for (const [key, label] of fields) {
+          const value = item[key];
+          const cell = element('td', 'flow-' + key, key === 'net' ? formatSigned(value, digits) : format(value, digits));
+          cell.dataset.label = label;
+          if (key === 'otherIn' && value && value === item.exchanges) {
+            cell.append(element('small', '', value === 1 ? 'permuta' : 'permutas'));
+          }
+          if (key === 'net') cell.classList.add('allocation-change--' + changeTone(value));
+          row.append(cell);
+        }
+      }
+      function unitRow(unit, nested) {
+        const row = element('tr', nested ? 'group-member' : 'unit-entry');
         const heading = element('th', '');
+        heading.scope = 'row';
         if (study && comparison.ready) {
           const link = element('button', 'movement-link', unit.name);
           link.type = 'button';
@@ -390,20 +371,43 @@
           };
           heading.append(link);
         } else heading.textContent = unit.name;
-        heading.scope = 'row';
+        if (!nested) heading.append(element('small', '', unit.crpm || 'Especializada'));
         row.append(heading);
-        row.append(element('td', '', unit.crpm || 'Especializada'));
-        row.append(element('td', '', format(unit.before, unitNumberOptions)));
-        row.append(element('td', 'allocation-change--' + changeTone(unit.received), formatSigned(unit.received, unitNumberOptions)));
-        row.append(element('td', '', format(unit.after, unitNumberOptions)));
-        const difference = unit.after == null ? null : unit.after - unit.before;
-        row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference, unitNumberOptions)));
-        row.append(element('td', '', format(unit.surplus, unitNumberOptions)));
-        tbody.append(row);
-      });
-      section.querySelector('#allocationTableSummary').textContent = 'Necessidade pesquisada: ' + format(comparison.before) +
-        ' PMs · Efetivo classificado: ' + format(comparison.received) + ' PMs · Necessidade remanescente: ' +
-        format(comparison.after) + ' PMs · Reforço estratégico de efetivo: ' + format(comparison.surplus) + ' PMs.';
+        appendValues(row, unit);
+        return row;
+      }
+      const ordered = [...comparison.units].sort((a,b) =>
+        Number(a.kind === 'specialized') - Number(b.kind === 'specialized') ||
+        a.name.localeCompare(b.name, 'pt-BR', {numeric: true}));
+      for (const unit of ordered) tbody.append(unitRow(unit, false));
+      const specialized = comparison.regions.find(region => region.id === 'specialized');
+      for (const group of [...comparison.crpms, { ...specialized, name: 'Especializadas' }]) {
+        const members = ordered.filter(unit => (unit.crpm || 'Especializadas') === group.name);
+        const row = element('tr', 'group-entry');
+        const heading = element('th', '');
+        heading.scope = 'row';
+        const button = element('button', 'group-toggle', group.name);
+        button.type = 'button';
+        button.setAttribute('aria-label', group.name);
+        button.setAttribute('aria-expanded', 'false');
+        heading.append(button);
+        row.append(heading);
+        appendValues(row, group);
+        crpmBody.append(row);
+        const children = members.map(unit => unitRow(unit, true));
+        button.onclick = () => {
+          const open = button.getAttribute('aria-expanded') === 'true';
+          button.setAttribute('aria-expanded', String(!open));
+          if (open) children.forEach(child => child.remove());
+          else row.after(...children);
+        };
+      }
+      for (const body of [tbody, crpmBody]) {
+        const total = body.closest('table').tFoot.rows[0];
+        total.replaceChildren(element('th', '', 'Total geral'));
+        total.firstChild.scope = 'row';
+        appendValues(total, comparison);
+      }
       modes.forEach((mode) => mode.setAttribute('aria-pressed', String(mode.dataset.allocationView === view)));
     }
     modes.forEach((mode) => mode.addEventListener('click', () => { view = mode.dataset.allocationView; render(); }));

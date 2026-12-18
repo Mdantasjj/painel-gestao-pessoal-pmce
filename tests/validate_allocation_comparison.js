@@ -155,11 +155,29 @@ assert(html.includes('<strong>1.644 PMs</strong>'));
 const mainCard = html.match(/data-detail="battalions"[\s\S]*?<div class="metric-main"><strong>([\d.]+)<\/strong>/);
 assert.equal(Number(mainCard[1].replaceAll('.', '')), actual.after);
 assert(!html.includes('Saldo com o COTAM'));
-for (const header of html.slice(html.indexOf('id="allocationCrpmDetails"')).matchAll(/<thead><tr>(.*?)<\/tr><\/thead>/g)) {
-  assert.equal((header[1].match(/<th scope="col">/g) || []).length, 7);
+assert(!html.includes('cotamTransfers'));
+assert(!html.includes('cotamOrigins'));
+assert.equal(html.split('colspan="4">Entradas').length, 3);
+assert.equal(html.split('colspan="3">Necessidade').length, 3);
+const fields = ['entries','transferredIn','received','otherIn','outgoing','net','before','covered','after','additional','surplus'];
+const view = item => fields.map(f => item[f]);
+assert.deepEqual(view(cotam), [111,108,0,3,5,106,16,16,0,90,0]);
+assert.equal(cotam.exchanges, 3);
+assert.deepEqual(view(actual), [2047,487,1491,69,569,1478,1644,1331,329,163,55]);
+const specializedRow = actual.regions.find(r=>r.id==='specialized');
+assert.deepEqual(view(specializedRow),[193,166,0,27,56,137,173,45,144,108,0]);
+assert.deepEqual(Array.from(actual.crpms,r=>[r.entries,r.outgoing,r.net]),[
+ [401,151,250],[203,89,114],[179,21,158],[281,17,264],[293,120,173],[214,80,134],[129,22,107],[154,13,141]
+]);
+for(const u of actual.units){
+ assert.equal(u.entries,u.transferredIn+u.received+u.otherIn);
+ assert.equal(u.net,u.entries-u.outgoing);
+ assert.equal(u.covered,Math.max(0,Math.min(u.net,u.before)));
+ assert.equal(u.additional,Math.max(0,u.net-u.before));
 }
-for (const title of ['Necessidade pesquisada', 'Efetivo classificado', 'Necessidade remanescente', 'Variação da necessidade', 'Reforço estratégico de efetivo']) {
-  assert.equal(html.split('<th scope="col">' + title + '</th>').length - 1, 2, title);
+for(const key of fields){
+ assert.equal(add(actual.crpms,key)+specializedRow[key],actual[key]);
+ assert.equal(add(actual.units,key),actual[key]);
 }
 assert(html.includes('REDUÇÃO DA NECESSIDADE'));
 console.log('Validated frozen baseline, 53 units, territorial regions and specialized subtotal, pending state, cumulative confirmed lots, planned lots, zero allocations, surplus isolation and invalid inputs.');

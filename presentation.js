@@ -2077,7 +2077,7 @@ function renderMetricDetail(key) {
       <p class="detail-methodology">Consideramos as movimentações das 53 unidades desde o fechamento do SAPM de setembro, com o BPGEP atualizado a partir de 05/11. Os 1.491 classificados entram uma única vez. ${allocation.projected ? 'A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.' : ''}</p>
       <a class="allocation-modal-link" id="allocationFullComparison" href="#allocationComparison">Ver comparação por CRPM e batalhão →</a>
       <h3 class="allocation-modal-heading">Base de 10/11/2026 — ${formatAllocation(allocation.before)} PMs</h3>
-      <p class="detail-methodology">Os quadros abaixo preservam os números da referência original. Para ver os saldos atualizados, abra a comparação e selecione Movimentações por unidade.</p>`;
+      <p class="detail-methodology">Os quadros abaixo preservam os números da referência original. Para ver os dados atualizados, abra a comparação por CRPM ou por unidade.</p>`;
   }
   const stats = data.stats.map(([label, value, note]) => `<div class="detail-stat"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`).join('');
   const breakdown = data.breakdown.map(([label, share, value, rowColor]) => {

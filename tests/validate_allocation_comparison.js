@@ -157,8 +157,16 @@ assert.equal(Number(mainCard[1].replaceAll('.', '')), actual.after);
 assert(!html.includes('Saldo com o COTAM'));
 assert(!html.includes('cotamTransfers'));
 assert(!html.includes('cotamOrigins'));
-assert.equal(html.split('colspan="4">Entradas').length, 3);
-assert.equal(html.split('colspan="3">Necessidade').length, 3);
+assert(!html.includes('unitMovements'));
+assert(!html.includes('Ver origens'));
+assert(!html.includes('Movimentações por unidade'));
+const headers = Array.from(html.matchAll(/<thead><tr>(.*?)<\/tr><\/thead>/g), h =>
+  Array.from(h[1].matchAll(/<th scope="col">(.*?)<\/th>/g), cell => cell[1]));
+const end = ['Necessidade remanescente', 'Variação da necessidade', 'Reforço estratégico de efetivo'];
+assert.deepEqual(headers, [
+  ['CRPM', 'Necessidade pesquisada', 'Efetivo classificado', 'Necessidade atendida', ...end],
+  ['Unidade', 'CRPM / Grupo', 'Necessidade pesquisada', 'Efetivo classificado', ...end]
+]);
 const fields = ['entries','transferredIn','received','otherIn','outgoing','net','before','covered','after','additional','surplus'];
 const view = item => fields.map(f => item[f]);
 assert.deepEqual(view(cotam), [111,108,0,3,5,106,16,16,0,90,0]);

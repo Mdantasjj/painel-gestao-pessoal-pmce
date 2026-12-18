@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="presentation.css?v=regional-green-20261028" />
-    <link rel="stylesheet" href="allocations.css?v=comparacao-fluxos-20261218" />
+    <link rel="stylesheet" href="allocations.css?v=tabelas-sete-20261218" />
     <link rel="stylesheet" href="compact-cards.css?v=sem-selo-20261217" />
   </head>
   <body>
@@ -120,21 +120,6 @@
           <article><h3>NECESSIDADE REMANESCENTE</h3><strong id="allocationAfter">—</strong><small><b>PMs</b> - Policiais Militares</small></article>
           <article><h3>REDUÇÃO DA NECESSIDADE</h3><strong id="allocationPercent">—</strong><small>Sobre a necessidade pesquisada</small></article>
         </div>
-        <details id="unitMovements" class="movement-transfers" hidden>
-          <summary><span>Movimentações por unidade</span><strong>Entradas e saídas por modalidade</strong><span class="movement-action"><span>Consultar</span><span>Recolher</span></span></summary>
-          <div class="movement-content">
-            <div class="movement-controls">
-              <label>Unidade<select id="movementUnit"></select></label>
-              <label>Período<select id="movementPeriod"><option value="changes">Aplicado à projeção</option><option value="history">Histórico completo 2025–2026</option></select></label>
-            </div>
-            <p id="movementRange"></p>
-            <div class="movement-scroll">
-              <table aria-label="Movimentações por modalidade"><thead><tr><th scope="col">Modalidade</th><th scope="col">Entradas</th><th scope="col">Saídas</th><th scope="col">Internas</th><th scope="col">Saldo</th></tr></thead><tbody id="movementRows"></tbody></table>
-            </div>
-            <p id="movementResult" aria-live="polite"></p>
-            <p>Fonte disponível até 10/12/2026. Das 5.744 linhas, uma repetição integral foi retirada. O histórico conserva as publicações distintas. Na projeção, dois trajetos repetidos para o 32º BPM contam uma vez por policial, sem retorno registrado.</p>
-          </div>
-        </details>
         <div class="allocation-region-heading">
           <div><h3>Comparação por região</h3><p>À direita, o saldo de cada região inclui os classificados e as demais movimentações.</p></div>
           <div class="allocation-legend" aria-label="Legenda"><span><i aria-hidden="true"></i>Antes</span><span><i aria-hidden="true"></i>Depois</span></div>
@@ -150,58 +135,18 @@
           <button class="allocation-crpm-toggle" id="allocationCrpmToggle" type="button" aria-expanded="false" aria-controls="allocationCrpmDetails">Ver comparação por CRPM</button>
           <button class="allocation-unit-toggle" id="allocationUnitToggle" type="button" aria-expanded="false" aria-controls="allocationUnitDetails">Ver por unidade →</button>
         </div>
-        <p class="allocation-reference-note">De 01/10 a 10/12/2026, com o BPGEP a partir de 05/11. As entradas incluem os classificados uma única vez. O saldo de efetivo é o total de entradas menos as saídas. A necessidade atendida soma as vagas cobertas em cada unidade. A remanescente inclui as novas carências geradas pelas saídas.</p>
+        <p class="allocation-reference-note">A projeção parte dos 1.644 PMs da referência de 10/11 e atualiza os movimentos desde 01/10 (BPGEP desde 05/11) até 10/12/2026. Para cada unidade, somamos as saídas e descontamos as entradas e os classificados uma única vez. A necessidade mínima é zero.</p>
         <div class="allocation-crpm-details" id="allocationCrpmDetails" hidden>
-          <h3>Comparação por CRPM</h3>
-          <div class="allocation-table-scroll" role="region" aria-label="Comparação por CRPM" tabindex="0">
-            <table>
-              <caption>Abra um comando ou o grupo Especializadas para ver suas unidades. Cada movimento é registrado na origem e no destino.</caption>
-              <thead>
-                <tr>
-                  <th scope="col" rowspan="2">CRPM / Grupo</th>
-                  <th scope="colgroup" colspan="4">Entradas</th>
-                  <th scope="col" rowspan="2">Saídas</th>
-                  <th scope="col" rowspan="2">Saldo de efetivo</th>
-                  <th scope="colgroup" colspan="3">Necessidade</th>
-                  <th scope="colgroup" colspan="2">Saldo adicional</th>
-                </tr>
-                <tr>
-                  <th scope="col">Total</th><th scope="col">Transferências</th><th scope="col">Lote 2026.2</th><th scope="col">Outras</th>
-                  <th scope="col">Pesquisada</th><th scope="col">Atendida</th><th scope="col">Remanescente</th>
-                  <th scope="col">Total</th><th scope="col">Do lote</th>
-                </tr>
-              </thead>
-              <tbody id="allocationCrpmRows"></tbody>
-              <tfoot><tr><th scope="row">Total geral</th></tr></tfoot>
-            </table>
+          <div class="allocation-table-scroll" role="region" aria-label="Comparação da necessidade por CRPM" tabindex="0">
+            <table><caption>Os totais somam os valores de cada unidade. Selecione o grupo para ver as unidades.</caption><thead><tr><th scope="col">CRPM</th><th scope="col">Necessidade pesquisada</th><th scope="col">Efetivo classificado</th><th scope="col">Necessidade atendida</th><th scope="col">Necessidade remanescente</th><th scope="col">Variação da necessidade</th><th scope="col">Reforço estratégico de efetivo</th></tr></thead><tbody id="allocationCrpmRows"></tbody></table>
           </div>
-          <p class="allocation-table-summary">O saldo adicional é a parte do ganho de efetivo acima da necessidade de cada unidade. A coluna “Do lote” indica o reforço estratégico entre os classificados de 2026.2.</p>
         </div>
         <div class="allocation-unit-details" id="allocationUnitDetails" hidden>
           <h3>Comparação por unidade</h3>
-          <div class="allocation-table-scroll" role="region" aria-label="Comparação por unidade" tabindex="0">
-            <table>
-              <caption>Selecione uma unidade para ver as modalidades. Outras entradas incluem permutas, disposições, retornos e classificações fora do lote.</caption>
-              <thead>
-                <tr>
-                  <th scope="col" rowspan="2">Unidade</th>
-                  <th scope="colgroup" colspan="4">Entradas</th>
-                  <th scope="col" rowspan="2">Saídas</th>
-                  <th scope="col" rowspan="2">Saldo de efetivo</th>
-                  <th scope="colgroup" colspan="3">Necessidade</th>
-                  <th scope="colgroup" colspan="2">Saldo adicional</th>
-                </tr>
-                <tr>
-                  <th scope="col">Total</th><th scope="col">Transferências</th><th scope="col">Lote 2026.2</th><th scope="col">Outras</th>
-                  <th scope="col">Pesquisada</th><th scope="col">Atendida</th><th scope="col">Remanescente</th>
-                  <th scope="col">Total</th><th scope="col">Do lote</th>
-                </tr>
-              </thead>
-              <tbody id="allocationUnitRows"></tbody>
-              <tfoot><tr><th scope="row">Total geral</th></tr></tfoot>
-            </table>
+          <div class="allocation-table-scroll" role="region" aria-label="Tabela de necessidade por unidade" tabindex="0">
+            <table><caption>As entradas incluem o lote de 2026.2. A coluna de classificados mostra apenas esse lote.</caption><thead><tr><th scope="col">Unidade</th><th scope="col">CRPM / Grupo</th><th scope="col">Necessidade pesquisada</th><th scope="col">Efetivo classificado</th><th scope="col">Necessidade remanescente</th><th scope="col">Variação da necessidade</th><th scope="col">Reforço estratégico de efetivo</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
           </div>
-          <p class="allocation-table-summary">O saldo adicional é a parte do ganho de efetivo acima da necessidade de cada unidade. A coluna “Do lote” indica o reforço estratégico entre os classificados de 2026.2.</p>
+          <p class="allocation-table-summary" id="allocationTableSummary"></p>
         </div>
         <noscript><p>Ative o JavaScript para consultar a comparação por região e por unidade.</p></noscript>
       </section>
@@ -219,9 +164,9 @@
       </section>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="presentation.js?v=comparacao-fluxos-20261218"></script>
-    <script src="allocation-data.js?v=comparacao-fluxos-20261218"></script>
-    <script src="allocations.js?v=comparacao-fluxos-20261218"></script>
+    <script src="presentation.js?v=tabelas-sete-20261218"></script>
+    <script src="allocation-data.js?v=tabelas-sete-20261218"></script>
+    <script src="allocations.js?v=tabelas-sete-20261218"></script>
   </body>
 </html>
 

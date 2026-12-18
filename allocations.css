@@ -70,95 +70,75 @@
 .allocation-unit-toggle { color: #fff; background: #145c40; }
 .allocation-unit-toggle:hover { background: #0d3c2d; }
 .allocation-crpm-details, .allocation-unit-details { margin-top: 20px; }
-.allocation-reference-note, .allocation-table-summary { font-size: 14px; line-height: 1.55; max-width: none; color: #365d43; }
-:is(.allocation-unit-details, .allocation-crpm-details) h3 { font-size: 19px; margin: 12px 0; }
-.allocation-table-scroll { overflow-x: auto; border: 1px solid #bed4c6; border-radius: 10px; background: #fff; }
-.allocation-table-scroll table { width: 100%; border-spacing: 0; font-size: clamp(17px,1.25vw,24px); font-weight: 700; font-variant-numeric: tabular-nums; text-align: center; }
-.allocation-table-scroll caption { padding: 12px; text-align: left; color: #385f49; font-size: clamp(14px,1vw,16px); font-weight: 600; }
-.allocation-table-scroll :is(td,th) { padding: 12px 6px; border-bottom: 1px solid #dbe9df; line-height: 1.2; }
-.allocation-table-scroll thead th { background: #145c40; color: white; font-size: clamp(14px,1vw,20px); border-color: #ffffff40; text-wrap: balance; }
-.allocation-table-scroll thead tr:last-child th { background: #217453; }
-.allocation-table-scroll thead tr:first-child th, .allocation-table-scroll thead tr:last-child th:is(:first-child,:nth-child(5),:nth-child(8)) { border-left: 1px solid #ffffff40; }
-.allocation-table-scroll th[scope="row"] { min-width: 150px; text-align: left; padding-left: 13px; }
-.allocation-table-scroll small { display: block; margin-top: 3px; font-size: .7em; color: #436354; font-weight: 600; }
-.allocation-table-scroll tbody tr:nth-child(even) { background: #f0f7f4; }
-.allocation-table-scroll tbody tr.group-member { background: #ecf4ed; font-size: .92em; }
-.allocation-table-scroll tr.group-member th { padding-left: 23px; border-left: 4px solid #409871; }
-.allocation-table-scroll :is(.flow-entries,.flow-outgoing,.flow-net,.flow-before,.flow-additional) { border-left: 1px solid #c5dacc; }
-.allocation-table-scroll .flow-entries { color: #075f37; background: #1191560e; font-weight: 850; }
-.allocation-table-scroll .flow-outgoing:not(tfoot td) { color: #962b34; }
-.allocation-table-scroll .flow-after { font-weight: 850; }
-.allocation-table-scroll tfoot tr { color: #123f2e; background: #d7ebdf; }
-.allocation-table-scroll tfoot :is(th,td) { border-top: 2px solid #81bda0; }
-.group-toggle { font: inherit; cursor: pointer; display: flex; gap: 6px; align-items: center; padding: 5px 0; background: none; border: none; color: #135b40; }
-.group-toggle::before { content: "▸"; }
-.group-toggle[aria-expanded="true"]::before { content: "▾"; }
-@media (min-width: 1024px) {
-  .allocation-table-scroll { overflow: visible; }
-  .allocation-table-scroll thead { position: sticky; top: 0; z-index: 1; }
-  .allocation-table-scroll tbody tr { scroll-margin-top: 110px; }
+.allocation-unit-details h3 { font-size: 18px; }
+.allocation-table-scroll { width: 100%; overflow-x: auto; border: 1px solid #bed4c6; border-radius: 10px; }
+.allocation-table-scroll table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12px; }
+.allocation-table-scroll caption { padding: 12px; text-align: left; color: #4c6b56; font-size: 11px; }
+.allocation-table-scroll td, .allocation-table-scroll th { padding: 11px 12px; border-bottom: 1px solid #dfebe3; text-align: right; white-space: nowrap; }
+.allocation-table-scroll th:first-child, .allocation-table-scroll td:nth-child(2), .allocation-table-scroll th:nth-child(2) { text-align: left; }
+.allocation-table-scroll thead { color: #fff; background: #145c40; }
+.allocation-crpm-details .allocation-table-scroll table {
+  font-size: clamp(16px, 1.4vw, 24px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
 }
-@media (max-width: 1100px) {
-  .allocation-table-scroll th[scope="row"] { min-width: 125px; }
-  .allocation-table-scroll table { font-size: 16px; }
+.allocation-crpm-details caption {
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 600;
 }
-@media (max-width: 960px) {
-  .allocation-table-scroll table, .allocation-table-scroll :is(caption,tbody,tfoot) { display: block; }
-  .allocation-table-scroll thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-  .allocation-table-scroll tr { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); }
-  .allocation-table-scroll th[scope="row"] { grid-column: 1 / -1; background: #145c40; color: white; padding: 9px 12px; }
-  .allocation-table-scroll :is(.movement-link,.group-toggle,th small) { color: inherit; }
-  .allocation-table-scroll th small { display: inline; margin-left: 8px; font-size: .85em; }
-  .allocation-table-scroll tr.group-member th { background: #d7ebdf; color: #145c40; }
-  .allocation-table-scroll td { padding: 8px 2px; font-size: 17px; }
-  .allocation-table-scroll td::before { content: attr(data-label); display: block; font-size: 12px; margin-bottom: 5px; overflow-wrap: anywhere; }
-  .allocation-table-scroll td.flow-net { grid-column: span 2; }
+.allocation-crpm-details .allocation-table-scroll :is(th, td) {
+  padding: 13px 8px;
+  text-align: center;
 }
-@media (max-width: 600px) {
-  .allocation-table-scroll tr { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .allocation-table-scroll td.flow-net { grid-column: auto; }
-  .allocation-table-scroll td.flow-before { grid-column: 1 / -1; background: #e2ede7; }
+.allocation-crpm-details thead th {
+  font-size: clamp(16px, 1.25vw, 22px);
+  white-space: normal;
+  text-wrap: balance;
 }
+.allocation-table-scroll tbody th { color: #24543a; }
+.allocation-table-scroll tbody tr:nth-child(even) { background: #f2f8f4; }
+.allocation-unit-details .allocation-table-scroll table {
+  min-width: 1000px;
+  font-size: 24px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.allocation-unit-details .allocation-table-scroll :is(th, td) {
+  padding-inline: 8px;
+  text-align: center;
+  vertical-align: middle;
+}
+.allocation-unit-details .allocation-table-scroll :is(thead th, tbody th, tbody td:nth-child(2)) {
+  white-space: normal;
+}
+.allocation-unit-details .allocation-table-scroll thead th:first-child {
+  width: 17%;
+  min-width: 220px;
+}
+.allocation-table-scroll thead th:nth-child(3),
+.allocation-unit-details .allocation-table-scroll thead th:nth-child(4),
+.allocation-table-scroll thead th:nth-child(5) {
+  width: 1%;
+}
+.allocation-unit-details .allocation-table-scroll thead th:last-child {
+  width: 1%;
+  text-wrap: balance;
+}
+.allocation-table-summary { font-size: 12px; color: #365d43; line-height: 1.6; }
 @media (max-width: 1000px) { .allocation-region { grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) 120px; gap: 14px; } .allocation-controls { width: 100%; } }
 @media (max-width: 720px) { .allocation-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .allocation-summary article { padding: 14px; } .allocation-summary h3 { min-height: 32px; font-size: 10px; } .allocation-region { grid-template-columns: 1fr auto; gap: 12px; } .allocation-bars { grid-column: 1 / -1; grid-row: 2; } .allocation-region-received { grid-column: 2; grid-row: 1; max-width: 115px; } .allocation-comparison { padding: 18px; } }
 @media (max-width: 480px) { .allocation-detail-actions > button { width: 100%; } }
 @media (max-width: 420px) { .allocation-controls, .allocation-controls label { width: 100%; } .allocation-controls select { width: 100%; } .allocation-view { width: 100%; } .allocation-view button { flex: 1; padding: 7px; } .allocation-heading h2 { font-size: 22px; } }
-.movement-transfers { margin: 18px 0; border: 1px solid #b3d4c2; border-radius: 12px; background: #fff; overflow: hidden; }
-.movement-transfers summary { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 22px; padding: 14px 18px; cursor: pointer; background: #edf7f1; font-size: clamp(14px, 1.1vw, 18px); font-weight: 700; }
-.movement-transfers summary:focus-visible { outline: 3px solid #187451; outline-offset: -4px; }
-.movement-transfers summary strong { color: #126542; }
-.movement-action { margin-left: auto; padding: 8px 13px; background: #145c40; color: white; border-radius: 8px; font-size: 14px; }
-.movement-transfers:not([open]) .movement-action span:last-child, .movement-transfers[open] .movement-action span:first-child { display: none; }
-.movement-action::after { content: ' ▾'; }
-.movement-transfers[open] .movement-action::after { content: ' ▴'; }
-.movement-content { padding: 16px 20px; line-height: 1.5; font-size: 15px; }
-.movement-content h3, .movement-content p { margin: 0 0 10px; }
+.allocation-unit-details .allocation-table-scroll table { font-size: clamp(16px, 1.35vw, 24px); }
+.allocation-unit-details .allocation-table-scroll thead th:first-child { min-width: 174px; }
+.allocation-crpm-details .allocation-table-scroll thead th:first-child { min-width: 174px; }
+.allocation-table-scroll thead { position: sticky; top: 0; z-index: 1; }
+.allocation-table-scroll .unit-flow { display: block; font-size: clamp(11px, .85vw, 14px); color: #476558; font-weight: 600; line-height: 1.3; margin-top: 3px; white-space: nowrap; }
+.group-toggle { font: inherit; cursor: pointer; padding: 0; background: none; border: none; color: inherit; }
+.group-toggle::before { content: "▸ "; }
+.group-toggle[aria-expanded="true"]::before { content: "▾ "; }
+.allocation-table-scroll tbody tr.group-member { background: #edf5ef; font-size: .92em; }
+.allocation-table-scroll tr.group-member th { border-left: 4px solid #409871; }
+@media (min-width: 1200px) { .allocation-table-scroll { overflow: visible; } }
 @media print { .allocation-comparison { break-before: page; box-shadow: none; } .allocation-controls, .allocation-detail-actions { display: none; } .allocation-summary article, .allocation-region { break-inside: avoid; } }
-
-
-#unitMovements { scroll-margin-top: 18px; }
-.movement-controls { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
-.movement-controls label { display: grid; flex: 1 1 215px; min-width: 0; font-weight: 700; gap: 4px; }
-.movement-controls select { width: 100%; min-width: 0; color: #174b35; padding: 9px; background: white; font: inherit; border: 1px solid #b3d4c2; border-radius: 8px; }
-.movement-scroll { overflow-x: auto; border-radius: 9px; border: 1px solid #b3d4c2; margin-bottom: 12px; }
-.movement-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
-.movement-scroll thead { color: white; background: #145c40; }
-.movement-scroll th, .movement-scroll td { padding: 9px 12px; text-align: center; }
-.movement-scroll th:first-child { text-align: left; min-width: 180px; }
-.movement-scroll tbody tr:nth-child(even) { background: #eff7f1; }
-.movement-scroll tbody tr:last-child { border-top: 2px solid #90b9a4; font-weight: 800; }
-.movement-link { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: inherit; color: #145c40; border: 0; background: transparent; padding: 0; }
-#movementResult { font-weight: 700; }
-@media (max-width: 780px) {
-  #unitMovements .movement-content { padding: 12px; }
-  .movement-scroll thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
-  .movement-scroll table, .movement-scroll tbody { display: block; }
-  .movement-scroll tbody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .movement-scroll th:first-child { min-width: 0; grid-column: 1 / -1; background: #145c40; color: white; font-size: 13px; }
-  .movement-scroll td { padding: 6px 1px; font-weight: 700; }
-  .movement-scroll td::before { display: block; font-size: clamp(10px, 2.8vw, 13px); }
-  .movement-scroll td:nth-child(2)::before { content: "Entradas"; }
-  .movement-scroll td:nth-child(3)::before { content: "Saídas"; }
-  .movement-scroll td:nth-child(4)::before { content: "Internas"; }
-  .movement-scroll td:nth-child(5)::before { content: "Saldo"; }
-}

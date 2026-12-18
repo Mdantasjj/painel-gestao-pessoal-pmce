@@ -258,50 +258,7 @@
       extra.textContent = comparison.surplus
         ? 'Reforço estratégico de efetivo · ' + format(comparison.surplus) + ' PMs do lote em ' +
           format(comparison.units.filter(unit => unit.surplus > 0).length) +
-          ' unidades. Essa parcela já está incluída no saldo adicional.' : '';
-      const movementPanel = section.querySelector('#unitMovements');
-      const study = data.movements;
-      movementPanel.hidden = !study || !comparison.ready;
-      if (!movementPanel.hidden) {
-        const picker = section.querySelector('#movementUnit');
-        const period = section.querySelector('#movementPeriod');
-        if (!picker.options.length) {
-          study.units.forEach(item => picker.append(new Option(item.unitId, item.unitId)));
-          picker.value = study.units[0].unitId;
-        }
-        const updateMovement = () => {
-          const unit = comparison.units.find(u => u.id === picker.value);
-          const record = study.units.find(r => r.unitId === picker.value);
-          const history = period.value === 'history';
-          const list = history ? record.history : record.changes;
-          const entered = sum(list, 'entered');
-          const left = sum(list, 'left');
-          const start = unit.id === 'BPGEP' ? study.bpgepStart : study.start;
-          const labelDate = day => day.split('-').reverse().join('/');
-          section.querySelector('#movementRange').textContent = history
-            ? '05/02/2025 a ' + labelDate(study.through) + ' · Todos os registros distintos da planilha, incluindo as classificações. Histórico informativo.'
-            : labelDate(start) + ' a ' + labelDate(study.through) + ' · O lote de 1.491 PMs é calculado à parte.';
-          const body = section.querySelector('#movementRows');
-          body.replaceChildren();
-          const addRow = item => {
-            const row = element('tr', '');
-            const header = element('th', '', item.mode);
-            header.scope = 'row';
-            row.append(header);
-            [item.entered, item.left, item.internal].forEach(n => row.append(element('td', '', format(n, {minimumIntegerDigits: 2}))));
-            row.append(element('td', 'allocation-change--' + changeTone(item.entered - item.left), formatSigned(item.entered - item.left, { minimumIntegerDigits: 2 })));
-            body.append(row);
-          };
-          list.forEach(addRow);
-          addRow({mode:'Total', entered, left, internal:sum(list, 'internal')});
-          section.querySelector('#movementResult').textContent = history
-            ? 'Os movimentos internos não alteram o saldo. O histórico inclui os registros anteriores à base do estudo.'
-            : 'Necessidade pesquisada de ' + format(unit.before) + ' PMs · Classificados no lote ' + format(unit.received) +
-              ' · Saldo das demais movimentações ' + formatSigned(entered - left) + ' · Necessidade projetada ' + format(unit.after) + ' PMs.';
-        };
-        picker.onchange = period.onchange = updateMovement;
-        updateMovement();
-      }
+          ' unidades. Esse total corresponde à última coluna da tabela por unidade.' : '';
       const scale = Math.max(1, ...comparison.regions.map((region) => region.before));
       graph.replaceChildren();
       comparison.regions.forEach((region) => {
@@ -334,46 +291,33 @@
       const crpmBody = section.querySelector('#allocationCrpmRows');
       crpmBody.replaceChildren();
       const digits = { minimumIntegerDigits: 2 };
-      const fields = [
-        ['entries', 'Entradas totais'], ['transferredIn', 'Transferências'], ['received', 'Lote 2026.2'],
-        ['otherIn', 'Outras entradas'], ['outgoing', 'Saídas'], ['net', 'Saldo de efetivo'],
-        ['before', 'Necessidade pesquisada'], ['covered', 'Atendida'], ['after', 'Remanescente'],
-        ['additional', 'Saldo adicional'], ['surplus', 'Do lote']
-      ];
-      function appendValues(row, item) {
-        for (const [key, label] of fields) {
-          const value = item[key];
-          const cell = element('td', 'flow-' + key, key === 'net' ? formatSigned(value, digits) : format(value, digits));
-          cell.dataset.label = label;
-          if (key === 'otherIn' && value && value === item.exchanges) {
-            cell.append(element('small', '', value === 1 ? 'permuta' : 'permutas'));
-          }
-          if (key === 'net') cell.classList.add('allocation-change--' + changeTone(value));
-          row.append(cell);
-        }
+      function appendFlow(heading, item) {
+        if (item.entries == null || (!item.entries && !item.outgoing)) return;
+        const flow = element('small', 'unit-flow',
+          format(item.entries, digits) + (item.entries === 1 ? ' entrada' : ' entradas') + ' · ' +
+          format(item.outgoing, digits) + (item.outgoing === 1 ? ' saída' : ' saídas'));
+        flow.title = 'Transferências recebidas ' + format(item.transferredIn, digits) +
+          ' · Permutas recebidas ' + format(item.exchanges, digits) + ' · Saldo de efetivo ' +
+          formatSigned(item.net, digits) + ' · Saldo adicional ' + format(item.additional, digits);
+        heading.append(flow);
+      }
+      function appendValues(row, item, byCommand) {
+        if (!byCommand) row.append(element('td', '', item.crpm || 'Especializada'));
+        row.append(element('td', '', format(item.before, digits)));
+        row.append(element('td', 'allocation-change--' + changeTone(item.received), formatSigned(item.received, digits)));
+        if (byCommand) row.append(element('td', '', format(item.covered, digits)));
+        row.append(element('td', '', format(item.after, digits)));
+        const difference = item.after == null ? null : item.after - item.before;
+        row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference, digits)));
+        row.append(element('td', '', format(item.surplus, digits)));
       }
       function unitRow(unit, nested) {
         const row = element('tr', nested ? 'group-member' : 'unit-entry');
-        const heading = element('th', '');
+        const heading = element('th', '', unit.name);
         heading.scope = 'row';
-        if (study && comparison.ready) {
-          const link = element('button', 'movement-link', unit.name);
-          link.type = 'button';
-          link.setAttribute('aria-label', 'Ver movimentações de ' + unit.name);
-          link.onclick = () => {
-            const picker = section.querySelector('#movementUnit');
-            picker.value = unit.id;
-            section.querySelector('#movementPeriod').value = 'changes';
-            movementPanel.open = true;
-            picker.onchange();
-            picker.focus({preventScroll:true});
-            movementPanel.scrollIntoView({block:'start'});
-          };
-          heading.append(link);
-        } else heading.textContent = unit.name;
-        if (!nested) heading.append(element('small', '', unit.crpm || 'Especializada'));
+        appendFlow(heading, unit);
         row.append(heading);
-        appendValues(row, unit);
+        appendValues(row, unit, nested);
         return row;
       }
       const ordered = [...comparison.units].sort((a,b) =>
@@ -392,7 +336,8 @@
         button.setAttribute('aria-expanded', 'false');
         heading.append(button);
         row.append(heading);
-        appendValues(row, group);
+        appendFlow(heading, group);
+        appendValues(row, group, true);
         crpmBody.append(row);
         const children = members.map(unit => unitRow(unit, true));
         button.onclick = () => {
@@ -402,12 +347,9 @@
           else row.after(...children);
         };
       }
-      for (const body of [tbody, crpmBody]) {
-        const total = body.closest('table').tFoot.rows[0];
-        total.replaceChildren(element('th', '', 'Total geral'));
-        total.firstChild.scope = 'row';
-        appendValues(total, comparison);
-      }
+      section.querySelector('#allocationTableSummary').textContent = 'Necessidade pesquisada: ' + format(comparison.before) +
+        ' PMs · Efetivo classificado: ' + format(comparison.received) + ' PMs · Necessidade remanescente: ' +
+        format(comparison.after) + ' PMs · Reforço estratégico de efetivo: ' + format(comparison.surplus) + ' PMs.';
       modes.forEach((mode) => mode.setAttribute('aria-pressed', String(mode.dataset.allocationView === view)));
     }
     modes.forEach((mode) => mode.addEventListener('click', () => { view = mode.dataset.allocationView; render(); }));

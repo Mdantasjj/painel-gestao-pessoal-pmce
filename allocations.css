@@ -77,15 +77,25 @@
 .allocation-table-scroll td, .allocation-table-scroll th { padding: 11px 12px; border-bottom: 1px solid #dfebe3; text-align: right; white-space: nowrap; }
 .allocation-table-scroll th:first-child, .allocation-table-scroll td:nth-child(2), .allocation-table-scroll th:nth-child(2) { text-align: left; }
 .allocation-table-scroll thead { color: #fff; background: #145c40; }
-.allocation-crpm-details .allocation-table-scroll {
-  max-width: 1080px;
-  margin-inline: auto;
+.allocation-crpm-details .allocation-table-scroll table {
+  font-size: clamp(16px, 1.4vw, 24px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.allocation-crpm-details caption {
+  font-size: clamp(14px, 1vw, 16px);
+  font-weight: 600;
 }
 .allocation-crpm-details .allocation-table-scroll :is(th, td) {
-  padding-inline: 8px;
+  padding: 13px 8px;
   text-align: center;
 }
-.allocation-crpm-details thead th { white-space: normal; text-wrap: balance; }
+.allocation-crpm-details thead th {
+  font-size: clamp(16px, 1.25vw, 22px);
+  white-space: normal;
+  text-wrap: balance;
+}
 .allocation-table-scroll tbody th { color: #24543a; }
 .allocation-table-scroll tbody tr:nth-child(even) { background: #f2f8f4; }
 .allocation-unit-details .allocation-table-scroll table {
@@ -106,7 +116,8 @@
   width: 17%;
   min-width: 220px;
 }
-.allocation-unit-details .allocation-table-scroll thead th:nth-child(3) {
+.allocation-unit-details .allocation-table-scroll thead th:nth-child(3),
+.allocation-table-scroll thead th:nth-child(5) {
   width: 1%;
 }
 .allocation-unit-details .allocation-table-scroll thead th:last-child {

@@ -1,5 +1,19 @@
 # Comparação de alocação dos novos soldados
 
+## Projeção de 10/12/2026
+
+A pesquisa de 10/11/2026 fixa a necessidade anterior de cada unidade. A série de movimentações que alimentou a pesquisa fechou em 30/09, exceto no BPGEP, com posição de 04/11. A atualização considera registros a partir do dia seguinte a cada fechamento até 10/12, inclusive. As 2.047 entradas das 53 unidades incluem os 1.491 classificados uma vez. As 569 saídas são debitadas nas origens. Os totais representam movimentos nas unidades estudadas, inclusive entre elas.
+
+Para cada unidade calculamos o saldo de entradas menos saídas. A necessidade projetada é a necessidade pesquisada menos esse saldo, com mínimo de zero. A soma é feita depois desse cálculo, inclusive nas nove unidades do BPRAIO. A necessidade de 1.644 passa a 329. A redução líquida é de 1.315 PMs. As especializadas ficam separadas dos CRPMs. A apresentação de todos os classificados continua a confirmar.
+
+O efetivo ativo vem diretamente do relatório de 10/12. Cada uma das 261 linhas consolidadas entra em apenas uma unidade. Somar o saldo ao efetivo ativo repetiria movimentos já incorporados. Na tabela, o campo de perdas mantém o critério administrativo e o saldo acumulado. A reestruturação usa a média dos efetivos ativos em cada CRPM, arredondada para cima, e os ajustes do estudo. O cálculo das 317 vagas de reestruturação é independente da projeção de 329, pois a pesquisa já incluía a reestruturação original.
+
+O projeto 2027–2030 mantém sua metodologia de somar os saldos negativos acumulados dos BPMs. Após atualizar as movimentações, os saldos negativos do 10º, 3º e 1º BPM correspondem a 27, 12 e 2 PMs. Aos 41 do POG somam-se as metas de implantação de 110 na Pronta-Resposta e 50 no BPTUR, mais 912 do RAIO e 360 do COPAC. A projeção é de 1.473 PMs. A entrada em uma unidade não comprova a destinação a uma companhia prevista.
+
+## Histórico da projeção inicial de dezembro
+
+As seções a seguir documentam a simulação anterior que considerava apenas a classificação. Para a posição atual, valem os cálculos acima.
+
 A seção abaixo do ticker preserva a necessidade publicada em 10/11/2026: **1.644 PMs**, em 53 unidades (34 BPMs e 19 especializadas). A interface foi incluída em 11/12/2026 e passou a apresentar o lote de classificação registrado em 04/12/2026, com impacto projetado e apresentação efetiva ainda a confirmar.
 
 ## Lote de classificação registrado
@@ -38,7 +52,7 @@ Os lotes são **incrementais**. Se a nova planilha trouxer valores acumulados, c
 
 Lotes planejados não alteram os resultados. O seletor exibe lotes classificados ou confirmados e o resultado acumulado até o lote escolhido. Se houver lote classificado no recorte, o resultado é identificado como projetado. Sem lote classificado ou confirmado, recebido, depois e percentual são desconhecidos (`—`), nunca zero. Unidades omitidas em um lote recebem zero naquele lote; publicar somente lotes previamente conciliados e completos. A confirmação de apresentação deve atualizar o status do lote original, sem cadastrar novamente as mesmas pessoas.
 
-## Cálculo
+## Cálculo histórico apenas com a classificação
 
 Para cada unidade:
 - recebidos = soma dos classificados ou reforços confirmados até o lote selecionado; se houver classificação sem apresentação confirmada, o resultado é projetado;

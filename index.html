@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="presentation.css?v=regional-green-20261028" />
-    <link rel="stylesheet" href="allocations.css?v=tabelas-sete-20261218" />
+    <link rel="stylesheet" href="allocations.css?v=situacional-20261218" />
     <link rel="stylesheet" href="compact-cards.css?v=sem-selo-20261217" />
   </head>
   <body>
@@ -52,7 +52,7 @@
         <div class="context-heading"><i></i><div><strong>Panorama executivo integrado</strong><span>Os quatro cards consolidam os indicadores estratégicos e os projetos de expansão</span></div></div>
         <div class="context-filters">
           <div class="context-item"><svg><use href="#icon-calendar"></use></svg><span>Referência</span><strong>2025–2026</strong></div>
-          <div class="context-item"><svg><use href="#icon-location"></use></svg><span>Última atualização</span><strong>11/12/2026</strong></div>
+          <div class="context-item"><svg><use href="#icon-location"></use></svg><span>Última atualização</span><strong>18/12/2026</strong></div>
         </div>
         <div class="online-status"><i></i><span>4 indicadores consolidados</span></div>
       </section>
@@ -64,39 +64,41 @@
           <div class="metric-foot"><i></i><span>Dados consolidados de 2025–2026</span></div>
           <span class="metric-detail-hint">Detalhar <b>→</b></span>
         </article>
-        <article class="metric-card metric-card--gold metric-card--interactive" data-detail="pog" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar o Projeto de Efetivo 2027 a 2030, total consolidado de 1.986 policiais necessários">
+        <article class="metric-card metric-card--gold metric-card--interactive" data-detail="pog" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar o Projeto de Efetivo 2027 a 2030, projeção de 1.473 policiais">
           <div class="metric-top"><span>PROJETO DE EFETIVO 2027–2030</span><div class="metric-icon metric-icon--picture"><img src="assets/icone-deficit-efetivo.png" alt="Ícone do projeto de efetivo"></div></div>
-          <div class="metric-main"><strong>1.986</strong><small>policiais necessários</small></div>
-          <div class="metric-foot"><i></i><span>Soma consolidada dos três eixos estratégicos</span></div>
+          <div class="metric-main"><strong>1.473</strong><small>PMs · projeção dos três eixos</small></div>
+          <div class="metric-foot"><i></i><span>Projeto original de 1.986 PMs</span></div>
           <span class="metric-detail-hint">Detalhar <b>→</b></span>
         </article>
-        <article class="metric-card metric-card--olive metric-card--interactive" data-detail="restructuring" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar os 410 policiais necessários à transição do Decreto 34.820 de 2022 para o Decreto 36.491 de 2025">
+        <article class="metric-card metric-card--olive metric-card--interactive" data-detail="restructuring" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar os 317 policiais necessários à transição do Decreto 34.820 de 2022 para o Decreto 36.491 de 2025">
           <div class="metric-top"><span>Reestruturação dos batalhões do interior e do litoral</span><div class="metric-icon metric-icon--restructuring"><img src="assets/icone-reestruturacao-batalhoes.jpeg" alt="Símbolo da reestruturação dos batalhões do interior e do litoral"></div></div>
-          <div class="metric-main"><strong>410</strong><small>policiais necessários - Dec.: 34.820/2022 para o Dec.: 36.491/2025</small></div>
-          <div class="metric-foot"><i></i><span>Reforço para os 9 batalhões analisados</span></div>
+          <div class="metric-main"><strong>317</strong><small>policiais necessários - Dec.: 34.820/2022 para o Dec.: 36.491/2025</small></div>
+          <div class="metric-foot"><i></i><span>9 batalhões · referência anterior de 410 PMs</span></div>
           <span class="metric-detail-hint">Detalhar <b>→</b></span>
         </article>
         <article class="metric-card metric-card--forest metric-card--interactive" data-detail="battalions" data-allocation-summary tabindex="0" role="button" aria-haspopup="dialog" aria-controls="metricDetailModal" aria-label="Detalhar a necessidade projetada de 329 PMs após a classificação e as movimentações, com referência anterior de 1.644 PMs">
           <div class="metric-top"><span>BATALHÕES - Análise situacional de Efetivo</span><div class="metric-icon"><svg><use href="#icon-users"></use></svg></div></div>
           <div class="metric-main"><strong>329</strong><small>PMs · projeção após classificação e movimentações</small></div>
           <p class="metric-before-reference"><span>ANTES</span><strong>1.644 PMs</strong></p>
-          <div class="metric-foot"><i></i><span>185 BPMs + 144 especializadas · apresentação a confirmar</span></div>
+          <div class="metric-foot"><i></i><span>185 nos BPMs + 144 nas especializadas · apresentação a confirmar</span></div>
           <span class="metric-detail-hint">Detalhar <b>→</b></span>
         </article>
       </section>
       <section class="dashboard-ticker" id="dashboardTicker" aria-label="Efetivo dos 34 BPMs territoriais por região em 10/12/2026" data-reference-date="2026-12-10" tabindex="0">
         <div class="dashboard-ticker-track">
           <div class="dashboard-ticker-group">
-            <span>CAPITAL (1º E 5º CRPM) <strong>3.315 PMs</strong></span>
-            <span>METROPOLITANA (2º E 6º CRPM) <strong>2.046 PMs</strong></span>
-            <span>NORTE (3º E 7º CRPM) <strong>2.100 PMs</strong></span>
-            <span>SUL (4º E 8º CRPM) <strong>2.552 PMs</strong></span>
+            <span data-strength-region="capital">CAPITAL (1º E 5º CRPM) <strong>3.315 PMs</strong></span>
+            <span data-strength-region="metropolitana">METROPOLITANA (2º E 6º CRPM) <strong>2.046 PMs</strong></span>
+            <span data-strength-region="norte">NORTE (3º E 7º CRPM) <strong>2.100 PMs</strong></span>
+            <span data-strength-region="sul">SUL (4º E 8º CRPM) <strong>2.552 PMs</strong></span>
+            <span data-strength-region="total">34 BPMs · <time datetime="2026-12-10">10/12/2026</time> <strong>10.013 PMs</strong></span>
           </div>
           <div class="dashboard-ticker-group" aria-hidden="true">
-            <span>CAPITAL (1º E 5º CRPM) <strong>3.315 PMs</strong></span>
-            <span>METROPOLITANA (2º E 6º CRPM) <strong>2.046 PMs</strong></span>
-            <span>NORTE (3º E 7º CRPM) <strong>2.100 PMs</strong></span>
-            <span>SUL (4º E 8º CRPM) <strong>2.552 PMs</strong></span>
+            <span data-strength-region="capital">CAPITAL (1º E 5º CRPM) <strong>3.315 PMs</strong></span>
+            <span data-strength-region="metropolitana">METROPOLITANA (2º E 6º CRPM) <strong>2.046 PMs</strong></span>
+            <span data-strength-region="norte">NORTE (3º E 7º CRPM) <strong>2.100 PMs</strong></span>
+            <span data-strength-region="sul">SUL (4º E 8º CRPM) <strong>2.552 PMs</strong></span>
+            <span data-strength-region="total">34 BPMs · <time datetime="2026-12-10">10/12/2026</time> <strong>10.013 PMs</strong></span>
           </div>
         </div>
       </section>
@@ -130,12 +132,10 @@
           <span class="allocation-change allocation-change--loss">− efetivo / + necessidade</span>
           <span class="allocation-change allocation-change--neutral">Sem alteração</span>
         </div>
-        <p class="allocation-surplus" id="allocationSurplus" hidden></p>
         <div class="allocation-detail-actions" role="group" aria-label="Detalhes da comparação">
           <button class="allocation-crpm-toggle" id="allocationCrpmToggle" type="button" aria-expanded="false" aria-controls="allocationCrpmDetails">Ver comparação por CRPM</button>
           <button class="allocation-unit-toggle" id="allocationUnitToggle" type="button" aria-expanded="false" aria-controls="allocationUnitDetails">Ver por unidade →</button>
         </div>
-        <p class="allocation-reference-note">A projeção parte dos 1.644 PMs da referência de 10/11 e atualiza os movimentos desde 01/10 (BPGEP desde 05/11) até 10/12/2026. Para cada unidade, somamos as saídas e descontamos as entradas e os classificados uma única vez. A necessidade mínima é zero.</p>
         <div class="allocation-crpm-details" id="allocationCrpmDetails" hidden>
           <div class="allocation-table-scroll" role="region" aria-label="Comparação da necessidade por CRPM" tabindex="0">
             <table><caption>Os totais somam os valores de cada unidade. Selecione o grupo para ver as unidades.</caption><thead><tr><th scope="col">CRPM</th><th scope="col">Necessidade pesquisada</th><th scope="col">Efetivo classificado</th><th scope="col">Necessidade atendida</th><th scope="col">Necessidade remanescente</th><th scope="col">Variação da necessidade</th><th scope="col">Reforço estratégico de efetivo</th></tr></thead><tbody id="allocationCrpmRows"></tbody></table>
@@ -146,7 +146,6 @@
           <div class="allocation-table-scroll" role="region" aria-label="Tabela de necessidade por unidade" tabindex="0">
             <table><caption>As entradas incluem o lote de 2026.2. A coluna de classificados mostra apenas esse lote.</caption><thead><tr><th scope="col">Unidade</th><th scope="col">CRPM / Grupo</th><th scope="col">Necessidade pesquisada</th><th scope="col">Efetivo classificado</th><th scope="col">Necessidade remanescente</th><th scope="col">Variação da necessidade</th><th scope="col">Reforço estratégico de efetivo</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
           </div>
-          <p class="allocation-table-summary" id="allocationTableSummary"></p>
         </div>
         <noscript><p>Ative o JavaScript para consultar a comparação por região e por unidade.</p></noscript>
       </section>
@@ -164,9 +163,10 @@
       </section>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="presentation.js?v=tabelas-sete-20261218"></script>
-    <script src="allocation-data.js?v=tabelas-sete-20261218"></script>
-    <script src="allocations.js?v=tabelas-sete-20261218"></script>
+    <script src="allocation-data.js?v=situacional-20261218"></script>
+    <script src="allocations.js?v=situacional-20261218"></script>
+    <script src="data/efetivo-20261210.js?v=situacional-20261218"></script>
+    <script src="presentation.js?v=situacional-20261218"></script>
   </body>
 </html>
 

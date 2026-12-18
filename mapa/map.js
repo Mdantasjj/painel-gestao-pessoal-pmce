@@ -546,27 +546,28 @@ function battalionTooltip(properties) {
     : `${properties.quantidade_municipios} municípios na base territorial`;
   return `
     <div class="tooltip-head">
-      <span>${escapeHtml(properties.crpm)} · ${escapeHtml(ais)} · ANÁLISE SITUACIONAL 2025–2026</span>
+      <span>${escapeHtml(properties.crpm)} · ${escapeHtml(ais)} · ANÁLISE SITUACIONAL · 10/12/2026</span>
       <strong>${escapeHtml(properties.batalhao)}</strong>
       <small>${escapeHtml(locations)} · ${escapeHtml(coverage)}</small>
     </div>
     <div class="tooltip-summary">
-      <div><span>Efetivo da unidade</span><strong>${formatNumber(properties.efetivo)}</strong></div>
+      <div><span>Efetivo ativo</span><strong>${formatNumber(properties.efetivo)}</strong></div>
       <div><span>Companhias</span><strong>${formatNumber(properties.companhias)}</strong></div>
-      <div><span>Saldo situacional</span><strong>${signed(properties.situacao)}</strong></div>
+      <div><span>Saldo do período</span><strong>${signed(properties.movimentacoes)}</strong></div>
     </div>
     <div class="tooltip-grid">
       <div><span>Exonerações</span><strong>${formatNumber(properties.exoneracoes)}</strong></div>
       <div><span>Demissões</span><strong>${formatNumber(properties.demissoes)}</strong></div>
       <div><span>Requeridas</span><strong>${formatNumber(properties.requeridas)}</strong></div>
-      <div><span>Movimentações</span><strong>${signed(properties.movimentacoes)}</strong></div>
-      <div><span>Perdas</span><strong>${formatNumber(properties.perdas)}</strong></div>
+      <div><span>Necessidade pesquisada</span><strong>${formatNumber(properties.necessidade_pesquisada)}</strong></div>
+      <div><span>Perdas a recompor</span><strong>${formatNumber(properties.perdas)}</strong></div>
       <div><span>Reestruturação</span><strong>${properties.reestruturacao ? formatNumber(properties.reestruturacao) : '—'}</strong></div>
       <div><span>Requeridas 2025</span><strong>${formatNumber(properties.requeridas_2025)}</strong></div>
       <div><span>Requeridas 2026</span><strong>${formatNumber(properties.requeridas_2026)}</strong></div>
-      ${properties.ajuste_necessidade ? `<div><span>Ajuste da necessidade</span><strong>${signed(properties.ajuste_necessidade)}</strong></div>` : ''}
+      <div><span>Entradas</span><strong>${formatNumber(properties.entradas)}</strong></div>
+      <div><span>Saídas</span><strong>${formatNumber(properties.saidas)}</strong></div>
     </div>
-    <div class="tooltip-need"><span>Necessidade de efetivo</span><strong>${formatNumber(properties.necessidade)} policiais</strong></div>
+    <div class="tooltip-need"><span>Necessidade projetada</span><strong>${formatNumber(properties.necessidade)} policiais</strong></div>
     <div class="tooltip-foot">Posição do marcador: ${escapeHtml(properties.ancora)} (${escapeHtml(properties.tipo_ancora)}). Promoção requerida representa impacto de recomposição, não baixa institucional confirmada.</div>`;
 }
 
@@ -986,7 +987,7 @@ async function initialize() {
       fetch('data/tempos-medios-2026.json'),
       fetch('data/municipios-ceara-2026.geojson'),
       fetch('data/bairros-fortaleza.geojson'),
-      fetch('data/batalhoes-situacao.geojson?v=20261110'),
+      fetch('data/batalhoes-situacao.geojson?v=situacional-20261218'),
       fetch('data/favelas-comunidades-urbanas-ceara-2022.geojson')
     ]);
     if (responses.some((response) => !response.ok)) throw new Error('Falha ao obter os dados geográficos.');

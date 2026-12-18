@@ -267,7 +267,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   Array.from(mariaStudy.stats.at(-1), value => value),
-  ['Efetivo da opção', '21 ou 60', 'Somente os policiais desta opção; não inclui os 1.986 do projeto-base']
+  ['Efetivo da opção', '21 ou 60', 'Somente os policiais desta opção; fora do total dos três eixos']
 );
 const mariaDetailStart = source.indexOf('function buildMariaDaPenhaProjectDetail(');
 const mariaDetailEnd = source.indexOf('\nfunction renderMariaDaPenhaStudy()', mariaDetailStart);
@@ -400,7 +400,7 @@ assert(!html.includes('id="metricDetailClose"') && !css.includes('.metric-dialog
 assert(!html.includes('374 movimentações para especializadas'), 'Specialized-movement note must not be shown on the main card');
 assert(!source.includes('Perdas dos BPMs para especializadas'), 'Specialized-movement stat must not be shown in the loss study');
 assert(!source.includes('Movimentações dos BPMs para especializadas'), 'Specialized-movement breakdown must not be shown in the loss study');
-for (const [key, expected] of Object.entries({ exits: 1218, pog: 1986, restructuring: 410, battalions: 329 })) {
+for (const [key, expected] of Object.entries({ exits: 1218, pog: 1473, restructuring: 317, battalions: 329 })) {
   const match = html.match(new RegExp(`data-detail="${key}"[\\s\\S]*?<div class="metric-main"><strong>([\\d.]+)</strong>`));
   assert(match, `Card not found: ${key}`);
   assert.equal(number(match[1]), expected, `Card total mismatch: ${key}`);
@@ -428,7 +428,7 @@ for (const f of mapData.features) {
  const r = battalionRecords.find(x => x.name === f.properties.batalhao);
  assert.equal(f.properties.exoneracoes, r.exonerations);
  assert.equal(f.properties.demissoes, r.dismissals);
- assert.equal(f.properties.necessidade, r.totalNeed);
+ assert.equal(f.properties.necessidade_pesquisada, r.totalNeed);
 }
 
 
@@ -473,6 +473,8 @@ assert.equal(new Set(tickerSourceRows).size, tickerSourceRows.length, 'Each sour
 assert.equal(tickerSourceRows.length, tickerData.sourceRowCount);
 assert.equal(total(tickerData.units, unit => unit.strength), 10013);
 assert.equal(tickerData.total, 10013);
+assert.equal(ticker.split('10.013 PMs').length - 1, 2);
+assert.equal(ticker.split('datetime="2026-12-10"').length - 1, 2);
 for (const unit of tickerData.units) {
   assert(Number.isInteger(unit.strength) && unit.strength >= 0);
   assert.equal(details.battalions.crpmByUnit[`${unit.battalion}º BPM`], `${unit.crpm}º CRPM`);
@@ -491,3 +493,66 @@ for (const [i, commands, expected] of [[0, [1, 5], 3315], [1, [2, 6], 2046], [2,
 assert.equal(total(tickerData.regions, region => region.strength), tickerData.total);
 console.log('Validated all table totals, four regional need cards and territorial ticker.');
 
+
+// O bloco inicial acima confere a pesquisa histórica. Aqui conferimos a versão
+// exibida no navegador, incluindo a origem independente do efetivo ativo.
+{
+  const { currentStudy, mapRows } = require('../tools/current_study.js');
+  const snapshot = require('../data/efetivo-20261210.js');
+  const census = JSON.parse(fs.readFileSync(path.join(root, 'data/ticker-efetivo-20261210.json'), 'utf8'));
+  const allocation = require('../allocations.js').compare(require('../allocation-data.js'));
+  const live = currentStudy();
+  const rows = live.records;
+  const sum = (key, list = rows) => list.reduce((n, row) => n + row[key], 0);
+  assert.equal(snapshot.referenceDate, census.referenceDate);
+  assert.equal(snapshot.sourceSha256, census.sourceSha256);
+  assert.equal(snapshot.sourceRowCount, 261);
+  assert.equal(rows.length, 53);
+  assert.equal(new Set(rows.map(r => r.name)).size, 53);
+  for (const row of rows) {
+    const unit = allocation.units.find(unit => unit.name === row.name);
+    const prior = records.find(r => r.name === row.name);
+    assert.equal(row.battalionStrength, snapshot.units[row.name]);
+    assert.equal(row.before, prior.totalNeed);
+    assert.equal(row.entries, unit.entries);
+    assert.equal(row.outgoing, unit.outgoing);
+    assert.equal(row.movementBalance, unit.entries - unit.outgoing);
+    assert.equal(row.accumulatedBalance, prior.movementBalance + unit.net);
+    assert.equal(row.totalNeed, Math.max(0, prior.totalNeed - unit.net));
+  }
+  assert.deepEqual(['battalionStrength', 'entries', 'outgoing', 'movementBalance', 'before', 'totalNeed'].map(k => sum(k)),
+    [16689, 2047, 569, 1478, 1644, 329]);
+  const cotam = rows.find(r => r.name === 'COTAM');
+  assert.deepEqual([cotam.battalionStrength, cotam.entries, cotam.outgoing, cotam.movementBalance, cotam.before, cotam.totalNeed],
+    [250, 111, 5, 106, 16, 0]);
+  const { battalions, restructuring, pog } = live.details;
+  assert.equal(battalions.total, '329');
+  assert.equal(battalions.tableRows.length, 49);
+  assert(battalions.tableRows.every(row => row.length === 10));
+  const grouped = battalions.tableRows.find(row => row[1] === 'BPRAIO (9 unidades)');
+  assert(grouped[2].includes('3.145') && grouped[6].includes('+40') && grouped[9].includes('>24<'));
+  for (const group of allocation.crpms) {
+    const members = rows.filter(r => r.crpm === group.name);
+    assert.equal(sum('totalNeed', members), group.after);
+    assert.equal(sum('battalionStrength', members), battalions.crpmTotals[group.name]);
+  }
+  const expectedMap = mapRows(rows);
+  for (const f of mapData.features) {
+    const actual = f.properties;
+    for (const [key, value] of Object.entries(expectedMap[actual.batalhao])) {
+      assert.equal(actual[key], value, actual.batalhao + ' / ' + key);
+    }
+    assert.equal(actual.efetivo, census.units.find(r => r.battalion === actual.numero).strength);
+  }
+  assert.equal(restructuring.totalNumber, 317);
+  assert.equal(total(restructuring.units, row => row[1]), 1994);
+  assert.equal(total(pog.units, row => row[1]), 7279);
+  assert.equal(total(pog.units, row => row[2]), 8316);
+  assert.equal(total(pog.units, row => Math.max(0, -row[3])), 41);
+  assert.equal(number(pog.total), 201);
+  assert.equal(number(pog.total) + number(live.details.raio.total) + number(live.details.copac.total), 1473);
+  const panel = html + fs.readFileSync(path.join(root, 'allocations.js'), 'utf8');
+  for (const removed of ['Movimentações por unidade', 'Entradas e saídas por modalidade', 'allocationSurplus',
+    'allocation-reference-note', 'PMs do lote em', 'allocationTableSummary']) assert(!panel.includes(removed));
+  console.log('Validated all 53 current units, the comparison, the active strength report and 34 map points.');
+}

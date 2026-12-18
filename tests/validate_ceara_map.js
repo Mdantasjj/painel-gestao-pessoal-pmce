@@ -42,15 +42,18 @@ assert.equal(Object.keys(averageTimes.por_ais).length, 34, 'Agregados AIS dos te
 assert(averageTimes.tempo_estadual.resposta_min > 0 && averageTimes.tempo_estadual.resposta_min < 60, 'Tempo médio estadual inválido');
 assert.equal(new Set(municipalities.features.map(feature => feature.properties.codigo_ibge)).size, 184, 'Códigos IBGE municipais duplicados');
 assert.equal(new Set(battalions.features.map(feature => feature.properties.batalhao)).size, 34, 'Batalhões duplicados');
-assert.equal(sum('efetivo'), 10241, 'Total do efetivo dos BPMs divergente');
+assert.equal(sum('efetivo'), 10013, 'Total do efetivo dos BPMs divergente');
 assert.equal(sum('exoneracoes'), 72, 'Total de exonerações divergente');
 assert.equal(sum('demissoes'), 192, 'Total de demissões divergente');
 assert.equal(sum('requeridas'), 430, 'Total de requeridas divergente');
-assert.equal(sum('movimentacoes'), -304, 'Saldo das movimentações divergente');
-assert.equal(sum('perdas'), 1172, 'Necessidade situacional divergente');
-assert.equal(sum('reestruturacao'), 410, 'Reestruturação divergente');
-assert.equal(sum('ajuste_necessidade'), -111, 'Ajustes da necessidade dos BPMs divergentes');
-assert.equal(sum('necessidade'), 1471, 'Necessidade consolidada ajustada dos 34 BPMs divergente');
+assert.equal(sum('movimentacoes'), 1341, 'Saldo das movimentações divergente');
+assert.equal(sum('perdas'), 311, 'Necessidade situacional divergente');
+assert.equal(sum('reestruturacao'), 317, 'Reestruturação divergente');
+assert.equal(sum('entradas'), 1854);
+assert.equal(sum('saidas'), 513);
+assert.equal(sum('saldo_acumulado'), 1037);
+assert.equal(sum('necessidade_pesquisada'), 1471);
+assert.equal(sum('necessidade'), 185, 'Necessidade consolidada ajustada dos 34 BPMs divergente');
 
 for (const feature of municipalities.features) {
   const properties = feature.properties;
@@ -63,7 +66,8 @@ for (const feature of municipalities.features) {
 for (const feature of battalions.features) {
   const properties = feature.properties;
   assert.equal(feature.geometry.type, 'Point', `Marcador inválido: ${properties.batalhao}`);
-  assert.equal(properties.necessidade, properties.perdas + properties.reestruturacao + properties.ajuste_necessidade, `Necessidade divergente: ${properties.batalhao}`);
+  assert.equal(properties.movimentacoes, properties.entradas - properties.saidas);
+  assert.equal(properties.necessidade, Math.max(0, properties.necessidade_pesquisada - properties.movimentacoes), `Necessidade divergente: ${properties.batalhao}`);
   assert(Number.isInteger(properties.efetivo) && Number.isInteger(properties.necessidade), `Efetivo fracionário: ${properties.batalhao}`);
 }
 

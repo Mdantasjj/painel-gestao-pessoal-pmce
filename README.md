@@ -1,6 +1,20 @@
 # Painel de Apresentação PMCE
 
-> Etapa 4 de 10/11/2026 — BPGEP atualizado pela SAPM de 04/11/2026: efetivo 582 PMs, saldo acumulado +77, necessidade calculada 0. Totais vigentes: 1.218 registros e 1.644 PMs de necessidade, sendo 173 nas 19 especializadas. Os registros abaixo incluem estados anteriores, preservados como histórico.
+## Atualização de 18/12/2026
+
+A análise situacional usa a posição de efetivo ativo de 10/12/2026 e a projeção de necessidade por unidade. A pesquisa original de **1.644 PMs** passa para **329 PMs**. O total projetado inclui 185 nos 34 BPMs e 144 nas 19 unidades especializadas. A apresentação dos classificados ainda depende de confirmação.
+
+| Grupo | Ativos em 10/12 | Entradas | Saídas | Saldo do período | Necessidade pesquisada | Necessidade projetada |
+|---|---:|---:|---:|---:|---:|---:|
+| 34 BPMs | 10.013 | 1.854 | 513 | +1.341 | 1.471 | 185 |
+| 19 especializadas | 6.676 | 193 | 56 | +137 | 173 | 144 |
+| Total das unidades | 16.689 | 2.047 | 569 | +1.478 | 1.644 | 329 |
+
+A reestruturação dos nove batalhões passa de 410 para 317 PMs ao atualizar as médias dos CRPMs. A projeção do projeto 2027–2030 passa de 1.986 para 1.473 PMs. Esses dois recortes têm critérios próprios e não se somam à necessidade de 329. A base administrativa de perdas continua com 1.218 registros. Consulte a [memória de cálculo](ALOCACAO_NOVOS_SOLDADOS.md).
+
+## Histórico das versões anteriores
+
+> Etapa 4 de 10/11/2026 — BPGEP atualizado pela SAPM de 04/11/2026: efetivo 582 PMs, saldo acumulado +77, necessidade calculada 0. Totais na época: 1.218 registros e 1.644 PMs de necessidade, sendo 173 nas 19 especializadas. Os registros abaixo incluem estados anteriores, preservados como histórico.
 
 > Segunda etapa de 10/11/2026 — BPGEP reincluído por orientação do responsável: +2 demissões e +60 requeridas no estudo de perdas (1.218 registros); +60 PMs de necessidade (1.704 no consolidado, 233 nas especializadas). São 53 unidades, incluindo 19 especializadas. O BPGEP mantém 581 PMs de referência, com saldo SAPM +2 (135 entradas − 133 saídas). Os dados abaixo também registram estados históricos anteriores à reinclusão. Nenhum nome ou matrícula é publicado.
 

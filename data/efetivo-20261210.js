@@ -1,0 +1,68 @@
+// Apenas efetivos agregados. O relatório de ativos já reflete a posição de 10/12.
+(function (root) {
+  const snapshot = {
+    "referenceDate": "2026-12-10",
+    "sourceFile": "RelatorioQtdAtivo_(10.12.2026_12h11min)_.xls",
+    "sourceSha256": "cf67232a6a053774e8514a565aabb035b87576a4c4c3149af357a71f77b5ca87",
+    "sourceRowCount": 261,
+    "units": {
+      "1º BPM": 296,
+      "2º BPM": 560,
+      "3º BPM": 451,
+      "4º BPM": 227,
+      "5º BPM": 355,
+      "6º BPM": 333,
+      "7º BPM": 331,
+      "8º BPM": 287,
+      "9º BPM": 316,
+      "10º BPM": 215,
+      "11º BPM": 433,
+      "12º BPM": 301,
+      "13º BPM": 152,
+      "14º BPM": 350,
+      "15º BPM": 254,
+      "16º BPM": 353,
+      "17º BPM": 349,
+      "18º BPM": 357,
+      "19º BPM": 402,
+      "20º BPM": 356,
+      "21º BPM": 306,
+      "22º BPM": 217,
+      "23º BPM": 353,
+      "24º BPM": 282,
+      "25º BPM": 183,
+      "26º BPM": 323,
+      "27º BPM": 222,
+      "28º BPM": 181,
+      "29º BPM": 255,
+      "30º BPM": 230,
+      "31º BPM": 174,
+      "32º BPM": 237,
+      "33º BPM": 152,
+      "34º BPM": 220,
+      "BPGEP": 490,
+      "RAIO - 1º BPM": 577,
+      "RAIO - 2º BPM": 263,
+      "RAIO - 3º BPM": 297,
+      "RAIO - 4º BPM": 376,
+      "RAIO - 5º BPM": 520,
+      "RAIO - 6º BPM": 446,
+      "RAIO - 7º BPM": 255,
+      "RAIO - 8º BPM": 232,
+      "RAIO - 9º BPM": 179,
+      "BEPI": 479,
+      "BOPE": 77,
+      "BPCHOQUE": 385,
+      "BPMA": 249,
+      "BPRE": 598,
+      "BPTUR": 522,
+      "COTAM": 250,
+      "COPAC": 352,
+      "RPMONT": 129
+    }
+  };
+  Object.freeze(snapshot.units);
+  Object.freeze(snapshot);
+  if (typeof module === 'object' && module.exports) module.exports = snapshot;
+  else root.PERSONNEL_ACTIVE_STRENGTH = snapshot;
+})(globalThis);

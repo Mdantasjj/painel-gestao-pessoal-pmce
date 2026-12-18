@@ -1129,7 +1129,7 @@ const workforceProjectStudies = [
       ['OPÇÃO 1', '21', 'POLICIAIS PARA 7 MUNICÍPIOS'],
       ['OPÇÃO 2', '60', 'POLICIAIS PARA 20 MUNICÍPIOS'],
       ['Escala semanal', 'Regime 5 × 2', 'Serviço de segunda a sexta · folga sábado e domingo'],
-      ['Efetivo da opção', '21 ou 60', 'Somente os policiais desta opção; não inclui os 1.986 do projeto-base']
+      ['Efetivo da opção', '21 ou 60', 'Somente os policiais desta opção; fora do total dos três eixos']
     ]
   }
 ];
@@ -1163,7 +1163,9 @@ const battalionsPerCrpm = Object.values(metricDetails.battalions.crpmByUnit).red
   return counts;
 }, {});
 
+let currentStudy = null;
 function getBattalionTableRecords() {
+  if (currentStudy) return currentStudy.records;
   const battalionRecords = metricDetails.pog.units.map(([name, , , balance]) => {
     const crpm = metricDetails.battalions.crpmByUnit[name];
     const [exonerations = 0, dismissals = 0] = metricDetails.battalions.administrativeExits[name] || [];
@@ -1258,6 +1260,7 @@ function consolidateRaioTableRecords(records) {
     unitType: 'specialized',
     battalionStrength: sum('battalionStrength'),
     movementBalance: sum('movementBalance'),
+    entries: sum('entries'), outgoing: sum('outgoing'), before: sum('before'),
     situation: sum('situation'),
     exonerations: sum('exonerations'),
     dismissals: sum('dismissals'),
@@ -1286,15 +1289,27 @@ function renderBattalionAverageValue(total, note) {
   return `<span class="battalion-strength-value"><strong>${formatted}</strong><small>${note}</small></span>`;
 }
 
+function formatStudyNumber(total) {
+  return total.toLocaleString('pt-BR', { minimumIntegerDigits: currentStudy ? 2 : 1 });
+}
+
+function renderMovement(record, fallback) {
+  if (!currentStudy) return renderBattalionSignedValue(record.movementBalance, fallback);
+  const items = Array.isArray(record) ? record : [record];
+  const sum = key => items.reduce((total, unit) => total + unit[key], 0);
+  return renderBattalionSignedValue(sum('movementBalance'),
+    formatStudyNumber(sum('entries')) + ' entradas · ' + formatStudyNumber(sum('outgoing')) + ' saídas');
+}
+
 function renderBattalionExitValue(total, note, unavailable = false) {
   return unavailable
     ? `<span class="battalion-exit-value is-unavailable"><strong>—</strong><small>${note}</small></span>`
-    : `<span class="battalion-exit-value"><strong>${total.toLocaleString('pt-BR')}</strong><small>${note}</small></span>`;
+    : `<span class="battalion-exit-value"><strong>${formatStudyNumber(total)}</strong><small>${note}</small></span>`;
 }
 
 function renderBattalionSignedValue(total, note) {
   if (total == null) return '<span class="battalion-exit-value is-unavailable"><strong>—</strong><small>não individualizado</small></span>';
-  const value = total > 0 ? `+${total.toLocaleString('pt-BR')}` : total.toLocaleString('pt-BR');
+  const value = total > 0 ? `+${formatStudyNumber(total)}` : formatStudyNumber(total);
   const tone = total > 0 ? 'gain' : total < 0 ? 'loss' : 'neutral';
   return `<span class="battalion-exit-value allocation-change--${tone}"><strong>${value}</strong><small>${note}</small></span>`;
 }
@@ -1307,13 +1322,14 @@ function renderBattalionOptionalValue(total, note) {
 
 function renderBattalionLossValue(record) {
   if (record.losses == null) return renderBattalionExitValue(0, 'após movimentações', true);
-  const note = Object.hasOwn(battalionLossAdjustments, record.name) ? 'Perdas anteriores' : 'após movimentações';
+  const note = currentStudy ? 'após movimentos' : Object.hasOwn(battalionLossAdjustments, record.name) ? 'Perdas anteriores' : 'após movimentações';
   const tone = record.losses > 0 ? 'loss' : 'neutral';
   return renderBattalionExitValue(record.losses, note)
     .replace('battalion-exit-value', 'battalion-exit-value allocation-change--' + tone);
 }
 
 function renderBattalionTotalNeedValue(record) {
+  if (currentStudy) return renderBattalionExitValue(record.totalNeed, 'antes ' + formatStudyNumber(record.before));
   if (record.totalNeed == null) return renderBattalionExitValue(0, 'necessidade total', true);
   if (!record.needAdjustment) return renderBattalionExitValue(record.totalNeed, 'necessidade total');
   const signal = record.needAdjustment > 0 ? '+' : '−';
@@ -1343,7 +1359,7 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
       renderBattalionExitValue(record.exonerations, 'saídas'),
       renderBattalionExitValue(record.dismissals, 'saídas'),
       renderBattalionExitValue(record.requiredPromotions, `2025: ${record.requiredPromotions2025} · 2026: ${record.requiredPromotions2026}`),
-      renderBattalionSignedValue(record.movementBalance, 'saldo'),
+      renderMovement(record, 'saldo'),
       renderBattalionLossValue(record),
       renderBattalionOptionalValue(record.restructuringNeed, 'interior e litoral'),
       renderBattalionTotalNeedValue(record)
@@ -1356,7 +1372,7 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
     '—',
     renderBattalionExitValue(183, '2025: 121 · 2026: 62'),
     '—',
-    renderBattalionExitValue(183, 'fora dos BPMs e especializadas listadas'),
+    currentStudy ? '—' : renderBattalionExitValue(183, 'fora dos BPMs e especializadas listadas'),
     '—',
     '—'
   ]);
@@ -1367,10 +1383,10 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
     renderBattalionExitValue(sumField(battalionRecords, 'exonerations'), 'saídas'),
     renderBattalionExitValue(sumField(battalionRecords, 'dismissals'), 'saídas'),
     renderBattalionExitValue(sumField(battalionRecords, 'requiredPromotions'), '2025: 320 · 2026: 110'),
-    renderBattalionSignedValue(sumField(battalionRecords, 'movementBalance'), 'saldo'),
+    currentStudy ? renderMovement(battalionRecords) : renderBattalionSignedValue(sumField(battalionRecords, 'movementBalance'), 'saldo'),
     renderBattalionExitValue(battalionLosses, 'perdas locais'),
     renderBattalionExitValue(restructuringNeed, '26º ao 34º BPM'),
-    renderBattalionExitValue(battalionNeed, 'necessidade ajustada dos BPMs')
+    renderBattalionExitValue(battalionNeed, currentStudy ? 'antes ' + formatStudyNumber(sumField(battalionRecords, 'before')) : 'necessidade ajustada dos BPMs')
   ]);
   rows.push([
     '—',
@@ -1379,10 +1395,10 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
     renderBattalionExitValue(sumField(specializedRecords, 'exonerations'), 'saídas'),
     renderBattalionExitValue(sumField(specializedRecords, 'dismissals'), 'saídas'),
     renderBattalionExitValue(sumField(specializedRecords, 'requiredPromotions'), '2025: 111 · 2026: 43'),
-    renderBattalionSignedValue(sumField(specializedRecords, 'movementBalance'), `${specializedRecords.filter((record) => record.movementBalance != null).length} unidades apuradas · 9 BPRAIO em uma linha`),
+    currentStudy ? renderMovement(specializedRecords) : renderBattalionSignedValue(sumField(specializedRecords, 'movementBalance'), `${specializedRecords.filter((record) => record.movementBalance != null).length} unidades apuradas · 9 BPRAIO em uma linha`),
     renderBattalionExitValue(specializedLosses, 'perdas locais apuráveis'),
     '—',
-    renderBattalionExitValue(specializedNeed, 'necessidade ajustada')
+    renderBattalionExitValue(specializedNeed, currentStudy ? 'antes ' + formatStudyNumber(sumField(specializedRecords, 'before')) : 'necessidade ajustada')
   ]);
   rows.push([
     '—',
@@ -1391,12 +1407,126 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
     renderBattalionExitValue(sumField(records, 'exonerations'), 'saídas'),
     renderBattalionExitValue(sumField(records, 'dismissals'), 'saídas'),
     renderBattalionExitValue(sumField(records, 'requiredPromotions'), 'unidades discriminadas'),
-    renderBattalionSignedValue(sumField(records, 'movementBalance'), 'saldo conhecido'),
+    currentStudy ? renderMovement(records) : renderBattalionSignedValue(sumField(records, 'movementBalance'), 'saldo conhecido'),
     renderBattalionExitValue(battalionLosses + specializedLosses, 'perdas locais apuráveis'),
     renderBattalionExitValue(restructuringNeed, '26º ao 34º BPM'),
-    renderBattalionExitValue(consolidatedNeed, 'necessidade consolidada ajustada')
+    renderBattalionExitValue(consolidatedNeed, currentStudy ? 'antes ' + formatStudyNumber(sumField(records, 'before')) : 'necessidade consolidada ajustada')
   ]);
   return rows;
+}
+
+// A pesquisa de novembro permanece congelada. O relatório de ativos é uma
+// fotografia independente e nunca recebe o saldo do período como acréscimo.
+function updateStrengthTicker(snapshot, comparison) {
+  const ticker = document.querySelector('#dashboardTicker');
+  if (!ticker) return;
+  const totals = { total: 0 };
+  for (const unit of comparison.units) {
+    if (unit.kind !== 'territorial') continue;
+    const active = snapshot.units[unit.name];
+    totals[unit.region] = (totals[unit.region] || 0) + active;
+    totals.total += active;
+  }
+  const date = snapshot.referenceDate.split('-').reverse().join('/');
+  ticker.dataset.referenceDate = snapshot.referenceDate;
+  ticker.setAttribute('aria-label', 'Efetivo ativo dos 34 BPMs por região em ' + date);
+  ticker.querySelectorAll('[data-strength-region]').forEach(item => {
+    item.querySelector('strong').textContent = totals[item.dataset.strengthRegion].toLocaleString('pt-BR') + ' PMs';
+    const time = item.querySelector('time');
+    if (time) {
+      time.dateTime = snapshot.referenceDate;
+      time.textContent = date;
+    }
+  });
+}
+
+function applyCurrentStudy(snapshot, comparison) {
+  const base = getBattalionTableRecords();
+  const byName = new Map(comparison.units.map(unit => [unit.name, unit]));
+  const strength = snapshot.units;
+  if (!comparison.ready || base.length !== byName.size || base.length !== Object.keys(strength).length ||
+      base.some(row => byName.get(row.name)?.before !== row.totalNeed ||
+        !Number.isInteger(strength[row.name]) || strength[row.name] < 0)) {
+    throw new Error('Divergência entre a pesquisa, o efetivo ativo e as movimentações.');
+  }
+  const { battalions, pog, restructuring } = metricDetails;
+  battalions.battalionTotals = {};
+  battalions.crpmTotals = {};
+  // A série acumulada do POG serve para medir os saldos negativos locais.
+  // O período novo, sozinho, é o que incide sobre a necessidade pesquisada.
+  pog.units = pog.units.map(([name, from, to]) => {
+    const { entries, outgoing, net, crpm } = byName.get(name);
+    if (crpm !== battalions.crpmByUnit[name]) throw new Error('CRPM divergente em ' + name);
+    battalions.battalionTotals[name] = strength[name];
+    battalions.crpmTotals[crpm] = (battalions.crpmTotals[crpm] || 0) + strength[name];
+    return [name, from + outgoing, to + entries, to - from + net];
+  });
+  battalions.specializedUnits = battalions.specializedUnits.map(unit => ({
+    ...unit, strength: strength[unit.name], movementBalance: unit.movementBalance + byName.get(unit.name).net
+  }));
+  recalculateRestructuringFromConsolidatedStrength();
+  restructuring.stats[0][2] = 'Ativos em 10/12/2026 nos nove batalhões';
+  restructuring.note = 'A estimativa de reestruturação usa a média atual de cada CRPM e os ajustes do estudo. A necessidade pesquisada já incluía a reestruturação original.';
+  const restructureCard = document.querySelector('.metric-card[data-detail="restructuring"]');
+  if (restructureCard) restructureCard.querySelector('.metric-foot span').textContent = '9 batalhões · referência anterior de 410 PMs';
+
+  const records = getBattalionTableRecords().map(record => {
+    const { entries, outgoing, net, before, after } = byName.get(record.name);
+    return { ...record, entries, outgoing, before, accumulatedBalance: record.movementBalance,
+      movementBalance: net, totalNeed: after };
+  });
+  currentStudy = { records, comparison };
+  updateStrengthTicker(snapshot, comparison);
+  const specialized = comparison.regions.find(region => region.id === 'specialized');
+  battalions.total = comparison.after.toLocaleString('pt-BR');
+  battalions.description = 'Efetivo ativo em 10/12/2026 e necessidade projetada por unidade.';
+  battalions.stats[2] = ['Necessidade nas especializadas', String(specialized.after), '19 unidades especializadas'];
+  battalions.sectionTitle = 'Análise por unidade · 10/12/2026';
+  battalions.tableColumns[6] = 'Movimentações<br>do período';
+  battalions.tableColumns[7] = 'Perdas a recompor';
+  battalions.tableColumns[8] = 'Reestruturação';
+  battalions.tableColumns[9] = 'Necessidade projetada';
+  battalions.note = 'As perdas consideram o saldo acumulado e os impactos administrativos. A necessidade projetada atualiza a pesquisa de cada unidade pelo saldo do período, com mínimo de zero. A reestruturação atual é uma estimativa independente.';
+  updateWorkforceProjection(pog);
+}
+
+function updateWorkforceProjection(pog) {
+  const negative = pog.units.filter(row => row[3] < 0).sort((a, b) => a[3] - b[3]);
+  const deficit = negative.reduce((sum, row) => sum - row[3], 0);
+  const share = balance => -balance * 100 / deficit;
+  const percentage = balance => share(balance).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + '%';
+  const colors = pog.pogBreakdown.map(row => row[3]);
+  pog.pogBreakdown = negative.map(([name, , , balance], i) =>
+    [name, share(balance), -balance + ' · ' + percentage(balance), colors[i % colors.length]]);
+  pog.tableRows = negative.map(([name, from, to, balance], i) =>
+    [String(i + 1), name, String(from), String(to), percentage(balance), String(balance)]);
+  pog.sectionTitle = 'Batalhões com saldo acumulado negativo';
+  pog.sectionSubtitle = 'Movimentações acumuladas até 10/12/2026, incluindo a classificação de 2026.2.';
+  pog.tableColumns[2] = 'Saídas';
+  pog.tableColumns[3] = 'Entradas';
+  const targets = pog.implementationUnits.map(unit => Number(unit.total));
+  pog.total = String(deficit + targets[0] + targets[1]);
+  pog.title = 'Projeção do POG e metas de implantação';
+  pog.description = 'Saldos negativos dos BPMs e efetivo previsto para as duas implantações.';
+  pog.stats[0] = ['Déficit localizado do POG', String(deficit), negative.length + ' BPMs com saldo negativo'];
+  const meta = deficit + ' POG · ' + targets[0] + ' COTAM · ' + targets[1] + ' BPTUR';
+  pog.stats[1][0] = 'Meta de implantação · Pronta-Resposta (COTAM)';
+  pog.stats[2][0] = 'Meta de implantação · BPTUR';
+  pog.stats[3] = ['Projeção', pog.total, meta];
+  Object.assign(workforceProjectStudies.find(study => study.key === 'pog'),
+    { value: pog.total, meta, description: pog.description });
+  const projected = Number(pog.total) + Number(metricDetails.raio.total) + Number(metricDetails.copac.total);
+  const card = document.querySelector('.metric-card[data-detail="pog"]');
+  if (card) {
+    card.querySelector('.metric-main strong').textContent = projected.toLocaleString('pt-BR');
+    card.setAttribute('aria-label', 'Detalhar a projeção do projeto 2027–2030 de ' + projected.toLocaleString('pt-BR') + ' PMs');
+  }
+  pog.note = 'Projeção de ' + projected.toLocaleString('pt-BR') + ' PMs nos três eixos. O déficit do POG soma os saldos negativos por BPM. As metas da Pronta-Resposta e do BPTUR permanecem previstas até confirmação da implantação.';
+}
+
+if (typeof window !== 'undefined') {
+  applyCurrentStudy(window.PERSONNEL_ACTIVE_STRENGTH,
+    window.PersonnelAllocationComparison.compare(window.PERSONNEL_ALLOCATION_DATA));
 }
 
 metricDetails.battalions.tableRows = buildBattalionTableRows(battalionSortState.field, battalionSortState.direction);
@@ -1665,7 +1795,7 @@ function renderPogImplementations(data) {
         <p>${unit.subtitle}</p>
       </header>
       <div class="pog-implementation-values">
-        <div><span>Efetivo necessário</span><strong>${unit.total}</strong><small>policiais</small></div>
+        <div><span>Meta de implantação</span><strong>${unit.total}</strong><small>policiais</small></div>
         <div><span>Oficiais</span><strong>${unit.officers}</strong><small>policiais</small></div>
         <div><span>Praças</span><strong>${unit.enlisted}</strong><small>policiais</small></div>
       </div>
@@ -1677,13 +1807,13 @@ function renderPogImplementations(data) {
   return `
     <section class="detail-section pog-separated-section pog-implementation-section">
       <div class="pog-separated-heading">
-        <span>Bloco 02 · Necessidade de implementação</span>
+        <span>Bloco 02 · Metas de implantação</span>
         <h3>Companhia Pronta-Resposta (COTAM) + BPTUR</h3>
         <p>Cariri e Guaramiranga · efetivo adicional para duas estruturas operacionais</p>
       </div>
       <div class="pog-separated-content">
         <div class="pog-implementation-total">
-          <div><span>Total consolidado das implementações</span><strong>160 <small>policiais adicionais</small></strong></div>
+          <div><span>Total previsto para implantação</span><strong>160 <small>policiais adicionais</small></strong></div>
           <p><b>110</b> para a COTAM <i>+</i> <b>50</b> para a 6ª Cia/BPTUR</p>
         </div>
         <div class="pog-implementation-grid">${implementationCards}</div>
@@ -1856,7 +1986,7 @@ function buildMariaDaPenhaProjectDetail(projectId) {
       <div><span>Policiais por patrulha</span><strong>${policePerPatrol}</strong><small>Composição informada</small></div>
       <div><span>Efetivo semanal</span><strong>${weeklyPolice}</strong><small>Policiais fixos no projeto</small></div>
       <div><span>Regime de trabalho</span><strong>5 × 2</strong><small>Seg–sex · folga sáb–dom</small></div>
-      <div class="is-impact"><span>Efetivo da opção</span><strong>${formattedWeeklyPolice}</strong><small>Somente esta opção · não inclui os 1.986 do projeto-base</small></div>
+      <div class="is-impact"><span>Efetivo da opção</span><strong>${formattedWeeklyPolice}</strong><small>Somente esta opção · fora do total dos três eixos</small></div>
     </div>
     <div class="maria-schedule-heading"><strong>Efetivo por município</strong><span>Equipe fixa: serviço segunda–sexta · folga sábado–domingo</span></div>
     <div class="maria-effective-grid">${effectiveItems}</div>
@@ -1865,7 +1995,7 @@ function buildMariaDaPenhaProjectDetail(projectId) {
       <strong>${weeklyPolice}</strong>
       <small>policiais fixos em ${fixedPatrols} patrulhas</small>
     </div>
-    <p class="maria-project-note"><strong>Critério:</strong> cada município recebe uma patrulha fixa com três policiais. Os mesmos três policiais trabalham de segunda a sexta e folgam no sábado e domingo; portanto, não há multiplicação do efetivo pelos cinco dias úteis. O efetivo mostrado corresponde somente à opção selecionada e não é somado aos 1.986 policiais do projeto-base. Reserva técnica para férias, licenças ou substituições ainda não foi incorporada. Como as opções 1 e 2 são alternativas, apenas uma delas deve ser considerada.</p>`;
+    <p class="maria-project-note"><strong>Critério:</strong> cada município recebe uma patrulha fixa com três policiais. Os mesmos três policiais trabalham de segunda a sexta e folgam no sábado e domingo; portanto, não há multiplicação do efetivo pelos cinco dias úteis. O efetivo mostrado corresponde somente à opção selecionada e fica fora do total dos três eixos. Reserva técnica para férias, licenças ou substituições ainda não foi incorporada. Como as opções 1 e 2 são alternativas, apenas uma delas deve ser considerada.</p>`;
 }
 
 function renderMariaDaPenhaStudy() {
@@ -2008,6 +2138,10 @@ function selectProjectStudy(studyKey) {
 }
 
 function getRegionalPersonnelNeeds() {
+  if (currentStudy) return currentStudy.comparison.regions.map(region => ({
+    name: region.name, commands: region.id === 'specialized' ? '19 unidades' : region.commands,
+    totalNeed: region.after, before: region.before
+  }));
   const records = getBattalionTableRecords();
   const territorialRecords = records.filter((record) => record.unitType !== 'specialized');
   const territorialTotal = territorialRecords.reduce((sum, record) => sum + record.totalNeed, 0);
@@ -2041,7 +2175,7 @@ function renderRegionalPersonnelNeeds() {
     <article class="detail-total-card regional-need-card" style="--detail-accent:#145c40">
       <h3>${region.name}<span>(${region.commands})</span></h3>
       <div><strong>${region.totalNeed.toLocaleString('pt-BR')}</strong><small>PMs</small></div>
-      <p>${region.territorialNeed} territoriais + ${region.specializedShare} das especializadas</p>
+      <p>${currentStudy ? `Antes · ${region.before} PMs` : `${region.territorialNeed} territoriais + ${region.specializedShare} das especializadas`}</p>
     </article>`).join('');
   return `<div class="regional-need-summary" id="metricDetailDescription">${cards}</div>`;
 }
@@ -2058,10 +2192,7 @@ function renderMetricDetail(key) {
   metricDetailContent.dataset.detail = key;
   metricDetailEyebrow.textContent = data.eyebrow;
   metricDetailTitle.textContent = data.title;
-  let allocation = null;
-  if (key === 'battalions' && window.PersonnelAllocationComparison && window.PERSONNEL_ALLOCATION_DATA) {
-    try { allocation = window.PersonnelAllocationComparison.compare(window.PERSONNEL_ALLOCATION_DATA); } catch {}
-  }
+  const allocation = key === 'battalions' ? currentStudy?.comparison : null;
   let allocationOverview = '';
   if (allocation?.ready) {
     const formatAllocation = (value) => value.toLocaleString('pt-BR');
@@ -2074,10 +2205,7 @@ function renderMetricDetail(key) {
         <article><h3>NECESSIDADE REMANESCENTE</h3><strong>${formatAllocation(allocation.after)}</strong><small>PMs</small></article>
         <article><h3>REDUÇÃO DA NECESSIDADE</h3><strong>${formatAllocation(allocation.reduction)}</strong><small>PMs</small></article>
       </div>
-      <p class="detail-methodology">Consideramos as movimentações das 53 unidades desde o fechamento do SAPM de setembro, com o BPGEP atualizado a partir de 05/11. Os 1.491 classificados entram uma única vez. ${allocation.projected ? 'A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.' : ''}</p>
-      <a class="allocation-modal-link" id="allocationFullComparison" href="#allocationComparison">Ver comparação por CRPM e batalhão →</a>
-      <h3 class="allocation-modal-heading">Base de 10/11/2026 — ${formatAllocation(allocation.before)} PMs</h3>
-      <p class="detail-methodology">Os quadros abaixo preservam os números da referência original. Para ver os dados atualizados, abra a comparação por CRPM ou por unidade.</p>`;
+      <a class="allocation-modal-link" id="allocationFullComparison" href="#allocationComparison">Ver comparação por CRPM e batalhão →</a>`;
   }
   const stats = data.stats.map(([label, value, note]) => `<div class="detail-stat"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`).join('');
   const breakdown = data.breakdown.map(([label, share, value, rowColor]) => {

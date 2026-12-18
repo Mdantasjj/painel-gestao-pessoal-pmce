@@ -13,7 +13,7 @@
 .battalion-exit-value[class*="allocation-change--"] { padding: 4px 7px; border-radius: 6px; }
 .personnel-color-legend { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 0; }
 .metric-card[data-allocation-summary] .metric-before-reference { color: #56616b; background: #edf0f2; border-color: #d1d9df; }
-.allocation-modal-link { display: inline-block; margin-top: 14px; padding: 10px 14px; border-radius: 8px; background: #145c40; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; }
+.allocation-modal-link { display: inline-block; margin: 14px 0; padding: 10px 14px; border-radius: 8px; background: #145c40; color: #fff; text-decoration: none; font-size: 12px; font-weight: 700; }
 @media (max-width: 560px) {
   .metric-dialog[data-detail="battalions"] .metric-dialog-header { height: auto; max-height: none; min-height: 110px; flex-shrink: 0; align-items: flex-start; gap: 12px; padding: 14px; }
   .metric-dialog[data-detail="battalions"] .metric-dialog-header > div:first-child { min-width: 0; flex: 1; }
@@ -60,11 +60,9 @@
 .allocation-bar--after { background: #145c40; }
 .allocation-region-received { justify-self: end; padding: 8px 10px; border-radius: 9px; background: #e1efe5; color: #456851; font-size: 14px; font-weight: 700; text-align: center; }
 #allocationRegionRows + .personnel-color-legend .allocation-change { font-size: 13px; font-weight: 700; }
-.allocation-surplus { padding: 12px; border-left: 3px solid #9ba95b; color: #546331; background: #f1f5de; font-size: 12px; line-height: 1.6; }
 .allocation-detail-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 .allocation-detail-actions > button { min-height: 52px; padding: 12px 22px; border: 1px solid #145c40; border-radius: 9px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 750; line-height: 1.25; }
 .allocation-detail-actions > button:focus-visible { outline: 3px solid #40a776; outline-offset: 3px; }
-.allocation-reference-note { max-width: 690px; margin: 12px 0 0; color: #587363; font-size: 11px; line-height: 1.6; }
 .allocation-crpm-toggle { color: #145c40; background: #edf6f0; }
 .allocation-crpm-toggle:hover { background: #dcefe4; }
 .allocation-unit-toggle { color: #fff; background: #145c40; }
@@ -121,11 +119,11 @@
 .allocation-table-scroll thead th:nth-child(5) {
   width: 1%;
 }
+.allocation-table-scroll thead th:nth-child(6),
 .allocation-unit-details .allocation-table-scroll thead th:last-child {
   width: 1%;
   text-wrap: balance;
 }
-.allocation-table-summary { font-size: 12px; color: #365d43; line-height: 1.6; }
 @media (max-width: 1000px) { .allocation-region { grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) 120px; gap: 14px; } .allocation-controls { width: 100%; } }
 @media (max-width: 720px) { .allocation-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .allocation-summary article { padding: 14px; } .allocation-summary h3 { min-height: 32px; font-size: 10px; } .allocation-region { grid-template-columns: 1fr auto; gap: 12px; } .allocation-bars { grid-column: 1 / -1; grid-row: 2; } .allocation-region-received { grid-column: 2; grid-row: 1; max-width: 115px; } .allocation-comparison { padding: 18px; } }
 @media (max-width: 480px) { .allocation-detail-actions > button { width: 100%; } }
@@ -142,3 +140,11 @@
 .allocation-table-scroll tr.group-member th { border-left: 4px solid #409871; }
 @media (min-width: 1200px) { .allocation-table-scroll { overflow: visible; } }
 @media print { .allocation-comparison { break-before: page; box-shadow: none; } .allocation-controls, .allocation-detail-actions { display: none; } .allocation-summary article, .allocation-region { break-inside: avoid; } }
+
+@media (min-width: 1000px) {
+  .regional-need-summary { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (min-width: 561px) and (max-width: 999px) {
+  .regional-need-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .regional-need-card:last-child { grid-column: 1 / -1; }
+}

@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import csv
+import subprocess
 import json
 import re
 import unicodedata
@@ -26,7 +26,6 @@ DISTRI_VTR_CANDIDATES = (
 )
 FORTALEZA_SOURCE = MAP_DATA / "bairros-fortaleza-2023.geojson"
 FORTALEZA_URL = "https://mapas.fortaleza.ce.gov.br/api/download/geojson/21"
-CSV_SOURCE = ROOT / "data" / "saidas_batalhoes_2026.csv"
 
 
 COMPANY_STRENGTHS = {
@@ -333,25 +332,10 @@ def build_crpm_regions(municipalities: dict, neighborhoods: dict) -> dict:
 
 
 def read_situational_rows() -> dict[str, dict[str, object]]:
-    result = {}
-    with CSV_SOURCE.open(encoding="utf-8", newline="") as stream:
-        for row in csv.DictReader(stream):
-            name = row["batalhao"]
-            if name == "TOTAL":
-                continue
-            result[name] = {
-                "exoneracoes": int(row["exoneracoes"]),
-                "demissoes": int(row["demissoes"]),
-                "requeridas_2025": int(row["requeridas_2025"]),
-                "requeridas_2026": int(row["requeridas_2026"]),
-                "requeridas": int(row["requeridas_total"]),
-                "movimentacoes": int(row["movimentacoes_saldo"]),
-                "situacao": int(row["situacao_media"]),
-                "perdas": int(row["deficit_situacional"]),
-                "reestruturacao": int(row["reestruturacao_interior_litoral"] or 0),
-                "ajuste_necessidade": int(row["ajuste_necessidade"] or 0),
-                "necessidade": int(row["necessidade_de_efetivo"]),
-            }
+    # Mesmos agregados da tabela, com o efetivo do relatório de ativos.
+    result = json.loads(subprocess.check_output(
+        ["node", str(ROOT / "tools" / "current_study.js")], cwd=ROOT
+    ))
     assert len(result) == 34
     return result
 
@@ -379,7 +363,6 @@ def build_battalions(municipal_centers, neighborhood_centers, distribution):
         municipality_coverage = sorted(assignments_by_bpm.get(name, []))
         if headquarters in {"Fortaleza", "Caucaia"}:
             municipality_coverage = [headquarters]
-        effective = sum(COMPANY_STRENGTHS[name])
         features.append({
             "type": "Feature",
             "properties": {
@@ -392,7 +375,6 @@ def build_battalions(municipal_centers, neighborhood_centers, distribution):
                 "municipios_cobertos": municipality_coverage,
                 "quantidade_municipios": len(municipality_coverage),
                 "crpm": CRPM_BY_BPM[name],
-                "efetivo": effective,
                 "companhias": len(COMPANY_STRENGTHS[name]),
                 **values,
             },

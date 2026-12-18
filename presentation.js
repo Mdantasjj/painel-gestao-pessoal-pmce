@@ -2065,7 +2065,7 @@ function renderMetricDetail(key) {
   let allocationOverview = '';
   if (allocation?.ready) {
     const formatAllocation = (value) => value.toLocaleString('pt-BR');
-    metricDetailEyebrow.textContent = allocation.projected ? 'Classificação e transferências do COTAM · impacto projetado' : 'Após alocação';
+    metricDetailEyebrow.textContent = allocation.projected ? 'Classificação e movimentações · projeção em 10/12/2026' : 'Após alocação';
     metricDetailTitle.textContent = formatAllocation(allocation.after) + ' PMs de necessidade ' + (allocation.projected ? 'projetada' : 'após alocação');
     allocationOverview = `
       <div class="allocation-summary" aria-label="Resumo da necessidade após classificação">
@@ -2074,10 +2074,10 @@ function renderMetricDetail(key) {
         <article><h3>NECESSIDADE REMANESCENTE</h3><strong>${formatAllocation(allocation.after)}</strong><small>PMs</small></article>
         <article><h3>REDUÇÃO DA NECESSIDADE</h3><strong>${formatAllocation(allocation.reduction)}</strong><small>PMs</small></article>
       </div>
-      <p class="detail-methodology">Após a base de 10/11, o COTAM recebeu 108 PMs e transferiu 1 para a CODIP. A projeção considera as saídas em cada origem e o saldo de +107 no COTAM. ${allocation.projected ? 'A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.' : ''}</p>
+      <p class="detail-methodology">Consideramos as movimentações das 53 unidades desde o fechamento do SAPM de setembro, com o BPGEP atualizado a partir de 05/11. Os 1.491 classificados entram uma única vez. ${allocation.projected ? 'A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.' : ''}</p>
       <a class="allocation-modal-link" id="allocationFullComparison" href="#allocationComparison">Ver comparação por CRPM e batalhão →</a>
       <h3 class="allocation-modal-heading">Base de 10/11/2026 — ${formatAllocation(allocation.before)} PMs</h3>
-      <p class="detail-methodology">Os quadros abaixo preservam a base anterior às transferências e à classificação. Para consultar os saldos atualizados de cada unidade, abra a comparação acima.</p>`;
+      <p class="detail-methodology">Os quadros abaixo preservam os números da referência original. Para ver os saldos atualizados, abra a comparação e selecione Movimentações por unidade.</p>`;
   }
   const stats = data.stats.map(([label, value, note]) => `<div class="detail-stat"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`).join('');
   const breakdown = data.breakdown.map(([label, share, value, rowColor]) => {

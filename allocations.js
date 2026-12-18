@@ -39,7 +39,7 @@
       new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
   }
   function validateData(data) {
-    keys(data, ['schemaVersion', 'baseline', 'batches', 'cotam']);
+    keys(data, ['schemaVersion', 'baseline', 'batches', 'movements']);
     if (data.schemaVersion !== 1 || !Array.isArray(data.batches)) throw new Error('Versão de dados inválida.');
     const base = data.baseline;
     keys(base, ['id', 'referenceDate', 'totalNeed', 'units']);
@@ -55,23 +55,45 @@
       units.add(unit.id);
     });
     if (sum(base.units, 'need') !== base.totalNeed) throw new Error('Referência anterior não conciliada.');
-    if (data.cotam) {
-      const t = data.cotam;
-      keys(t, ['through', 'incomingDate', 'outgoingDate', 'toCodip', 'incoming', 'history']);
-      if (!units.has('COTAM') || !date(t.through) || !count(t.toCodip) ||
-          ![t.incomingDate, t.outgoingDate].every(day => date(day) && day > base.referenceDate && day <= t.through) ||
-          !Array.isArray(t.incoming) || !Array.isArray(t.history)) throw new Error('Período do COTAM inválido.');
-      const seen = new Set();
-      for (const entry of t.incoming) {
-        keys(entry, ['origin', 'count']);
-        if (!units.has(entry.origin) || entry.origin === 'COTAM' || seen.has(entry.origin) ||
-            !count(entry.count) || !entry.count) throw new Error('Origem do COTAM inválida.');
-        seen.add(entry.origin);
+    if (data.movements) {
+      const m = data.movements;
+      keys(m, ['start', 'bpgepStart', 'through', 'batchId', 'origins', 'units']);
+      if (![m.start, m.bpgepStart, m.through].every(date) ||
+          m.start > m.bpgepStart || m.bpgepStart > m.through ||
+          !data.batches.some(b => b.id === m.batchId && b.date <= m.through) ||
+          !Array.isArray(m.units) || !Array.isArray(m.origins)) throw new Error('Período de movimentações inválido.');
+      const missing = new Set(units);
+      for (const record of m.units) {
+        keys(record, ['unitId', 'history', 'changes']);
+        if (!missing.delete(record.unitId)) throw new Error('Unidade ausente ou repetida.');
+        for (const list of [record.history, record.changes]) {
+          const modes = new Set();
+          if (!Array.isArray(list)) throw new Error('Movimentações inválidas.');
+          for (const item of list) {
+            keys(item, ['mode', 'entered', 'left', 'internal']);
+            if (!text(item.mode) || modes.has(item.mode) || ![item.entered, item.left, item.internal].every(count))
+              throw new Error('Modalidade inválida ou repetida.');
+            modes.add(item.mode);
+          }
+        }
+        for (const change of record.changes) {
+          const full = record.history.find(h => h.mode === change.mode);
+          if (!full || change.entered > full.entered || change.left > full.left || change.internal > full.internal)
+            throw new Error('Recorte incompatível com o histórico.');
+        }
       }
-      for (const item of t.history) {
-        keys(item, ['year', 'entries', 'exits']);
-        if (![item.year, item.entries, item.exits].every(count)) throw new Error('Histórico do COTAM inválido.');
+      if (missing.size) throw new Error('Movimentações incompletas.');
+      const sources = new Set();
+      for (const origin of m.origins) {
+        keys(origin, ['origin', 'count']);
+        const source = m.units.find(r => r.unitId === origin.origin);
+        const departures = source?.changes.find(r => r.mode === 'TRANSFERÊNCIA')?.left || 0;
+        if (!source || origin.origin === 'COTAM' || sources.has(origin.origin) ||
+            !count(origin.count) || !origin.count || origin.count > departures) throw new Error('Origem inválida.');
+        sources.add(origin.origin);
       }
+      const incoming = m.units.find(r => r.unitId === 'COTAM')?.changes.find(r => r.mode === 'TRANSFERÊNCIA');
+      if (sum(m.origins, 'count') !== incoming?.entered) throw new Error('Origens do COTAM não conciliadas.');
     }
     const batches = new Set();
     let previousDate = base.referenceDate;
@@ -105,17 +127,14 @@
       received.set(record.unitId, (received.get(record.unitId) || 0) + record.received);
     }));
     const ready = batches.length > 0;
-    // O histórico é informativo. Aplicar somente as transferências após a base, uma vez por origem.
+    // O recorte é independente do histórico e exclui os 1.491 já presentes no lote.
+    // A referência do painel é 10/11, mas o SAPM de movimentos fecha em 30/09 (BPGEP em 04/11).
     const transfers = new Map();
-    const t = data.cotam;
-    if (ready && t) {
-      const through = batches[batches.length - 1].date;
-      if (through >= t.incomingDate) {
-        t.incoming.forEach(entry => transfers.set(entry.origin, -entry.count));
-        transfers.set('COTAM', sum(t.incoming, 'count'));
+    const study = data.movements;
+    if (study && batches.some(batch => batch.id === study.batchId)) {
+      for (const record of study.units) {
+        transfers.set(record.unitId, sum(record.changes, 'entered') - sum(record.changes, 'left'));
       }
-      // A CODIP está fora das 53 unidades.
-      if (through >= t.outgoingDate) transfers.set('COTAM', (transfers.get('COTAM') || 0) - t.toCodip);
     }
     const units = data.baseline.units.map((unit) => {
       const allocated = ready ? received.get(unit.id) || 0 : null;
@@ -168,7 +187,7 @@
     if (!card) return result;
     card.querySelector('.metric-main strong').textContent = format(result.ready ? result.after : result.before);
     card.querySelector('.metric-main small').textContent = result.ready
-      ? result.projected ? 'PMs · projeção com classificação e transferências do COTAM' : 'PMs · necessidade após alocação'
+      ? result.projected ? 'PMs · projeção após classificação e movimentações' : 'PMs · necessidade após alocação'
       : 'PMs · necessidade-base anterior à classificação';
     card.querySelector('.metric-before-reference strong').textContent = format(result.before) + ' PMs';
     const territorial = result.units.filter((unit) => unit.kind === 'territorial');
@@ -235,40 +254,74 @@
         ? 'Reforço estratégico de efetivo: ' + format(comparison.surplus) + ' PMs em ' +
           format(comparison.units.filter((unit) => unit.surplus > 0).length) + ' unidades. O total corresponde à soma da última coluna da tabela por unidade.' : '';
       const detail = section.querySelector('#cotamTransfers');
-      const cotam = comparison.units.find(unit => unit.id === 'COTAM');
-      detail.hidden = !data.cotam || !cotam || !comparison.ready;
+      const movementPanel = section.querySelector('#unitMovements');
+      const study = data.movements;
+      movementPanel.hidden = detail.hidden = !study || !comparison.ready;
       if (!detail.hidden) {
-        const t = data.cotam;
-        const origins = comparison.units.filter(unit => unit.transfer < 0 && unit !== cotam);
-        const sent = -sum(origins, 'transfer');
-        const entries = sum(t.history, 'entries');
-        const exits = sum(t.history, 'exits');
-        const original = sum(comparison.units.map(unit => ({ need: Math.max(0, unit.before - unit.received) })), 'need');
-        section.querySelector('#cotamFlow').textContent = format(sent) + ' entradas · ' +
-          format(sent - cotam.transfer, {minimumIntegerDigits: 2}) + ' saída · saldo ' + formatSigned(cotam.transfer) + ' PMs';
-        section.querySelector('#cotamHistory').textContent = 'De 05/02/2025 a ' + t.through.split('-').reverse().join('/') +
-          ', o COTAM registrou ' + format(entries) + ' entradas e ' + format(exits, {minimumIntegerDigits: 2}) + ' saídas por transferência (saldo ' +
-          formatSigned(entries - exits) + '). Esse acumulado não é somado à projeção.';
-        section.querySelector('#cotamImpact').textContent = 'Com as transferências, a necessidade projetada após a classificação passa de ' +
-          format(original) + ' para ' + format(comparison.after) + ' PMs. ' +
-          'No COTAM, a necessidade passa de ' + format(cotam.before) + ' para ' + format(cotam.after) +
-          ' PMs. Nas unidades de origem, a necessidade aumenta em ' +
-          format(sum(origins.map(u => ({ change: u.after - Math.max(0, u.before - u.received) })), 'change')) + ' PMs.';
+        const cotam = comparison.units.find(u => u.id === 'COTAM');
+        const record = study.units.find(r => r.unitId === 'COTAM');
+        const sent = sum(study.origins, 'count');
+        section.querySelector('#cotamFlow').textContent = format(sent) + ' transferências recebidas em 27/11/2026';
+        section.querySelector('#cotamImpact').textContent = 'De outubro a 10/12, foram ' +
+          format(sum(record.changes, 'entered')) + ' entradas (108 transferências e 3 permutas) e ' +
+          format(sum(record.changes, 'left')) + ' saídas (1 transferência e 4 permutas). Saldo de ' +
+          formatSigned(cotam.transfer) + ' PMs. A necessidade pesquisada passou de ' + format(cotam.before) +
+          ' para ' + format(cotam.after) + '.';
         const lists = section.querySelector('#cotamOrigins');
         lists.replaceChildren();
         for (const group of [...comparison.crpms.map(row => row.name), 'Especializadas']) {
-          const members = origins.filter(unit => (unit.crpm || 'Especializadas') === group)
-            .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', {numeric: true}));
+          const members = study.origins.filter(item => {
+            const unit = comparison.units.find(u => u.id === item.origin);
+            return (unit.crpm || 'Especializadas') === group;
+          }).sort((a, b) => a.origin.localeCompare(b.origin, 'pt-BR', {numeric: true}));
           if (!members.length) continue;
           const block = element('div', 'cotam-group');
-          block.append(element('strong', '', group + ' · ' + format(-sum(members, 'transfer'), {minimumIntegerDigits: 2}) + ' PMs'));
-          members.forEach(unit => {
+          block.append(element('strong', '', group + ' · ' + format(sum(members, 'count'), {minimumIntegerDigits: 2}) + ' PMs'));
+          members.forEach(item => {
             const line = element('div', 'cotam-line');
-            line.append(element('span', '', unit.name), element('b', '', formatSigned(unit.transfer, {minimumIntegerDigits: 2})));
+            line.append(element('span', '', item.origin), element('b', '', formatSigned(-item.count, {minimumIntegerDigits: 2})));
             block.append(line);
           });
           lists.append(block);
         }
+        const picker = section.querySelector('#movementUnit');
+        const period = section.querySelector('#movementPeriod');
+        if (!picker.options.length) {
+          study.units.forEach(item => picker.append(new Option(item.unitId, item.unitId)));
+          picker.value = 'COTAM';
+        }
+        const updateMovement = () => {
+          const unit = comparison.units.find(u => u.id === picker.value);
+          const record = study.units.find(r => r.unitId === picker.value);
+          const history = period.value === 'history';
+          const list = history ? record.history : record.changes;
+          const entered = sum(list, 'entered');
+          const left = sum(list, 'left');
+          const start = unit.id === 'BPGEP' ? study.bpgepStart : study.start;
+          const labelDate = day => day.split('-').reverse().join('/');
+          section.querySelector('#movementRange').textContent = history
+            ? '05/02/2025 a ' + labelDate(study.through) + ' · Todos os registros distintos da planilha, incluindo as classificações. Histórico informativo.'
+            : labelDate(start) + ' a ' + labelDate(study.through) + ' · O lote de 1.491 PMs é calculado à parte.';
+          const body = section.querySelector('#movementRows');
+          body.replaceChildren();
+          const addRow = item => {
+            const row = element('tr', '');
+            const header = element('th', '', item.mode);
+            header.scope = 'row';
+            row.append(header);
+            [item.entered, item.left, item.internal].forEach(n => row.append(element('td', '', format(n, {minimumIntegerDigits: 2}))));
+            row.append(element('td', 'allocation-change--' + changeTone(item.entered - item.left), formatSigned(item.entered - item.left, { minimumIntegerDigits: 2 })));
+            body.append(row);
+          };
+          list.forEach(addRow);
+          addRow({mode:'Total', entered, left, internal:sum(list, 'internal')});
+          section.querySelector('#movementResult').textContent = history
+            ? 'Os movimentos internos não alteram o saldo. O histórico inclui os registros anteriores à base do estudo.'
+            : 'Necessidade pesquisada de ' + format(unit.before) + ' PMs · Classificados no lote ' + format(unit.received) +
+              ' · Saldo das demais movimentações ' + formatSigned(entered - left) + ' · Necessidade projetada ' + format(unit.after) + ' PMs.';
+        };
+        picker.onchange = period.onchange = updateMovement;
+        updateMovement();
       }
       const scale = Math.max(1, ...comparison.regions.map((region) => region.before));
       graph.replaceChildren();
@@ -321,7 +374,22 @@
         return kind || left.name.localeCompare(right.name, 'pt-BR', { numeric: true });
       }).forEach((unit) => {
         const row = document.createElement('tr');
-        const heading = element('th', '', unit.name);
+        const heading = element('th', '');
+        if (study && comparison.ready) {
+          const link = element('button', 'movement-link', unit.name);
+          link.type = 'button';
+          link.setAttribute('aria-label', 'Ver movimentações de ' + unit.name);
+          link.onclick = () => {
+            const picker = section.querySelector('#movementUnit');
+            picker.value = unit.id;
+            section.querySelector('#movementPeriod').value = 'changes';
+            movementPanel.open = true;
+            picker.onchange();
+            picker.focus({preventScroll:true});
+            movementPanel.scrollIntoView({block:'start'});
+          };
+          heading.append(link);
+        } else heading.textContent = unit.name;
         heading.scope = 'row';
         row.append(heading);
         row.append(element('td', '', unit.crpm || 'Especializada'));

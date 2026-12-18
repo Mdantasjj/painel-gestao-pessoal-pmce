@@ -150,3 +150,30 @@
 .allocation-unit-details .allocation-table-scroll thead th:first-child { min-width: 160px; }
 @media print { .allocation-comparison { break-before: page; box-shadow: none; } .allocation-controls, .allocation-detail-actions { display: none; } .allocation-summary article, .allocation-region { break-inside: avoid; } }
 
+
+#unitMovements { scroll-margin-top: 18px; }
+.movement-controls { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 12px; }
+.movement-controls label { display: grid; flex: 1 1 215px; min-width: 0; font-weight: 700; gap: 4px; }
+.movement-controls select { width: 100%; min-width: 0; color: #174b35; padding: 9px; background: white; font: inherit; border: 1px solid #b3d4c2; border-radius: 8px; }
+.movement-scroll { overflow-x: auto; border-radius: 9px; border: 1px solid #b3d4c2; margin-bottom: 12px; }
+.movement-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.movement-scroll thead { color: white; background: #145c40; }
+.movement-scroll th, .movement-scroll td { padding: 9px 12px; text-align: center; }
+.movement-scroll th:first-child { text-align: left; min-width: 180px; }
+.movement-scroll tbody tr:nth-child(even) { background: #eff7f1; }
+.movement-scroll tbody tr:last-child { border-top: 2px solid #90b9a4; font-weight: 800; }
+.movement-link { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; font: inherit; color: #145c40; border: 0; background: transparent; padding: 0; }
+#movementResult { font-weight: 700; }
+@media (max-width: 780px) {
+  #unitMovements .cotam-content { padding: 12px; }
+  .movement-scroll thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+  .movement-scroll table, .movement-scroll tbody { display: block; }
+  .movement-scroll tbody tr { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .movement-scroll th:first-child { min-width: 0; grid-column: 1 / -1; background: #145c40; color: white; font-size: 13px; }
+  .movement-scroll td { padding: 6px 1px; font-weight: 700; }
+  .movement-scroll td::before { display: block; font-size: clamp(10px, 2.8vw, 13px); }
+  .movement-scroll td:nth-child(2)::before { content: "Entradas"; }
+  .movement-scroll td:nth-child(3)::before { content: "Saídas"; }
+  .movement-scroll td:nth-child(4)::before { content: "Internas"; }
+  .movement-scroll td:nth-child(5)::before { content: "Saldo"; }
+}

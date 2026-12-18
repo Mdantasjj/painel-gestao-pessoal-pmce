@@ -94,6 +94,10 @@
 .allocation-unit-details .allocation-table-scroll :is(thead th, tbody th, tbody td:nth-child(2)) {
   white-space: normal;
 }
+.allocation-unit-details .allocation-table-scroll thead th:last-child {
+  width: 1%;
+  text-wrap: balance;
+}
 .allocation-table-summary { font-size: 12px; color: #365d43; line-height: 1.6; }
 @media (max-width: 1000px) { .allocation-region { grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) 120px; gap: 14px; } .allocation-controls { width: 100%; } }
 @media (max-width: 720px) { .allocation-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .allocation-summary article { padding: 14px; } .allocation-summary h3 { min-height: 32px; font-size: 10px; } .allocation-region { grid-template-columns: 1fr auto; gap: 12px; } .allocation-bars { grid-column: 1 / -1; grid-row: 2; } .allocation-region-received { grid-column: 2; grid-row: 1; max-width: 115px; } .allocation-comparison { padding: 18px; } }

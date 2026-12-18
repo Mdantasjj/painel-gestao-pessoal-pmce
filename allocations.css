@@ -94,6 +94,10 @@
 .allocation-unit-details .allocation-table-scroll :is(thead th, tbody th, tbody td:nth-child(2)) {
   white-space: normal;
 }
+.allocation-unit-details .allocation-table-scroll thead th:first-child {
+  width: 17%;
+  min-width: 220px;
+}
 .allocation-unit-details .allocation-table-scroll thead th:last-child {
   width: 1%;
   text-wrap: balance;

@@ -61,15 +61,15 @@
 .allocation-region-received { justify-self: end; padding: 8px 10px; border-radius: 9px; background: #e1efe5; color: #456851; font-size: 14px; font-weight: 700; text-align: center; }
 #allocationRegionRows + .personnel-color-legend .allocation-change { font-size: 13px; font-weight: 700; }
 .allocation-surplus { padding: 12px; border-left: 3px solid #9ba95b; color: #546331; background: #f1f5de; font-size: 12px; line-height: 1.6; }
-.allocation-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; }
-.allocation-footer p { max-width: 690px; margin: 0; color: #587363; font-size: 11px; line-height: 1.6; }
-.allocation-unit-toggle { min-height: 52px; padding: 12px 22px; border: 1px solid #145c40; border-radius: 9px; color: #fff; background: #145c40; cursor: pointer; font-size: 16px; font-weight: 750; }
+.allocation-detail-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.allocation-detail-actions > button { min-height: 52px; padding: 12px 22px; border: 1px solid #145c40; border-radius: 9px; cursor: pointer; font: inherit; font-size: 16px; font-weight: 750; line-height: 1.25; }
+.allocation-detail-actions > button:focus-visible { outline: 3px solid #40a776; outline-offset: 3px; }
+.allocation-reference-note { max-width: 690px; margin: 12px 0 0; color: #587363; font-size: 11px; line-height: 1.6; }
+.allocation-crpm-toggle { color: #145c40; background: #edf6f0; }
+.allocation-crpm-toggle:hover { background: #dcefe4; }
+.allocation-unit-toggle { color: #fff; background: #145c40; }
 .allocation-unit-toggle:hover { background: #0d3c2d; }
-.allocation-unit-details { margin-top: 22px; }
-.allocation-crpm-details { margin-top: 20px; }
-.allocation-crpm-details summary { width: fit-content; padding: 10px 14px; border: 1px solid #b6d1c2; border-radius: 8px; background: #edf6f0; color: #145c40; font-size: 12px; font-weight: 750; cursor: pointer; }
-.allocation-crpm-details summary:focus-visible { outline: 3px solid #40a776; outline-offset: 3px; }
-.allocation-crpm-details[open] summary { margin-bottom: 12px; }
+.allocation-crpm-details, .allocation-unit-details { margin-top: 20px; }
 .allocation-unit-details h3 { font-size: 18px; }
 .allocation-unit-guide { max-width: 900px; margin: 0 0 14px; color: #365d43; font-size: 14px; line-height: 1.6; }
 .allocation-table-scroll { width: 100%; overflow-x: auto; border: 1px solid #bed4c6; border-radius: 10px; }
@@ -96,7 +96,8 @@
 }
 .allocation-table-summary { font-size: 12px; color: #365d43; line-height: 1.6; }
 @media (max-width: 1000px) { .allocation-region { grid-template-columns: minmax(150px, 1fr) minmax(200px, 2fr) 120px; gap: 14px; } .allocation-controls { width: 100%; } }
-@media (max-width: 720px) { .allocation-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .allocation-summary article { padding: 14px; } .allocation-summary h3 { min-height: 32px; font-size: 10px; } .allocation-region { grid-template-columns: 1fr auto; gap: 12px; } .allocation-bars { grid-column: 1 / -1; grid-row: 2; } .allocation-region-received { grid-column: 2; grid-row: 1; max-width: 115px; } .allocation-comparison { padding: 18px; } .allocation-footer { align-items: stretch; flex-direction: column; } }
+@media (max-width: 720px) { .allocation-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .allocation-summary article { padding: 14px; } .allocation-summary h3 { min-height: 32px; font-size: 10px; } .allocation-region { grid-template-columns: 1fr auto; gap: 12px; } .allocation-bars { grid-column: 1 / -1; grid-row: 2; } .allocation-region-received { grid-column: 2; grid-row: 1; max-width: 115px; } .allocation-comparison { padding: 18px; } }
+@media (max-width: 480px) { .allocation-detail-actions > button { width: 100%; } }
 @media (max-width: 420px) { .allocation-controls, .allocation-controls label { width: 100%; } .allocation-controls select { width: 100%; } .allocation-view { width: 100%; } .allocation-view button { flex: 1; padding: 7px; } .allocation-heading h2 { font-size: 22px; } }
-@media print { .allocation-comparison { break-before: page; box-shadow: none; } .allocation-controls, .allocation-unit-toggle { display: none; } .allocation-summary article, .allocation-region { break-inside: avoid; } }
+@media print { .allocation-comparison { break-before: page; box-shadow: none; } .allocation-controls, .allocation-detail-actions { display: none; } .allocation-summary article, .allocation-region { break-inside: avoid; } }
 

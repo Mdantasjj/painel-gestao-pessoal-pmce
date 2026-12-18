@@ -165,8 +165,6 @@
     syncMainCard(document, data);
     const select = section.querySelector('#allocationBatch');
     const modes = section.querySelectorAll('[data-allocation-view]');
-    const details = section.querySelector('#allocationUnitDetails');
-    const button = section.querySelector('#allocationUnitToggle');
     const tbody = section.querySelector('#allocationUnitRows');
     const graph = section.querySelector('#allocationRegionRows');
     let view = 'compare';
@@ -272,11 +270,19 @@
     }
     modes.forEach((mode) => mode.addEventListener('click', () => { view = mode.dataset.allocationView; render(); }));
     select.addEventListener('change', render);
-    button.addEventListener('click', () => {
-      details.hidden = !details.hidden;
-      button.setAttribute('aria-expanded', String(!details.hidden));
-      button.textContent = details.hidden ? 'Ver por unidade →' : 'Recolher unidades ↑';
-    });
+    function bindDetailsToggle(id, expandedText) {
+      const button = section.querySelector(id);
+      const panel = document.getElementById(button.getAttribute('aria-controls'));
+      const collapsedText = button.textContent;
+      button.addEventListener('click', () => {
+        const expanded = panel.hidden;
+        panel.hidden = !expanded;
+        button.setAttribute('aria-expanded', String(expanded));
+        button.textContent = expanded ? expandedText : collapsedText;
+      });
+    }
+    bindDetailsToggle('#allocationCrpmToggle', 'Recolher comparação por CRPM ↑');
+    bindDetailsToggle('#allocationUnitToggle', 'Recolher unidades ↑');
     render();
   }
   return { validateData, compare, mount, syncMainCard, changeTone };

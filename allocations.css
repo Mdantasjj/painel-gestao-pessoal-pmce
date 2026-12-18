@@ -71,7 +71,6 @@
 .allocation-unit-toggle:hover { background: #0d3c2d; }
 .allocation-crpm-details, .allocation-unit-details { margin-top: 20px; }
 .allocation-unit-details h3 { font-size: 18px; }
-.allocation-unit-guide { max-width: 900px; margin: 0 0 14px; color: #365d43; font-size: 14px; line-height: 1.6; }
 .allocation-table-scroll { width: 100%; overflow-x: auto; border: 1px solid #bed4c6; border-radius: 10px; }
 .allocation-table-scroll table { width: 100%; border-collapse: collapse; background: #fff; font-size: 12px; }
 .allocation-table-scroll caption { padding: 12px; text-align: left; color: #4c6b56; font-size: 11px; }

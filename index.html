@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="presentation.css?v=regional-green-20261028" />
-    <link rel="stylesheet" href="allocations.css?v=tabela-unidades-legivel" />
+    <link rel="stylesheet" href="allocations.css?v=entenda-pms-20261218" />
     <link rel="stylesheet" href="compact-cards.css?v=sem-selo-20261217" />
   </head>
   <body>
@@ -134,7 +134,7 @@
         <details class="allocation-crpm-details">
           <summary>Ver comparação por CRPM</summary>
           <div class="allocation-table-scroll" role="region" aria-label="Comparação da necessidade por CRPM" tabindex="0">
-            <table><caption>BPMs territoriais, com abatimento em cada batalhão e sem compensação entre unidades</caption><thead><tr><th scope="col">CRPM</th><th scope="col">Antes</th><th scope="col">Classificados/alocados</th><th scope="col">Necessidade atendida</th><th scope="col">Depois projetado</th><th scope="col">Variação da necessidade</th><th scope="col">Acima da necessidade-base</th></tr></thead><tbody id="allocationCrpmRows"></tbody></table>
+            <table><caption>O total por CRPM soma os valores calculados em cada batalhão.</caption><thead><tr><th scope="col">CRPM</th><th scope="col">Antes</th><th scope="col">Classificados/alocados</th><th scope="col">Necessidade atendida</th><th scope="col">Depois projetado</th><th scope="col">Variação da necessidade</th><th scope="col">PMs além da necessidade</th></tr></thead><tbody id="allocationCrpmRows"></tbody></table>
           </div>
         </details>
         <div class="allocation-footer">
@@ -143,8 +143,9 @@
         </div>
         <div class="allocation-unit-details" id="allocationUnitDetails" hidden>
           <h3>Comparação por unidade</h3>
-          <div class="allocation-table-scroll" role="region" aria-label="Tabela de necessidade por unidade" tabindex="0">
-            <table><caption>Necessidade em PMs por batalhão e unidade especializada</caption><thead><tr><th scope="col">Unidade</th><th scope="col">CRPM / Grupo</th><th scope="col">Antes</th><th scope="col">Classificados/<wbr>alocados</th><th scope="col">Depois projetado</th><th scope="col">Variação da necessidade</th><th scope="col">Acima da necessidade-base</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
+          <p class="allocation-unit-guide" id="allocationUnitGuide"><strong>Como ler a última coluna.</strong> Se faltavam 24 PMs e 27 foram classificados para a unidade, aparecem <strong>03</strong> PMs além da necessidade. Com 24 classificados ou menos, aparece <strong>00</strong>.</p>
+          <div class="allocation-table-scroll" role="region" aria-label="Tabela de necessidade por unidade" aria-describedby="allocationUnitGuide" tabindex="0">
+            <table><caption>Necessidade em PMs por batalhão e unidade especializada</caption><thead><tr><th scope="col">Unidade</th><th scope="col">CRPM / Grupo</th><th scope="col">Antes</th><th scope="col">Classificados/<wbr>alocados</th><th scope="col">Depois projetado</th><th scope="col">Variação da necessidade</th><th scope="col">PMs além da necessidade</th></tr></thead><tbody id="allocationUnitRows"></tbody></table>
           </div>
           <p class="allocation-table-summary" id="allocationTableSummary"></p>
         </div>
@@ -166,7 +167,7 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="presentation.js?v=restaurado-20261211"></script>
     <script src="allocation-data.js?v=classificacao-20261211"></script>
-    <script src="allocations.js?v=tabela-unidades-20261217"></script>
+    <script src="allocations.js?v=entenda-pms-20261218"></script>
   </body>
 </html>
 

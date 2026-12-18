@@ -198,7 +198,7 @@
       const extra = section.querySelector('#allocationSurplus');
       extra.hidden = !comparison.surplus;
       extra.textContent = comparison.surplus
-        ? format(comparison.surplus) + ' PMs destinados acima da necessidade-base das respectivas unidades, sem abatimento em outras unidades. Esse valor não indica disponibilidade para transferência.' : '';
+        ? format(comparison.surplus) + ' PMs além da necessidade nas unidades de destino. Esse total é a soma da última coluna da tabela por unidade.' : '';
       const scale = Math.max(1, ...comparison.regions.map((region) => region.before));
       graph.replaceChildren();
       comparison.regions.forEach((region) => {
@@ -263,7 +263,7 @@
         tbody.append(row);
       });
       section.querySelector('#allocationTableSummary').textContent = 'Total: ' + format(comparison.before) +
-        ' PMs antes · ' + format(comparison.received) + ' classificados/alocados · ' + format(comparison.after) + ' de necessidade projetada · ' + format(comparison.surplus) + ' acima da necessidade-base nas respectivas unidades.';
+        ' PMs antes · ' + format(comparison.received) + ' classificados/alocados · ' + format(comparison.after) + ' de necessidade projetada · ' + format(comparison.surplus) + ' PMs além da necessidade nas unidades de destino.';
       modes.forEach((mode) => mode.setAttribute('aria-pressed', String(mode.dataset.allocationView === view)));
     }
     modes.forEach((mode) => mode.addEventListener('click', () => { view = mode.dataset.allocationView; render(); }));

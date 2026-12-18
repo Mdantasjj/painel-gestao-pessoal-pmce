@@ -124,7 +124,7 @@ assert(html.includes('metric-before-reference'));
 assert(html.includes('<strong>1.644 PMs</strong>'));
 const mainCard = html.match(/data-detail="battalions"[\s\S]*?<div class="metric-main"><strong>([\d.]+)<\/strong>/);
 assert.equal(Number(mainCard[1].replaceAll('.', '')), actual.after);
-for (const title of ['Necessidade pesquisada', 'Efetivo classificado', 'Necessidade remanescente', 'Redução da necessidade', 'Reforço adicional']) {
+for (const title of ['Necessidade pesquisada', 'Efetivo classificado', 'Necessidade remanescente', 'Redução da necessidade', 'Reforço estratégico de efetivo']) {
   assert.equal(html.split('<th scope="col">' + title + '</th>').length - 1, 2, title);
 }
 assert(html.includes('REDUÇÃO DA NECESSIDADE'));

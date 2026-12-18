@@ -200,7 +200,7 @@
       const extra = section.querySelector('#allocationSurplus');
       extra.hidden = !comparison.surplus;
       extra.textContent = comparison.surplus
-        ? 'Reforço adicional de efetivo: ' + format(comparison.surplus) + ' PMs em ' +
+        ? 'Reforço estratégico de efetivo: ' + format(comparison.surplus) + ' PMs em ' +
           format(comparison.units.filter((unit) => unit.surplus > 0).length) + ' unidades. O total corresponde à soma da última coluna da tabela por unidade.' : '';
       const scale = Math.max(1, ...comparison.regions.map((region) => region.before));
       graph.replaceChildren();
@@ -267,7 +267,7 @@
       });
       section.querySelector('#allocationTableSummary').textContent = 'Necessidade pesquisada: ' + format(comparison.before) +
         ' PMs · Efetivo classificado: ' + format(comparison.received) + ' PMs · Necessidade remanescente: ' +
-        format(comparison.after) + ' PMs · Reforço adicional: ' + format(comparison.surplus) + ' PMs.';
+        format(comparison.after) + ' PMs · Reforço estratégico de efetivo: ' + format(comparison.surplus) + ' PMs.';
       modes.forEach((mode) => mode.setAttribute('aria-pressed', String(mode.dataset.allocationView === view)));
     }
     modes.forEach((mode) => mode.addEventListener('click', () => { view = mode.dataset.allocationView; render(); }));

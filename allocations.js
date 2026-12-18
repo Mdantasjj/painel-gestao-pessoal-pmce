@@ -116,7 +116,11 @@
       reduction: ready ? before - after : null,
       percent: ready ? before ? (before - after) * 100 / before : 0 : null };
   }
-  const format = (value, options) => value == null ? '—' : value.toLocaleString('pt-BR', options);
+  function format(value, options) {
+    if (value == null) return '—';
+    if (value === 0) return '00';
+    return value.toLocaleString('pt-BR', options);
+  }
   function formatSigned(value, options) {
     if (value == null) return '—';
     const amount = format(Math.abs(value), options);
@@ -222,7 +226,7 @@
           chart.append(barRow);
         });
         const delta = element('span', 'allocation-region-received',
-          region.received == null ? 'Aguardando alocação' : '+' + format(region.received) + ' PMs');
+          region.received == null ? 'Aguardando alocação' : formatSigned(region.received) + ' PMs');
         delta.classList.add('allocation-change--' + changeTone(region.received));
         row.append(label, chart, delta);
         graph.append(row);

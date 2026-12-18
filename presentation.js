@@ -566,7 +566,8 @@ const metricDetails = {
         total: '110',
         officers: '10',
         enlisted: '100',
-        territory: 'Pronta resposta'
+        territory: 'Pronta resposta',
+        note: 'Em 27/11, 108 praças foram transferidas para o COTAM. A lotação na companhia ainda precisa ser confirmada. O planejamento prevê 110 PMs.'
       },
       {
         tag: 'Implementação 02',
@@ -638,7 +639,7 @@ const metricDetails = {
       ['Saldo positivo', 23.53, '8 · 23,5%', '#3d9065'],
       ['Em equilíbrio', 2.94, '1 · 2,9%', '#83b99a']
     ],
-    sectionTitle: 'Visão geral por batalhão e unidade especializada',
+    sectionTitle: 'Visão geral por batalhão e unidade especializada · base de 10/11/2026',
     sectionSubtitle: '',
     tableColumns: ['Posição', 'Unidade / cidades', '<span class="column-title-line">Efetivo da</span><span class="column-title-line">unidade</span>', 'Exonerações · impactos', 'Demissões · impactos', 'Requeridas', 'Movimentações', 'Perdas', 'Reestruturação.', '<span class="column-title-line">Necessidade de</span><span class="column-title-line">efetivo</span>'],
     tableRows: [],
@@ -2064,7 +2065,7 @@ function renderMetricDetail(key) {
   let allocationOverview = '';
   if (allocation?.ready) {
     const formatAllocation = (value) => value.toLocaleString('pt-BR');
-    metricDetailEyebrow.textContent = allocation.projected ? 'Classificação registrada · impacto projetado' : 'Após alocação';
+    metricDetailEyebrow.textContent = allocation.projected ? 'Classificação e transferências do COTAM · impacto projetado' : 'Após alocação';
     metricDetailTitle.textContent = formatAllocation(allocation.after) + ' PMs de necessidade ' + (allocation.projected ? 'projetada' : 'após alocação');
     allocationOverview = `
       <div class="allocation-summary" aria-label="Resumo da necessidade após classificação">
@@ -2073,10 +2074,10 @@ function renderMetricDetail(key) {
         <article><h3>NECESSIDADE REMANESCENTE</h3><strong>${formatAllocation(allocation.after)}</strong><small>PMs</small></article>
         <article><h3>REDUÇÃO DA NECESSIDADE</h3><strong>${formatAllocation(allocation.reduction)}</strong><small>PMs</small></article>
       </div>
-      <p class="detail-methodology">O lote é descontado uma única vez da necessidade de cada unidade, sem compensação entre batalhões. ${allocation.projected ? 'A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.' : ''}</p>
+      <p class="detail-methodology">Após a base de 10/11, o COTAM recebeu 108 PMs e transferiu 1 para a CODIP. A projeção considera as saídas em cada origem e o saldo de +107 no COTAM. ${allocation.projected ? 'A projeção considera todos os classificados disponíveis nos destinos; a apresentação efetiva ainda precisa ser confirmada.' : ''}</p>
       <a class="allocation-modal-link" id="allocationFullComparison" href="#allocationComparison">Ver comparação por CRPM e batalhão →</a>
-      <h3 class="allocation-modal-heading">Referência anterior à classificação — ${formatAllocation(allocation.before)} PMs</h3>
-      <p class="detail-methodology">Os quadros e a memória de cálculo abaixo preservam a base anterior; o resultado após a classificação está resumido acima e detalhado na seção de comparação.</p>`;
+      <h3 class="allocation-modal-heading">Base de 10/11/2026 — ${formatAllocation(allocation.before)} PMs</h3>
+      <p class="detail-methodology">Os quadros abaixo preservam a base anterior às transferências e à classificação. Para consultar os saldos atualizados de cada unidade, abra a comparação acima.</p>`;
   }
   const stats = data.stats.map(([label, value, note]) => `<div class="detail-stat"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`).join('');
   const breakdown = data.breakdown.map(([label, share, value, rowColor]) => {

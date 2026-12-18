@@ -380,6 +380,42 @@
       }
     ]
   },
+  "cotam": {
+    "through": "2026-12-10",
+    "incomingDate": "2026-11-27",
+    "outgoingDate": "2026-11-19",
+    "toCodip": 1,
+    "incoming": [
+      { "origin": "1º BPM", "count": 1 },
+      { "origin": "5º BPM", "count": 7 },
+      { "origin": "6º BPM", "count": 5 },
+      { "origin": "8º BPM", "count": 8 },
+      { "origin": "11º BPM", "count": 1 },
+      { "origin": "12º BPM", "count": 9 },
+      { "origin": "14º BPM", "count": 2 },
+      { "origin": "15º BPM", "count": 3 },
+      { "origin": "16º BPM", "count": 7 },
+      { "origin": "17º BPM", "count": 9 },
+      { "origin": "18º BPM", "count": 8 },
+      { "origin": "19º BPM", "count": 4 },
+      { "origin": "20º BPM", "count": 8 },
+      { "origin": "21º BPM", "count": 10 },
+      { "origin": "22º BPM", "count": 6 },
+      { "origin": "23º BPM", "count": 2 },
+      { "origin": "24º BPM", "count": 3 },
+      { "origin": "25º BPM", "count": 1 },
+      { "origin": "26º BPM", "count": 8 },
+      { "origin": "27º BPM", "count": 2 },
+      { "origin": "29º BPM", "count": 1 },
+      { "origin": "30º BPM", "count": 1 },
+      { "origin": "BPTUR", "count": 1 },
+      { "origin": "COPAC", "count": 1 }
+    ],
+    "history": [
+      { "year": 2025, "entries": 10, "exits": 4 },
+      { "year": 2026, "entries": 109, "exits": 5 }
+    ]
+  },
   "batches": [
     {
       "id": "classificacao-bcg224-20261204",

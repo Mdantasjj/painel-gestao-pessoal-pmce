@@ -9,7 +9,7 @@ function load(name) {
   return sandbox.module.exports;
 }
 const publishedData = load('allocation-data.js');
-const data = Object.freeze({ ...publishedData, batches: Object.freeze([]) });
+const data = Object.freeze({ ...publishedData, cotam: undefined, batches: Object.freeze([]) });
 const { compare, validateData } = load('allocations.js');
 const { changeTone } = load('allocations.js');
 assert.equal(changeTone(10, 'strength'), 'gain');
@@ -97,22 +97,43 @@ assert.equal(publishedData.batches[0].records.length, 34);
 assert.equal(actual.projected, true);
 assert.equal(actual.before, 1644);
 assert.equal(actual.received, 1491);
-assert.equal(actual.after, 489);
-assert.equal(actual.reduction, 1155);
-assert.equal(actual.surplus, 336);
-assert.deepEqual(Array.from(actual.regions, r => r.after), [0, 0, 58, 258, 173]);
+const original = compare({ ...publishedData, cotam: undefined });
+assert.equal(original.after, 489);
+assert.equal(original.surplus, 336);
+assert.equal(actual.after, 484);
+const flow = publishedData.cotam;
+assert.equal(flow.incoming.length, 24);
+assert.equal(flow.incoming.reduce((n, u) => n + u.count, 0), 108);
+assert.equal(flow.history.reduce((n, y) => n + y.entries - y.exits, 0), 110);
+assert.equal(actual.units.reduce((n, u) => n + u.transfer, 0), -1);
+assert.deepEqual(Array.from(actual.crpms, r => r.transfer), [-47,-19,-2,0,-25,-9,-2,-2]);
+for (const entry of flow.incoming) {
+  const u = actual.units.find(unit => unit.id === entry.origin);
+  assert.equal(u.transfer, -entry.count);
+  assert.equal(u.after, Math.max(0, u.before + entry.count - u.received));
+}
+const cotam = actual.units.find(unit => unit.id === 'COTAM');
+assert.deepEqual([cotam.before, cotam.received, cotam.transfer, cotam.after, cotam.surplus], [16, 0, 107, 0, 0]);
+for (const incoming of [[...flow.incoming, flow.incoming[0]], [{origin:'COTAM', count:1}], [{origin:'COPAC', count:-1}]]) {
+  assert.throws(() => compare({...publishedData, cotam: {...flow, incoming}}));
+}
+assert.throws(() => compare({...publishedData, cotam: {...flow, incomingDate: '2026-11-10'}}));
+assert.equal(compare({...publishedData, batches: [...publishedData.batches, batch('novo', [{unitId:'COTAM', received:0}])]}).after, 484);
+assert.equal(actual.reduction, 1160);
+assert.equal(actual.surplus, 239);
+assert.deepEqual(Array.from(actual.regions, r => r.after), [0, 5, 60, 260, 159]);
 assert.deepEqual(Array.from(actual.crpms, r => r.received), [372, 197, 152, 134, 284, 206, 88, 58]);
-assert.deepEqual(Array.from(actual.crpms, r => r.after), [0, 0, 27, 151, 0, 0, 31, 107]);
+assert.deepEqual(Array.from(actual.crpms, r => r.after), [0, 0, 27, 151, 0, 5, 33, 109]);
 const actualTerritorial = actual.units.filter(r => r.kind === 'territorial');
-assert.equal(actualTerritorial.reduce((s,r) => s+r.after, 0), 316);
-assert.equal(actualTerritorial.filter(r => r.after === 0).length, 18);
+assert.equal(actualTerritorial.reduce((s,r) => s+r.after, 0), 325);
+assert.equal(actualTerritorial.filter(r => r.after === 0).length, 16);
 assert.equal(actualTerritorial.filter(r => r.surplus > 0).length, 16);
 for (const unit of actualTerritorial) {
   assert.equal(unit.crpm, sandbox.records.find(r => r.name === unit.id).crpm);
-  assert.equal(unit.after, Math.max(0, unit.before-unit.received));
+  assert.equal(unit.after, Math.max(0, unit.before-unit.received-unit.transfer));
 }
 assert.equal(actual.units.filter(r => r.kind === 'specialized').reduce((s,r) => s+r.received,0), 0);
-assert.equal(actual.units.filter(r => r.kind === 'specialized').reduce((s,r) => s+r.after,0), 173);
+assert.equal(actual.units.filter(r => r.kind === 'specialized').reduce((s,r) => s+r.after,0), 159);
 fixture=clone();
 fixture.batches=[batch('classificado',[{unitId:eligible.id,received:5}],'classified')];
 assert.equal(compare(fixture).projected,true);
@@ -124,7 +145,7 @@ assert(html.includes('metric-before-reference'));
 assert(html.includes('<strong>1.644 PMs</strong>'));
 const mainCard = html.match(/data-detail="battalions"[\s\S]*?<div class="metric-main"><strong>([\d.]+)<\/strong>/);
 assert.equal(Number(mainCard[1].replaceAll('.', '')), actual.after);
-for (const title of ['Necessidade pesquisada', 'Efetivo classificado', 'Necessidade remanescente', 'Redução da necessidade', 'Reforço estratégico de efetivo']) {
+for (const title of ['Necessidade pesquisada', 'Efetivo classificado', 'Necessidade remanescente', 'Variação da necessidade', 'Saldo com o COTAM', 'Reforço estratégico de efetivo']) {
   assert.equal(html.split('<th scope="col">' + title + '</th>').length - 1, 2, title);
 }
 assert(html.includes('REDUÇÃO DA NECESSIDADE'));

@@ -39,7 +39,7 @@
       new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
   }
   function validateData(data) {
-    keys(data, ['schemaVersion', 'baseline', 'batches']);
+    keys(data, ['schemaVersion', 'baseline', 'batches', 'cotam']);
     if (data.schemaVersion !== 1 || !Array.isArray(data.batches)) throw new Error('Versão de dados inválida.');
     const base = data.baseline;
     keys(base, ['id', 'referenceDate', 'totalNeed', 'units']);
@@ -55,6 +55,24 @@
       units.add(unit.id);
     });
     if (sum(base.units, 'need') !== base.totalNeed) throw new Error('Referência anterior não conciliada.');
+    if (data.cotam) {
+      const t = data.cotam;
+      keys(t, ['through', 'incomingDate', 'outgoingDate', 'toCodip', 'incoming', 'history']);
+      if (!units.has('COTAM') || !date(t.through) || !count(t.toCodip) ||
+          ![t.incomingDate, t.outgoingDate].every(day => date(day) && day > base.referenceDate && day <= t.through) ||
+          !Array.isArray(t.incoming) || !Array.isArray(t.history)) throw new Error('Período do COTAM inválido.');
+      const seen = new Set();
+      for (const entry of t.incoming) {
+        keys(entry, ['origin', 'count']);
+        if (!units.has(entry.origin) || entry.origin === 'COTAM' || seen.has(entry.origin) ||
+            !count(entry.count) || !entry.count) throw new Error('Origem do COTAM inválida.');
+        seen.add(entry.origin);
+      }
+      for (const item of t.history) {
+        keys(item, ['year', 'entries', 'exits']);
+        if (![item.year, item.entries, item.exits].every(count)) throw new Error('Histórico do COTAM inválido.');
+      }
+    }
     const batches = new Set();
     let previousDate = base.referenceDate;
     data.batches.forEach((batch) => {
@@ -87,15 +105,29 @@
       received.set(record.unitId, (received.get(record.unitId) || 0) + record.received);
     }));
     const ready = batches.length > 0;
+    // O histórico é informativo. Aplicar somente as transferências após a base, uma vez por origem.
+    const transfers = new Map();
+    const t = data.cotam;
+    if (ready && t) {
+      const through = batches[batches.length - 1].date;
+      if (through >= t.incomingDate) {
+        t.incoming.forEach(entry => transfers.set(entry.origin, -entry.count));
+        transfers.set('COTAM', sum(t.incoming, 'count'));
+      }
+      // A CODIP está fora das 53 unidades.
+      if (through >= t.outgoingDate) transfers.set('COTAM', (transfers.get('COTAM') || 0) - t.toCodip);
+    }
     const units = data.baseline.units.map((unit) => {
       const allocated = ready ? received.get(unit.id) || 0 : null;
-      return { ...unit, crpm: crpmByUnit[unit.id] ? crpmByUnit[unit.id] + 'º CRPM' : null, before: unit.need, received: allocated,
-        after: ready ? Math.max(0, unit.need - allocated) : null,
-        surplus: ready ? Math.max(0, allocated - unit.need) : null };
+      const transfer = transfers.get(unit.id) || 0;
+      const gap = unit.need - transfer - allocated;
+      return { ...unit, transfer, crpm: crpmByUnit[unit.id] ? crpmByUnit[unit.id] + 'º CRPM' : null, before: unit.need, received: allocated,
+        after: ready ? Math.max(0, gap) : null,
+        surplus: ready ? Math.min(allocated, Math.max(0, -gap)) : null };
     });
     const groups = regions.map((region) => {
       const members = units.filter((unit) => unit.region === region.id);
-      return { ...region, before: sum(members, 'before'),
+      return { ...region, transfer: sum(members, 'transfer'), before: sum(members, 'before'),
         received: ready ? sum(members, 'received') : null,
         after: ready ? sum(members, 'after') : null,
         surplus: ready ? sum(members, 'surplus') : null };
@@ -105,7 +137,7 @@
       const members = units.filter((unit) => unit.crpm === name);
       const before = sum(members, 'before');
       const after = ready ? sum(members, 'after') : null;
-      return { name, before, after, received: ready ? sum(members, 'received') : null,
+      return { name, before, after, transfer: sum(members, 'transfer'), received: ready ? sum(members, 'received') : null,
         reduction: ready ? before - after : null, surplus: ready ? sum(members, 'surplus') : null };
     });
     const before = data.baseline.totalNeed;
@@ -136,7 +168,7 @@
     if (!card) return result;
     card.querySelector('.metric-main strong').textContent = format(result.ready ? result.after : result.before);
     card.querySelector('.metric-main small').textContent = result.ready
-      ? result.projected ? 'PMs · necessidade projetada após classificação' : 'PMs · necessidade após alocação'
+      ? result.projected ? 'PMs · projeção com classificação e transferências do COTAM' : 'PMs · necessidade após alocação'
       : 'PMs · necessidade-base anterior à classificação';
     card.querySelector('.metric-before-reference strong').textContent = format(result.before) + ' PMs';
     const territorial = result.units.filter((unit) => unit.kind === 'territorial');
@@ -202,6 +234,42 @@
       extra.textContent = comparison.surplus
         ? 'Reforço estratégico de efetivo: ' + format(comparison.surplus) + ' PMs em ' +
           format(comparison.units.filter((unit) => unit.surplus > 0).length) + ' unidades. O total corresponde à soma da última coluna da tabela por unidade.' : '';
+      const detail = section.querySelector('#cotamTransfers');
+      const cotam = comparison.units.find(unit => unit.id === 'COTAM');
+      detail.hidden = !data.cotam || !cotam || !comparison.ready;
+      if (!detail.hidden) {
+        const t = data.cotam;
+        const origins = comparison.units.filter(unit => unit.transfer < 0 && unit !== cotam);
+        const sent = -sum(origins, 'transfer');
+        const entries = sum(t.history, 'entries');
+        const exits = sum(t.history, 'exits');
+        const original = sum(comparison.units.map(unit => ({ need: Math.max(0, unit.before - unit.received) })), 'need');
+        section.querySelector('#cotamFlow').textContent = format(sent) + ' entradas · ' +
+          format(sent - cotam.transfer, {minimumIntegerDigits: 2}) + ' saída · saldo ' + formatSigned(cotam.transfer) + ' PMs';
+        section.querySelector('#cotamHistory').textContent = 'De 05/02/2025 a ' + t.through.split('-').reverse().join('/') +
+          ', o COTAM registrou ' + format(entries) + ' entradas e ' + format(exits, {minimumIntegerDigits: 2}) + ' saídas por transferência (saldo ' +
+          formatSigned(entries - exits) + '). Esse acumulado não é somado à projeção.';
+        section.querySelector('#cotamImpact').textContent = 'Com as transferências, a necessidade projetada após a classificação passa de ' +
+          format(original) + ' para ' + format(comparison.after) + ' PMs. ' +
+          'No COTAM, a necessidade passa de ' + format(cotam.before) + ' para ' + format(cotam.after) +
+          ' PMs. Nas unidades de origem, a necessidade aumenta em ' +
+          format(sum(origins.map(u => ({ change: u.after - Math.max(0, u.before - u.received) })), 'change')) + ' PMs.';
+        const lists = section.querySelector('#cotamOrigins');
+        lists.replaceChildren();
+        for (const group of [...comparison.crpms.map(row => row.name), 'Especializadas']) {
+          const members = origins.filter(unit => (unit.crpm || 'Especializadas') === group)
+            .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR', {numeric: true}));
+          if (!members.length) continue;
+          const block = element('div', 'cotam-group');
+          block.append(element('strong', '', group + ' · ' + format(-sum(members, 'transfer'), {minimumIntegerDigits: 2}) + ' PMs'));
+          members.forEach(unit => {
+            const line = element('div', 'cotam-line');
+            line.append(element('span', '', unit.name), element('b', '', formatSigned(unit.transfer, {minimumIntegerDigits: 2})));
+            block.append(line);
+          });
+          lists.append(block);
+        }
+      }
       const scale = Math.max(1, ...comparison.regions.map((region) => region.before));
       graph.replaceChildren();
       comparison.regions.forEach((region) => {
@@ -225,8 +293,8 @@
           chart.append(barRow);
         });
         const delta = element('span', 'allocation-region-received',
-          region.received == null ? 'Aguardando alocação' : formatSigned(region.received) + ' PMs');
-        delta.classList.add('allocation-change--' + changeTone(region.received));
+          region.received == null ? 'Aguardando alocação' : formatSigned(region.received + region.transfer) + ' PMs');
+        delta.classList.add('allocation-change--' + changeTone(region.received + region.transfer));
         row.append(label, chart, delta);
         graph.append(row);
       });
@@ -240,6 +308,7 @@
         row.append(heading);
         row.append(element('td', '', format(crpm.before)));
         row.append(element('td', 'allocation-change--' + changeTone(crpm.received), formatSigned(crpm.received)));
+        row.append(element('td', 'allocation-change--' + changeTone(crpm.transfer), formatSigned(crpm.transfer, {minimumIntegerDigits: 2})));
         row.append(element('td', '', format(crpm.reduction)));
         row.append(element('td', '', format(crpm.after)));
         const difference = crpm.after == null ? null : crpm.after - crpm.before;
@@ -259,6 +328,7 @@
         row.append(element('td', '', unit.crpm || 'Especializada'));
         row.append(element('td', '', format(unit.before, unitNumberOptions)));
         row.append(element('td', 'allocation-change--' + changeTone(unit.received), formatSigned(unit.received, unitNumberOptions)));
+        row.append(element('td', 'allocation-change--' + changeTone(unit.transfer), formatSigned(unit.transfer, unitNumberOptions)));
         row.append(element('td', '', format(unit.after, unitNumberOptions)));
         const difference = unit.after == null ? null : unit.after - unit.before;
         row.append(element('td', 'allocation-change--' + changeTone(difference, 'need'), formatSigned(difference, unitNumberOptions)));

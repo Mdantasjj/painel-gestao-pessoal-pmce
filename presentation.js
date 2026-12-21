@@ -225,8 +225,7 @@ const metricDetails = {
     "stats": [
         [
             "Exonerações de 2025–2026 · pedidos",
-            "161",
-            "64 processos agregados de 2025 + 97 NUPs da relação 2026"
+            "161"
         ],
         [
             "Demissões de 2025–2026 · pedidos",

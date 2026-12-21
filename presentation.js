@@ -230,8 +230,7 @@ const metricDetails = {
         ],
         [
             "Demissões de 2025–2026 · pedidos",
-            "290",
-            "16 processos agregados de 2025 + 274 NUPs da relação 2026"
+            "290"
         ],
         [
             "Requeridas de 2025",
@@ -2207,7 +2206,7 @@ function renderMetricDetail(key) {
       </div>
       <a class="allocation-modal-link" id="allocationFullComparison" href="#allocationComparison">Ver comparação por CRPM e batalhão →</a>`;
   }
-  const stats = data.stats.map(([label, value, note]) => `<div class="detail-stat"><span>${label}</span><strong>${value}</strong><small>${note}</small></div>`).join('');
+  const stats = data.stats.map(([label, value, note]) => `<div class="detail-stat"><span>${label}</span><strong>${value}</strong>${note ? `<small>${note}</small>` : ''}</div>`).join('');
   const breakdown = data.breakdown.map(([label, share, value, rowColor]) => {
     const hasTerritory = ['pog', 'restructuring'].includes(key) && getPogTerritory(label);
     const breakdownLabel = hasTerritory

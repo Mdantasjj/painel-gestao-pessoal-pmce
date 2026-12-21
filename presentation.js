@@ -221,7 +221,7 @@ const metricDetails = {
     "title": "1.218 registros considerados na análise de perdas",
     "total": "1.218",
     "unit": "registros considerados",
-    "description": "Atualização de 10/11/2026: a relação de janeiro a outubro reúne pedidos iniciados, não comprova a conclusão de todos os desligamentos. O indicador combina processos e requeridas de fontes distintas; não representa pessoas únicas.",
+    "description": "",
     "stats": [
         [
             "Exonerações de 2025–2026 · pedidos",
@@ -2249,7 +2249,7 @@ function renderMetricDetail(key) {
     ${key === 'battalions' ? renderRegionalPersonnelNeeds() : `<div class="detail-hero-grid">
       <div class="detail-total-card" style="--detail-accent:${data.accent}">
         <span>Total apresentado</span><div><strong>${data.total}</strong><small>${data.unit}</small></div>
-        <p id="metricDetailDescription">${data.description}</p>
+        <p id="metricDetailDescription"${data.description ? '' : ' hidden'}>${data.description}</p>
       </div>
       <div class="detail-stat-grid">${stats}</div>
     </div>`}

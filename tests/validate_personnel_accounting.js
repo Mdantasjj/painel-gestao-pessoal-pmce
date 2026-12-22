@@ -473,8 +473,9 @@ assert.equal(new Set(tickerSourceRows).size, tickerSourceRows.length, 'Each sour
 assert.equal(tickerSourceRows.length, tickerData.sourceRowCount);
 assert.equal(total(tickerData.units, unit => unit.strength), 10013);
 assert.equal(tickerData.total, 10013);
-assert.equal(ticker.split('10.013 PMs').length - 1, 2);
-assert.equal(ticker.split('datetime="2026-12-10"').length - 1, 2);
+assert(!ticker.includes('data-strength-region="total"'));
+assert(!ticker.includes('10.013 PMs') && !ticker.includes('10/12/2026'));
+assert.equal(ticker.split('data-strength-region=').length - 1, 8);
 for (const unit of tickerData.units) {
   assert(Number.isInteger(unit.strength) && unit.strength >= 0);
   assert.equal(details.battalions.crpmByUnit[`${unit.battalion}º BPM`], `${unit.crpm}º CRPM`);

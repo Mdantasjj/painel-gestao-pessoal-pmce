@@ -233,13 +233,11 @@ const metricDetails = {
         ],
         [
             "Requeridas de 2025",
-            "552",
-            "320 nos BPMs · 232 em outras OPMs"
+            "552"
         ],
         [
             "Requeridas de 2026",
-            "215",
-            "110 nos BPMs · 105 em outras OPMs"
+            "215"
         ]
     ],
     "breakdown": [
@@ -1418,23 +1416,15 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
 function updateStrengthTicker(snapshot, comparison) {
   const ticker = document.querySelector('#dashboardTicker');
   if (!ticker) return;
-  const totals = { total: 0 };
+  const totals = {};
   for (const unit of comparison.units) {
     if (unit.kind !== 'territorial') continue;
     const active = snapshot.units[unit.name];
     totals[unit.region] = (totals[unit.region] || 0) + active;
-    totals.total += active;
   }
-  const date = snapshot.referenceDate.split('-').reverse().join('/');
   ticker.dataset.referenceDate = snapshot.referenceDate;
-  ticker.setAttribute('aria-label', 'Efetivo ativo dos 34 BPMs por região em ' + date);
   ticker.querySelectorAll('[data-strength-region]').forEach(item => {
     item.querySelector('strong').textContent = totals[item.dataset.strengthRegion].toLocaleString('pt-BR') + ' PMs';
-    const time = item.querySelector('time');
-    if (time) {
-      time.dateTime = snapshot.referenceDate;
-      time.textContent = date;
-    }
   });
 }
 
@@ -2067,7 +2057,7 @@ function renderExitUnitScope(data) {
   return `
     <section class="detail-section exit-unit-scope-section">
       <div class="detail-section-heading">
-        <div><h3>Unidades administrativas e operacionais</h3><p>Classificação exclusiva deste estudo, sem alterar os cálculos ou as tabelas dos demais cards.</p></div>
+        <div><h3>Unidades administrativas e operacionais</h3></div>
         <span>Recorte por natureza da OPM</span>
       </div>
       <div class="exit-unit-summary-grid">${summary}</div>

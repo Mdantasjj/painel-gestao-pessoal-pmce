@@ -601,7 +601,7 @@ const metricDetails = {
     eyebrow: 'Memória de cálculo · interior e litoral',
     title: '',
     total: '',
-    unit: 'policiais necessários - Dec.: 34.820/2022 para o Dec.: 36.491/2025',
+    unit: 'Policiais necessários - Dec.: 34.820/2022 para o Dec.: 36.491/2025',
     description: '',
     stats: [],
     breakdownTitle: 'Distribuição do reforço por batalhão',
@@ -1032,12 +1032,12 @@ function recalculateRestructuringFromConsolidatedStrength() {
   study.totalNumber = additionalTotal;
   study.regionalCounts = regionCounts;
   study.total = format(additionalTotal);
-  study.title = `Reestruturação do interior e litoral: ${format(additionalTotal)} policiais necessários - Dec.: 34.820/2022 para o Dec.: 36.491/2025`;
+  study.title = `Reestruturação do interior e litoral: ${format(additionalTotal)} Policiais necessários - Dec.: 34.820/2022 para o Dec.: 36.491/2025`;
   study.description = '';
   study.stats = [
-    ['Efetivo atual', format(currentTotal), 'Policiais nos nove batalhões analisados'],
-    ['Efetivo adicional necessário', format(additionalTotal), 'Reforço ajustado manualmente entre os nove batalhões'],
-    ['Efetivo após implementação', format(targetTotal), `${format(currentTotal)} atuais + ${format(additionalTotal)} adicionais`]
+    ['Efetivo atual', format(currentTotal)],
+    ['Efetivo adicional necessário', format(additionalTotal)],
+    ['Efetivo após implementação', format(targetTotal)]
   ];
   study.breakdownSubtitle = `Participação de cada BPM nos ${format(additionalTotal)} policiais necessários à transição do Dec. 34.820/2022 para o Dec. 36.491/2025.`;
   study.sectionSubtitle = 'O 26º BPM exibe os bairros Jurema e Nova Metrópole; do 27º ao 34º BPM, aparecem respectivamente as cidades da 1ª e da 2ª Cias. A referência matemática permanece visível, enquanto a necessidade incorpora os ajustes manuais da reestruturação.';
@@ -1469,7 +1469,6 @@ function applyCurrentStudy(snapshot, comparison) {
     ...unit, strength: strength[unit.name], movementBalance: unit.movementBalance + byName.get(unit.name).net
   }));
   recalculateRestructuringFromConsolidatedStrength();
-  restructuring.stats[0][2] = 'Ativos em 10/12/2026 nos nove batalhões';
   restructuring.note = 'A estimativa de reestruturação usa a média atual de cada CRPM e os ajustes do estudo. A necessidade pesquisada já incluía a reestruturação original.';
   const restructureCard = document.querySelector('.metric-card[data-detail="restructuring"]');
   if (restructureCard) restructureCard.querySelector('.metric-foot span').textContent = '9 batalhões · referência anterior de 410 PMs';
@@ -1940,7 +1939,7 @@ function renderProjectStudySelector() {
   return `
     <section class="detail-section project-study-selector-section">
       <div class="detail-section-heading">
-        <div><h3>Escolha um eixo para aprofundar</h3><p>Os quatro subcards mantêm separados os universos, as premissas e os cálculos de cada estudo.</p></div>
+        <div><h3>Escolha um eixo para aprofundar</h3></div>
         <span>Estudos separados</span>
       </div>
       <div class="project-study-selector" role="tablist" aria-label="Eixos do Projeto de Efetivo 2027 a 2030">${cards}</div>

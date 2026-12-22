@@ -29,7 +29,7 @@ function mapRows(records) {
     requeridas: r.requiredPromotions, movimentacoes: r.movementBalance,
     entradas: r.entries, saidas: r.outgoing, saldo_acumulado: r.accumulatedBalance,
     situacao: r.situation, perdas: r.losses, reestruturacao: r.restructuringNeed ?? 0,
-    necessidade_pesquisada: r.before, necessidade: r.totalNeed
+    necessidade_pesquisada: r.before, acrescimo_pedidos: r.needDelta, necessidade: r.totalNeed
   }]));
 }
 

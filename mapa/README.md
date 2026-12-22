@@ -15,7 +15,7 @@ Página independente do painel principal, disponível em `/mapa/`. Nenhum estudo
 - 702 Favelas e Comunidades Urbanas identificadas pelo Censo 2022 em 30 municípios cearenses, sendo 503 em Fortaleza;
 - relação territorial de cada comunidade com município, bairro de referência, AIS, BPM, CRPM, cancelamentos e tempo estimado da AIS.
 
-O quadro do batalhão usa o efetivo ativo de 10/12/2026. O saldo de entradas e saídas atualiza a necessidade pesquisada de cada BPM, com mínimo de zero. Os 1.491 classificados integram as entradas uma única vez. A soma dos 34 BPMs é de 10.013 ativos e 185 PMs de necessidade projetada. As 19 especializadas são contabilizadas separadamente no painel.
+O quadro do batalhão usa o efetivo ativo de 10/12/2026. A necessidade projetada soma à pesquisa original o acréscimo dos pedidos até novembro e desconta o saldo das movimentações, com mínimo de zero em cada BPM. Os 1.491 classificados integram as entradas uma única vez. A soma dos 34 BPMs é de 10.013 ativos e 197 PMs de necessidade projetada. As 19 especializadas são contabilizadas separadamente no painel.
 
 Para atualizar os campos de pessoal sem reconstruir a geometria, execute `node tools/current_study.js --update-map` na raiz do repositório e rode `node tests/validate_personnel_accounting.js` e `node tests/validate_ceara_map.js`. A reconstrução completa em Python também requer Node.js. O CSV preserva os dados históricos. Os marcadores são referências territoriais de visualização, não endereços operacionais.
 

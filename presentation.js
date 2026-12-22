@@ -25,12 +25,12 @@ function showToast(message) {
 }
 
 function renderDismissalsChart() {
-  const labels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out'];
+  const labels = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov'];
   const series = [
-    { name: 'Demissões · pedidos', color: '#1b8258', values: [10, 2, 0, 9, 151, 79, 18, 6, 5, 1] },
-    { name: 'Exonerações · pedidos', color: '#c1a253', values: [11, 7, 7, 26, 19, 7, 13, 5, 5, 1] }
+    { name: 'Demissões · pedidos', color: '#1b8258', values: [11, 2, 0, 10, 156, 80, 18, 6, 6, 2, 1] },
+    { name: 'Exonerações · pedidos', color: '#c1a253', values: [11, 7, 7, 27, 19, 8, 16, 7, 6, 5, 4] }
   ];
-  const maxValue = 151;
+  const maxValue = Math.max(...series.flatMap(item => item.values));
   const key = series.map((item) => `<span><i style="background:${item.color}"></i>${item.name}</span>`).join('');
   const groups = labels.map((label, index) => {
     const bars = series.map((item) => {
@@ -43,8 +43,8 @@ function renderDismissalsChart() {
 
   document.querySelector('#mainChart').innerHTML = `
     <div class="chart-key">${key}</div>
-    <div class="bar-stage" style="--count:10">${groups}</div>
-    <div class="chart-source-note">A série mensal apresenta 382 lançamentos brutos da relação janeiro–outubro/2026, incluindo o BPGEP. Depois da consolidação de 11 repetições de NUP, permanecem 371 processos. O indicador geral combina 1.218 registros de fontes e naturezas distintas. Mês corresponde à seção da relação, não à conclusão do desligamento.</div>`;
+    <div class="bar-stage" style="--count:${labels.length}">${groups}</div>
+    <div class="chart-source-note">Janeiro a novembro de 2026 · 409 lançamentos, 12 repetições e 397 processos conciliados. O mês corresponde à seção da relação.</div>`;
 }
 
 function renderPromotions() {
@@ -218,18 +218,18 @@ const metricDetails = {
   exits: {
     "accent": "#23845b",
     "eyebrow": "Memória de cálculo · pedidos e registros considerados",
-    "title": "1.218 registros considerados na análise de perdas",
-    "total": "1.218",
+    "title": "1.244 registros considerados na análise de perdas",
+    "total": "1.244",
     "unit": "registros considerados",
     "description": "",
     "stats": [
         [
             "Exonerações de 2025–2026 · pedidos",
-            "161"
+            "177"
         ],
         [
             "Demissões de 2025–2026 · pedidos",
-            "290"
+            "300"
         ],
         [
             "Requeridas de 2025",
@@ -243,37 +243,37 @@ const metricDetails = {
     "breakdown": [
         [
             "Demissões · processos agregados 2025",
-            1.3136288998357963,
+            1.2861736334405145,
             "16 · 1,3%",
             "#145c40"
         ],
         [
             "Exonerações · processos agregados 2025",
-            5.254515599343185,
-            "64 · 5,3%",
+            5.144694533762058,
+            "64 · 5,1%",
             "#3d9065"
         ],
         [
             "Demissões · pedidos da relação 2026",
-            22.495894909688012,
-            "274 · 22,5%",
+            22.829581993569132,
+            "284 · 22,8%",
             "#28734e"
         ],
         [
             "Exonerações · pedidos da relação 2026",
-            7.963875205254515,
-            "97 · 8,0%",
+            9.083601286173634,
+            "113 · 9,1%",
             "#55a477"
         ],
         [
             "Requeridas · 2025–2026",
-            62.972085385878486,
-            "767 · 63,0%",
+            61.655948553054664,
+            "767 · 61,7%",
             "#698342"
         ]
     ],
     "sectionTitle": "Conciliação dos registros considerados",
-    "sectionSubtitle": "Contagem por NUP na relação 2026. Os processos agregados de 2025 não são atribuídos a batalhões.",
+    "sectionSubtitle": "Processos da relação de janeiro a novembro e registros agregados de 2025.",
     "tableColumns": [
         "Etapa de validação",
         "Exonerações · pedidos",
@@ -290,11 +290,11 @@ const metricDetails = {
             "80"
         ],
         [
-            "NUPs da relação 2026 · com BPGEP",
-            "97",
-            "274",
+            "Processos da relação de 2026 · com BPGEP",
+            "113",
+            "284",
             "0",
-            "371"
+            "397"
         ],
         [
             "Requeridas 2025–2026 · com BPGEP",
@@ -305,29 +305,29 @@ const metricDetails = {
         ],
         [
             "Total combinado de registros",
-            "161",
-            "290",
+            "177",
+            "300",
             "767",
-            "1.218"
+            "1.244"
         ],
         [
             "Processos atribuíveis aos 34 BPMs",
-            "73",
-            "192",
+            "84",
+            "196",
             "430",
-            "695"
+            "710"
         ]
     ],
     "unitScope": {
         "summary": [
             [
                 "Unidades operacionais",
-                "921",
+                "941",
                 "Processos e requeridas: 34 BPMs e 19 especializadas"
             ],
             [
                 "Administrativas e demais OPMs",
-                "217",
+                "223",
                 "Comandos, diretorias, apoio e outras unidades"
             ],
             [
@@ -389,22 +389,22 @@ const metricDetails = {
             [
                 "Operacional territorial",
                 "34 BPMs",
-                "73",
-                "192",
+                "84",
+                "196",
                 "430"
             ],
             [
                 "Operacional especializada",
                 "19 unidades especializadas",
-                "17",
-                "55",
+                "20",
+                "57",
                 "154"
             ],
             [
                 "Administrativa e demais OPMs",
                 "Comandos, diretorias, apoio e outras unidades",
-                "7",
-                "27",
+                "9",
+                "31",
                 "183"
             ],
             [
@@ -417,13 +417,13 @@ const metricDetails = {
             [
                 "TOTAL DOS REGISTROS EXIBIDOS",
                 "Todas as parcelas apresentadas",
-                "161",
-                "290",
+                "177",
+                "300",
                 "767"
             ]
         ]
     },
-    "note": "Conferência: 382 lançamentos → 371 NUPs distintos, incluindo os dois do BPGEP. Um militar do 25º BPM tem dois NUPs de exoneração: ambos constam neste relatório de processos, mas contam uma única vez no cálculo de necessidade. A relação inclui cinco NUPs com ano 2025; o mês exibido corresponde à seção da fonte, não necessariamente à data do fato. A parcela agregada de 2025 não permite comprovar ausência de sobreposição individual. BPGEP reincluído por orientação do responsável: 2 demissões e 60 requeridas (48 de 2025 e 12 de 2026)."
+    "note": "A relação contém 409 lançamentos e 12 repetições. Um pedido sem NUP foi conciliado com a relação anterior. Dois pedidos de exoneração do 25º BPM contam como um único impacto no efetivo. O agregado de 2025 não permite verificar sobreposição individual."
 },
   raio: {
     accent: '#3b7e9d',
@@ -1352,8 +1352,8 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
       String(index + 1),
       record.name,
       renderBattalionStrengthValue(record.battalionStrength, record.battalionStrength == null ? 'sem dado na fonte' : 'policiais'),
-      renderBattalionExitValue(record.exonerations, 'saídas'),
-      renderBattalionExitValue(record.dismissals, 'saídas'),
+      renderBattalionExitValue(record.exonerations, 'impactos'),
+      renderBattalionExitValue(record.dismissals, 'impactos'),
       renderBattalionExitValue(record.requiredPromotions, `2025: ${record.requiredPromotions2025} · 2026: ${record.requiredPromotions2026}`),
       renderMovement(record, 'saldo'),
       renderBattalionLossValue(record),
@@ -1376,8 +1376,8 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
     '—',
     'TOTAL DOS 34 BPMs',
     renderBattalionStrengthValue(battalionStrength, 'policiais'),
-    renderBattalionExitValue(sumField(battalionRecords, 'exonerations'), 'saídas'),
-    renderBattalionExitValue(sumField(battalionRecords, 'dismissals'), 'saídas'),
+    renderBattalionExitValue(sumField(battalionRecords, 'exonerations'), 'impactos'),
+    renderBattalionExitValue(sumField(battalionRecords, 'dismissals'), 'impactos'),
     renderBattalionExitValue(sumField(battalionRecords, 'requiredPromotions'), '2025: 320 · 2026: 110'),
     currentStudy ? renderMovement(battalionRecords) : renderBattalionSignedValue(sumField(battalionRecords, 'movementBalance'), 'saldo'),
     renderBattalionExitValue(battalionLosses, 'perdas locais'),
@@ -1388,8 +1388,8 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
     '—',
     'TOTAL DAS UNIDADES ESPECIALIZADAS',
     renderBattalionStrengthValue(specializedStrength, 'policiais'),
-    renderBattalionExitValue(sumField(specializedRecords, 'exonerations'), 'saídas'),
-    renderBattalionExitValue(sumField(specializedRecords, 'dismissals'), 'saídas'),
+    renderBattalionExitValue(sumField(specializedRecords, 'exonerations'), 'impactos'),
+    renderBattalionExitValue(sumField(specializedRecords, 'dismissals'), 'impactos'),
     renderBattalionExitValue(sumField(specializedRecords, 'requiredPromotions'), '2025: 111 · 2026: 43'),
     currentStudy ? renderMovement(specializedRecords) : renderBattalionSignedValue(sumField(specializedRecords, 'movementBalance'), `${specializedRecords.filter((record) => record.movementBalance != null).length} unidades apuradas · 9 BPRAIO em uma linha`),
     renderBattalionExitValue(specializedLosses, 'perdas locais apuráveis'),
@@ -1400,8 +1400,8 @@ function buildBattalionTableRows(field = 'situation', direction = 'asc') {
     '—',
     'TOTAL CONSOLIDADO',
     renderBattalionStrengthValue(battalionStrength + specializedStrength, `${battalionRecords.length} BPMs + ${specializedRecords.length} especializadas`),
-    renderBattalionExitValue(sumField(records, 'exonerations'), 'saídas'),
-    renderBattalionExitValue(sumField(records, 'dismissals'), 'saídas'),
+    renderBattalionExitValue(sumField(records, 'exonerations'), 'impactos'),
+    renderBattalionExitValue(sumField(records, 'dismissals'), 'impactos'),
     renderBattalionExitValue(sumField(records, 'requiredPromotions'), 'unidades discriminadas'),
     currentStudy ? renderMovement(records) : renderBattalionSignedValue(sumField(records, 'movementBalance'), 'saldo conhecido'),
     renderBattalionExitValue(battalionLosses + specializedLosses, 'perdas locais apuráveis'),
@@ -1438,10 +1438,26 @@ function applyCurrentStudy(snapshot, comparison) {
     throw new Error('Divergência entre a pesquisa, o efetivo ativo e as movimentações.');
   }
   const { battalions, pog, restructuring } = metricDetails;
+  // Rever os impactos na base original antes de considerar o novo período.
+  // Saldos anteriores positivos podem absorver pedidos, sem gerar nova carência.
+  for (const [name, unit] of byName) {
+    if (unit.kind !== 'territorial') continue;
+    const [ex, dem] = battalions.administrativeExits[name] || [0, 0];
+    battalions.administrativeExits[name] = [ex + unit.newExonerations, dem + unit.newDismissals];
+  }
+  battalions.specializedUnits = battalions.specializedUnits.map(unit => ({
+    ...unit, exonerations: unit.exonerations + byName.get(unit.name).newExonerations,
+    dismissals: unit.dismissals + byName.get(unit.name).newDismissals
+  }));
+  for (const row of getBattalionTableRecords()) {
+    const unit = byName.get(row.name);
+    if (row.totalNeed !== unit.before + unit.needDelta)
+      throw new Error('Revisão de necessidade divergente em ' + row.name);
+  }
   battalions.battalionTotals = {};
   battalions.crpmTotals = {};
   // A série acumulada do POG serve para medir os saldos negativos locais.
-  // O período novo, sozinho, é o que incide sobre a necessidade pesquisada.
+  // A revisão de pedidos é independente dos fluxos de pessoal.
   pog.units = pog.units.map(([name, from, to]) => {
     const { entries, outgoing, net, crpm } = byName.get(name);
     if (crpm !== battalions.crpmByUnit[name]) throw new Error('CRPM divergente em ' + name);
@@ -1459,8 +1475,8 @@ function applyCurrentStudy(snapshot, comparison) {
   if (restructureCard) restructureCard.querySelector('.metric-foot span').textContent = '9 batalhões · referência anterior de 410 PMs';
 
   const records = getBattalionTableRecords().map(record => {
-    const { entries, outgoing, net, before, after } = byName.get(record.name);
-    return { ...record, entries, outgoing, before, accumulatedBalance: record.movementBalance,
+    const { entries, outgoing, net, before, after, needDelta } = byName.get(record.name);
+    return { ...record, entries, outgoing, before, needDelta, accumulatedBalance: record.movementBalance,
       movementBalance: net, totalNeed: after };
   });
   currentStudy = { records, comparison };
@@ -1468,13 +1484,14 @@ function applyCurrentStudy(snapshot, comparison) {
   const specialized = comparison.regions.find(region => region.id === 'specialized');
   battalions.total = comparison.after.toLocaleString('pt-BR');
   battalions.description = 'Efetivo ativo em 10/12/2026 e necessidade projetada por unidade.';
+  battalions.stats[1] = ['Impactos de pedidos de exoneração e demissão', '103 + 253', '356 impactos nas 53 unidades'];
   battalions.stats[2] = ['Necessidade nas especializadas', String(specialized.after), '19 unidades especializadas'];
-  battalions.sectionTitle = 'Análise por unidade · 10/12/2026';
+  battalions.sectionTitle = 'Análise por unidade · efetivo de 10/12/2026 · pedidos até novembro';
   battalions.tableColumns[6] = 'Movimentações<br>do período';
   battalions.tableColumns[7] = 'Perdas a recompor';
   battalions.tableColumns[8] = 'Reestruturação';
   battalions.tableColumns[9] = 'Necessidade projetada';
-  battalions.note = 'As perdas consideram o saldo acumulado e os impactos administrativos. A necessidade projetada atualiza a pesquisa de cada unidade pelo saldo do período, com mínimo de zero. A reestruturação atual é uma estimativa independente.';
+  battalions.note = 'As perdas consideram o saldo acumulado e os impactos administrativos. A projeção incorpora os pedidos adicionais e o saldo de movimentações em cada unidade, com mínimo de zero. A reestruturação atual é uma estimativa independente.';
   updateWorkforceProjection(pog);
 }
 
@@ -2184,7 +2201,7 @@ function renderMetricDetail(key) {
   let allocationOverview = '';
   if (allocation?.ready) {
     const formatAllocation = (value) => value.toLocaleString('pt-BR');
-    metricDetailEyebrow.textContent = allocation.projected ? 'Classificação e movimentações · projeção em 10/12/2026' : 'Após alocação';
+    metricDetailEyebrow.textContent = allocation.projected ? 'Projeção · pedidos até novembro e movimentações até 10/12/2026' : 'Após alocação';
     metricDetailTitle.textContent = formatAllocation(allocation.after) + ' PMs de necessidade ' + (allocation.projected ? 'projetada' : 'após alocação');
     allocationOverview = `
       <div class="allocation-summary" aria-label="Resumo da necessidade após classificação">

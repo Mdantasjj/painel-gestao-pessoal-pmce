@@ -222,14 +222,14 @@ for (const line of csv.slice(1, -1)) {
   ], `CSV mismatch: ${name}`);
 }
 
-assert.equal(number(details.exits.total), 16 + 64 + 274 + 97 + 552 + 215);
-assert.equal(number(details.exits.stats[0][1]), 64 + 97);
-assert.equal(number(details.exits.stats[1][1]), 16 + 274);
+assert.equal(number(details.exits.total), 16 + 64 + 284 + 113 + 552 + 215);
+assert.equal(number(details.exits.stats[0][1]), 64 + 113);
+assert.equal(number(details.exits.stats[1][1]), 16 + 284);
 assert.equal(details.exits.stats.length, 4, 'Os cards anuais de exonerações e demissões devem permanecer consolidados');
 assert(!details.exits.stats.some(([label]) => label.includes('Impactos atribuídos')), 'Card de impacto atribuído ainda presente');
-assert.equal(number(details.exits.tableRows[1][4]), 371);
-assert.equal(number(details.exits.tableRows[3][4]), 1218);
-assert.equal(number(details.exits.tableRows[4][4]), 695);
+assert.equal(number(details.exits.tableRows[1][4]), 397);
+assert.equal(number(details.exits.tableRows[3][4]), 1244);
+assert.equal(number(details.exits.tableRows[4][4]), 710);
 assert.equal(details.exits.unitScope.tableRows.length, 5, 'Unit-scope loss table must contain four groups and a total');
 assert.equal(details.exits.unitScope.unitLists.length, 2, 'Operational and administrative unit lists must remain separated');
 assert(details.exits.unitScope.unitLists[0][1].includes('COPAC'), 'COPAC missing from the operational loss scope');
@@ -237,12 +237,12 @@ assert(details.exits.unitScope.unitLists[0][1].includes('BPGEP'), 'BPGEP must be
 assert(details.exits.unitScope.unitLists[1][1].includes('COGEIC'), 'Administrative units missing from the loss scope');
 assert.deepEqual(
   Array.from(details.exits.unitScope.summary, row => number(row[1])),
-  [921, 217, 80],
+  [941, 223, 80],
   'Operational, administrative and unassigned loss scopes mismatch'
 );
 assert.deepEqual(
   Array.from(details.exits.unitScope.tableRows[4].slice(2), number),
-  [161, 290, 767],
+  [177, 300, 767],
   'Visible unit-scope component totals mismatch'
 );
 assert.equal(number(details.pog.total), 554 + 110 + 50);
@@ -400,7 +400,7 @@ assert(!html.includes('id="metricDetailClose"') && !css.includes('.metric-dialog
 assert(!html.includes('374 movimentações para especializadas'), 'Specialized-movement note must not be shown on the main card');
 assert(!source.includes('Perdas dos BPMs para especializadas'), 'Specialized-movement stat must not be shown in the loss study');
 assert(!source.includes('Movimentações dos BPMs para especializadas'), 'Specialized-movement breakdown must not be shown in the loss study');
-for (const [key, expected] of Object.entries({ exits: 1218, pog: 1473, restructuring: 317, battalions: 329 })) {
+for (const [key, expected] of Object.entries({ exits: 1244, pog: 1473, restructuring: 317, battalions: 346 })) {
   const match = html.match(new RegExp(`data-detail="${key}"[\\s\\S]*?<div class="metric-main"><strong>([\\d.]+)</strong>`));
   assert(match, `Card not found: ${key}`);
   assert.equal(number(match[1]), expected, `Card total mismatch: ${key}`);
@@ -409,16 +409,29 @@ for (const [key, expected] of Object.entries({ exits: 1218, pog: 1473, restructu
 console.log('Validated 34 BPMs, 8 CRPMs, 9 restructuring units, POG, RAIO, COPAC, all four cards and the BPM CSV.');
 
 const exitControl = JSON.parse(fs.readFileSync(path.join(root, 'data', 'exoneracoes-demissoes-2026-controle.json'), 'utf8'));
-assert.equal(exitControl.brutos.total, 382);
+assert.equal(exitControl.brutos.total, 409);
 assert.equal(exitControl.nups_distintos + exitControl.ocorrencias_repetidas_mesmo_nup, exitControl.brutos.total);
 assert.equal(exitControl.nups_distintos - exitControl.excluidos_BPGEP, exitControl.processos_considerados.total);
-assert.equal(exitControl.processos_considerados.exoneracoes, 97);
-assert.equal(exitControl.processos_considerados.demissoes, 274);
-assert.equal(exitControl.total_registros_estudo, 80 + 371 + 767);
+assert.equal(exitControl.processos_considerados.exoneracoes, 113);
+assert.equal(exitControl.processos_considerados.demissoes, 284);
+assert.equal(exitControl.total_registros_estudo, 80 + 397 + 767);
+const additions = exitControl.conciliacao.novos_impactos_por_unidade;
+assert.equal(exitControl.conciliacao.nups_distintos_legiveis, 396);
+assert.equal(exitControl.nups_distintos, 397);
+assert.equal(exitControl.ocorrencias_repetidas_mesmo_nup, 12);
+assert.equal(exitControl.conciliacao.processos_anteriores + exitControl.conciliacao.processos_adicionados, 397);
+for (const kind of ['exoneracoes', 'demissoes']) {
+  assert.equal(total(exitControl.lancamentos_por_secao[kind], x => x), exitControl.brutos[kind]);
+}
+assert.equal(total(Object.values(additions), x => x.exoneracoes + x.demissoes), 20);
+assert.equal(total(Object.values(exitControl.unidades), x => x.impactos_exoneracoes + x.impactos_demissoes), 356);
+assert.equal(total(details.exits.unitScope.summary, row => number(row[1])), 1244);
+assert.equal(total(details.exits.unitScope.tableRows.slice(0,4), row => number(row[2])+number(row[3])+number(row[4])),1244);
 for (const r of records) {
   const c = exitControl.unidades[r.name];
-  assert.equal(r.exonerations, c.impactos_exoneracoes, `Source exoneration control: ${r.name}`);
-  assert.equal(r.dismissals, c.impactos_demissoes, `Source dismissal control: ${r.name}`);
+  const increment = additions[r.name] || { exoneracoes: 0, demissoes: 0 };
+  assert.equal(r.exonerations + increment.exoneracoes, c.impactos_exoneracoes, `Source exoneration control: ${r.name}`);
+  assert.equal(r.dismissals + increment.demissoes, c.impactos_demissoes, `Source dismissal control: ${r.name}`);
   assert.equal(c.processos_exoneracoes - c.impactos_exoneracoes, r.name === '25º BPM' ? 1 : 0, `Person deduplication: ${r.name}`);
 }
 assert.equal(exitControl.unidades['25º BPM'].processos_exoneracoes, 6);
@@ -426,8 +439,8 @@ assert.equal(exitControl.unidades['25º BPM'].impactos_exoneracoes, 5);
 const mapData = JSON.parse(fs.readFileSync(path.join(root, 'mapa', 'data', 'batalhoes-situacao.geojson'), 'utf8'));
 for (const f of mapData.features) {
  const r = battalionRecords.find(x => x.name === f.properties.batalhao);
- assert.equal(f.properties.exoneracoes, r.exonerations);
- assert.equal(f.properties.demissoes, r.dismissals);
+ assert.equal(f.properties.exoneracoes, exitControl.unidades[r.name].impactos_exoneracoes);
+ assert.equal(f.properties.demissoes, exitControl.unidades[r.name].impactos_demissoes);
  assert.equal(f.properties.necessidade_pesquisada, r.totalNeed);
 }
 
@@ -519,19 +532,25 @@ console.log('Validated all table totals, four regional need cards and territoria
     assert.equal(row.outgoing, unit.outgoing);
     assert.equal(row.movementBalance, unit.entries - unit.outgoing);
     assert.equal(row.accumulatedBalance, prior.movementBalance + unit.net);
-    assert.equal(row.totalNeed, Math.max(0, prior.totalNeed - unit.net));
+    const control = exitControl.unidades[row.name];
+    assert.equal(row.exonerations, control.impactos_exoneracoes);
+    assert.equal(row.dismissals, control.impactos_demissoes);
+    const updatedLoss = Math.max(0, row.grossLosses - prior.movementBalance) + (prior.manualLossAdjustment || 0);
+    const revised = Math.max(0, updatedLoss + (prior.restructuringNeed || 0) + prior.needAdjustment);
+    assert.equal(row.needDelta, revised - prior.totalNeed);
+    assert.equal(row.totalNeed, Math.max(0, revised - unit.net));
   }
   assert.deepEqual(['battalionStrength', 'entries', 'outgoing', 'movementBalance', 'before', 'totalNeed'].map(k => sum(k)),
-    [16689, 2047, 569, 1478, 1644, 329]);
+    [16689, 2047, 569, 1478, 1644, 346]);
   const cotam = rows.find(r => r.name === 'COTAM');
   assert.deepEqual([cotam.battalionStrength, cotam.entries, cotam.outgoing, cotam.movementBalance, cotam.before, cotam.totalNeed],
     [250, 111, 5, 106, 16, 0]);
   const { battalions, restructuring, pog } = live.details;
-  assert.equal(battalions.total, '329');
+  assert.equal(battalions.total, '346');
   assert.equal(battalions.tableRows.length, 49);
   assert(battalions.tableRows.every(row => row.length === 10));
   const grouped = battalions.tableRows.find(row => row[1] === 'BPRAIO (9 unidades)');
-  assert(grouped[2].includes('3.145') && grouped[6].includes('+40') && grouped[9].includes('>24<'));
+  assert(grouped[2].includes('3.145') && grouped[6].includes('+40') && grouped[9].includes('>25<'));
   for (const group of allocation.crpms) {
     const members = rows.filter(r => r.crpm === group.name);
     assert.equal(sum('totalNeed', members), group.after);
@@ -557,3 +576,6 @@ console.log('Validated all table totals, four regional need cards and territoria
     'allocation-reference-note', 'PMs do lote em', 'allocationTableSummary']) assert(!panel.includes(removed));
   console.log('Validated all 53 current units, the comparison, the active strength report and 34 map points.');
 }
+
+assert(!source.includes('64 processos agregados') && !source.includes('Classificação exclusiva deste estudo'));
+assert(details.exits.stats.every(row => row.length === 2));

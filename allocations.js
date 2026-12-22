@@ -39,7 +39,7 @@
       new Date(value + 'T00:00:00Z').toISOString().slice(0, 10) === value;
   }
   function validateData(data) {
-    keys(data, ['schemaVersion', 'baseline', 'batches', 'movements']);
+    keys(data, ['schemaVersion', 'baseline', 'batches', 'movements', 'exitReview']);
     if (data.schemaVersion !== 1 || !Array.isArray(data.batches)) throw new Error('Versão de dados inválida.');
     const base = data.baseline;
     keys(base, ['id', 'referenceDate', 'totalNeed', 'units']);
@@ -55,6 +55,21 @@
       units.add(unit.id);
     });
     if (sum(base.units, 'need') !== base.totalNeed) throw new Error('Referência anterior não conciliada.');
+    if (data.exitReview) {
+      const review = data.exitReview;
+      keys(review, ['through', 'baselineId', 'units']);
+      if (!date(review.through) || review.baselineId !== base.id || !Array.isArray(review.units))
+        throw new Error('Revisão de pedidos inválida.');
+      const seen = new Set();
+      for (const row of review.units) {
+        keys(row, ['unitId', 'exonerations', 'dismissals', 'needDelta']);
+        if (!units.has(row.unitId) || seen.has(row.unitId) ||
+            ![row.exonerations, row.dismissals, row.needDelta].every(count) ||
+            row.needDelta > row.exonerations + row.dismissals)
+          throw new Error('Pedidos por unidade inconsistentes.');
+        seen.add(row.unitId);
+      }
+    }
     if (data.movements) {
       const m = data.movements;
       keys(m, ['start', 'bpgepStart', 'through', 'batchId', 'origins', 'units']);
@@ -135,7 +150,14 @@
       for (const record of study.units) changes.set(record.unitId, record.changes);
     }
     // O lote não faz parte das entradas de changes. Só a necessidade tem piso zero.
+    // A revisão acompanha o cenário completo. A simulação isolada do lote
+    // continua vinculada à pesquisa original de 10/11.
+    const review = new Map(changes.size && data.exitReview
+      ? data.exitReview.units.map(row => [row.unitId, row]) : []);
     const units = data.baseline.units.map(unit => {
+      const update = review.get(unit.id);
+      const needDelta = update?.needDelta ?? 0;
+      const revisedNeed = unit.need + needDelta;
       const modes = changes.get(unit.id) || [];
       const allocated = ready ? received.get(unit.id) || 0 : null;
       const incoming = sum(modes, 'entered');
@@ -144,17 +166,18 @@
       const exchanges = modes.find(m => m.mode === 'PERMUTA - CONSENSUAL')?.entered || 0;
       const entries = ready ? incoming + allocated : null;
       const net = ready ? entries - outgoing : null;
-      const after = ready ? Math.max(0, unit.need - net) : null;
-      const additional = ready ? Math.max(0, net - unit.need) : null;
+      const after = ready ? Math.max(0, revisedNeed - net) : null;
+      const additional = ready ? Math.max(0, net - revisedNeed) : null;
       return { ...unit, crpm: crpmByUnit[unit.id] ? crpmByUnit[unit.id] + 'º CRPM' : null,
-        before: unit.need, received: allocated, entries, transferredIn, exchanges, otherIn: incoming - transferredIn,
+        before: unit.need, needDelta, newExonerations: update?.exonerations ?? 0,
+        newDismissals: update?.dismissals ?? 0, received: allocated, entries, transferredIn, exchanges, otherIn: incoming - transferredIn,
         outgoing, transfer: incoming - outgoing, net, after, additional,
         covered: ready ? Math.max(0, unit.need - after) : null,
         surplus: ready ? Math.min(allocated, additional) : null };
     });
     // Somar o que cada unidade recebeu e o que conseguiu atender, sem compensação entre destinos.
     function summarize(members) {
-      const result = { before: sum(members, 'before'), transfer: sum(members, 'transfer') };
+      const result = { before: sum(members, 'before'), needDelta: sum(members, 'needDelta'), transfer: sum(members, 'transfer') };
       for (const key of ['entries', 'received', 'transferredIn', 'exchanges', 'otherIn', 'outgoing',
                          'net', 'covered', 'after', 'additional', 'surplus']) {
         result[key] = ready ? sum(members, key) : null;
@@ -192,7 +215,7 @@
     if (!card) return result;
     card.querySelector('.metric-main strong').textContent = format(result.ready ? result.after : result.before);
     card.querySelector('.metric-main small').textContent = result.ready
-      ? result.projected ? 'PMs · projeção após classificação e movimentações' : 'PMs · necessidade após alocação'
+      ? result.projected ? 'PMs · projeção com pedidos e movimentações' : 'PMs · necessidade após alocação'
       : 'PMs · necessidade-base anterior à classificação';
     card.querySelector('.metric-before-reference strong').textContent = format(result.before) + ' PMs';
     const territorial = result.units.filter((unit) => unit.kind === 'territorial');
@@ -292,7 +315,8 @@
           format(item.outgoing, digits) + (item.outgoing === 1 ? ' saída' : ' saídas'));
         flow.title = 'Transferências recebidas ' + format(item.transferredIn, digits) +
           ' · Permutas recebidas ' + format(item.exchanges, digits) + ' · Saldo de efetivo ' +
-          formatSigned(item.net, digits) + ' · Saldo adicional ' + format(item.additional, digits);
+          formatSigned(item.net, digits) + ' · Acréscimo na necessidade por pedidos ' +
+          format(item.needDelta, digits) + ' · Saldo adicional ' + format(item.additional, digits);
         heading.append(flow);
       }
       function appendValues(row, item, byCommand) {

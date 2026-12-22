@@ -100,7 +100,20 @@ assert.equal(actual.received, 1491);
 const original = compare({ ...publishedData, movements: undefined });
 assert.equal(original.after, 489);
 assert.equal(original.surplus, 336);
-assert.equal(actual.after, 329);
+assert.equal(actual.after, 346);
+const previous = compare({ ...publishedData, exitReview: undefined });
+assert.equal(previous.after, 329);
+assert.equal(actual.needDelta, 19);
+assert.equal(actual.after - previous.after, 17);
+for (const unit of actual.units) {
+  const old = previous.units.find(item => item.id === unit.id);
+  assert.equal(unit.net,old.net);
+  assert.equal(unit.before,old.before);
+  assert.equal(unit.after,Math.max(0,unit.before + unit.needDelta - unit.net));
+}
+const review = publishedData.exitReview;
+assert.throws(() => compare({...publishedData,exitReview:{...review,units:[...review.units,review.units[0]]}}));
+assert.throws(() => compare({...publishedData,exitReview:{...review,units:[{...review.units[0],needDelta:999}]}}));
 const flow = publishedData.movements;
 assert.equal(flow.origins.length, 24);
 assert.equal(flow.origins.reduce((n, u) => n + u.count, 0), 108);
@@ -120,29 +133,29 @@ assert.equal(add(actual.units, 'transfer'), -13);
 for(const item of flow.units){
  const unit = actual.units.find(u => u.id === item.unitId);
  assert.equal(unit.transfer,add(item.changes,'entered')-add(item.changes,'left'));
- assert.equal(unit.after, Math.max(0,unit.before-unit.transfer-unit.received));
+ assert.equal(unit.after, Math.max(0,unit.before+unit.needDelta-unit.transfer-unit.received));
 }
 for(const origins of [[...flow.origins, flow.origins[0]], [{origin:'COTAM',count:1}], [{origin:'COPAC',count:-1}], flow.origins.slice(1)]){
  assert.throws(()=>compare({...publishedData,movements:{...flow,origins}}));
 }
 assert.throws(()=>compare({...publishedData,movements:{...flow,units:flow.units.slice(1)}}));
 assert.throws(()=>compare({...publishedData,movements:{...flow,through:'2026-11-30'}}));
-assert.equal(compare({...publishedData,batches:[...publishedData.batches,batch('novo',[{unitId:'COTAM',received:0}])]}).after,329);
-assert.equal(actual.reduction,1315);
-assert.equal(actual.surplus,55);
-assert.deepEqual(Array.from(actual.regions,r=>r.after), [39,61,31,54,144]);
+assert.equal(compare({...publishedData,batches:[...publishedData.batches,batch('novo',[{unitId:'COTAM',received:0}])]}).after,346);
+assert.equal(actual.reduction,1298);
+assert.equal(actual.surplus,53);
+assert.deepEqual(Array.from(actual.regions,r=>r.after), [46,62,33,56,149]);
 assert.deepEqual(Array.from(actual.crpms,r=>r.received), [372,197,152,134,284,206,88,58]);
-assert.deepEqual(Array.from(actual.crpms,r=>r.after), [10,20,19,30,29,41,12,24]);
+assert.deepEqual(Array.from(actual.crpms,r=>r.after), [14,21,20,30,32,41,13,26]);
 const actualTerritorial = actual.units.filter(r => r.kind === 'territorial');
-assert.equal(actualTerritorial.reduce((s,r) => s+r.after, 0), 185);
+assert.equal(actualTerritorial.reduce((s,r) => s+r.after, 0), 197);
 assert.equal(actualTerritorial.filter(r => r.after === 0).length, 12);
 assert.equal(actualTerritorial.filter(r => r.surplus > 0).length, 9);
 for (const unit of actualTerritorial) {
   assert.equal(unit.crpm, sandbox.records.find(r => r.name === unit.id).crpm);
-  assert.equal(unit.after, Math.max(0, unit.before-unit.received-unit.transfer));
+  assert.equal(unit.after, Math.max(0, unit.before+unit.needDelta-unit.received-unit.transfer));
 }
 assert.equal(actual.units.filter(r => r.kind === 'specialized').reduce((s,r) => s+r.received,0), 0);
-assert.equal(actual.units.filter(r => r.kind === 'specialized').reduce((s,r) => s+r.after,0), 144);
+assert.equal(actual.units.filter(r => r.kind === 'specialized').reduce((s,r) => s+r.after,0), 149);
 fixture=clone();
 fixture.batches=[batch('classificado',[{unitId:eligible.id,received:5}],'classified')];
 assert.equal(compare(fixture).projected,true);
@@ -171,17 +184,17 @@ const fields = ['entries','transferredIn','received','otherIn','outgoing','net',
 const view = item => fields.map(f => item[f]);
 assert.deepEqual(view(cotam), [111,108,0,3,5,106,16,16,0,90,0]);
 assert.equal(cotam.exchanges, 3);
-assert.deepEqual(view(actual), [2047,487,1491,69,569,1478,1644,1331,329,163,55]);
+assert.deepEqual(view(actual), [2047,487,1491,69,569,1478,1644,1318,346,161,53]);
 const specializedRow = actual.regions.find(r=>r.id==='specialized');
-assert.deepEqual(view(specializedRow),[193,166,0,27,56,137,173,45,144,108,0]);
+assert.deepEqual(view(specializedRow),[193,166,0,27,56,137,173,44,149,108,0]);
 assert.deepEqual(Array.from(actual.crpms,r=>[r.entries,r.outgoing,r.net]),[
  [401,151,250],[203,89,114],[179,21,158],[281,17,264],[293,120,173],[214,80,134],[129,22,107],[154,13,141]
 ]);
 for(const u of actual.units){
  assert.equal(u.entries,u.transferredIn+u.received+u.otherIn);
  assert.equal(u.net,u.entries-u.outgoing);
- assert.equal(u.covered,Math.max(0,Math.min(u.net,u.before)));
- assert.equal(u.additional,Math.max(0,u.net-u.before));
+ assert.equal(u.covered,Math.max(0,Math.min(u.net-u.needDelta,u.before)));
+ assert.equal(u.additional,Math.max(0,u.net-u.before-u.needDelta));
 }
 for(const key of fields){
  assert.equal(add(actual.crpms,key)+specializedRow[key],actual[key]);

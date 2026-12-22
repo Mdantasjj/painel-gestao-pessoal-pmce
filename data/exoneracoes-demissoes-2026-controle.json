@@ -1,23 +1,23 @@
 {
-  "data_atualizacao": "2026-11-10",
-  "periodo_relacao": "janeiro a outubro de 2026",
+  "data_atualizacao": "2026-12-22",
+  "periodo_relacao": "janeiro a novembro de 2026",
   "fonte": {
-    "arquivo": "RELAÇÃO EXONERAÇÃO E DEMISSÃO INICIADAS- 2026 (1).pdf",
-    "paginas": 30,
-    "sha256": "a7cf25810766be52bdb589662870642a330ec4898fd5a4aca9dfcbe5b1b29f56"
+    "arquivo": "RELAÇÃO EXONERAÇÃO E DEMISSÃO INICIADAS- 2026 (2).pdf",
+    "paginas": 33,
+    "sha256": "fa56c329236c21dfcdf5cecec7508a6b2ef04ad07a9af4b05a23d04ed4723b1e"
   },
   "brutos": {
-    "exoneracoes": 101,
-    "demissoes": 281,
-    "total": 382
+    "exoneracoes": 117,
+    "demissoes": 292,
+    "total": 409
   },
-  "nups_distintos": 371,
-  "ocorrencias_repetidas_mesmo_nup": 11,
+  "nups_distintos": 397,
+  "ocorrencias_repetidas_mesmo_nup": 12,
   "excluidos_BPGEP": 0,
   "processos_considerados": {
-    "exoneracoes": 97,
-    "demissoes": 274,
-    "total": 371
+    "exoneracoes": 113,
+    "demissoes": 284,
+    "total": 397
   },
   "historico_2025_preservado": {
     "exoneracoes": 64,
@@ -25,12 +25,12 @@
     "total": 80
   },
   "requeridas_preservadas": 767,
-  "total_registros_estudo": 1218,
+  "total_registros_estudo": 1244,
   "criterio_efetivo": "Contar uma vez o militar do 25º BPM com dois NUPs de exoneração; manter ambos no relatório de processos. Decisão expressa do usuário nesta conversa em 10/11/2026.",
   "repeticao_25_BPM": {
     "paginas": [
       6,
-      29
+      30
     ],
     "ordens": [
       "23",
@@ -53,14 +53,14 @@
     },
     "11º BPM": {
       "processos_exoneracoes": 0,
-      "processos_demissoes": 5,
+      "processos_demissoes": 6,
       "impactos_exoneracoes": 0,
-      "impactos_demissoes": 5
+      "impactos_demissoes": 6
     },
     "12º BPM": {
-      "processos_exoneracoes": 11,
+      "processos_exoneracoes": 12,
       "processos_demissoes": 9,
-      "impactos_exoneracoes": 11,
+      "impactos_exoneracoes": 12,
       "impactos_demissoes": 9
     },
     "13º BPM": {
@@ -100,33 +100,33 @@
       "impactos_demissoes": 13
     },
     "19º BPM": {
-      "processos_exoneracoes": 4,
+      "processos_exoneracoes": 6,
       "processos_demissoes": 13,
-      "impactos_exoneracoes": 4,
+      "impactos_exoneracoes": 6,
       "impactos_demissoes": 13
     },
     "1º BPM": {
       "processos_exoneracoes": 0,
-      "processos_demissoes": 6,
+      "processos_demissoes": 8,
       "impactos_exoneracoes": 0,
-      "impactos_demissoes": 6
+      "impactos_demissoes": 8
     },
     "20º BPM": {
-      "processos_exoneracoes": 3,
+      "processos_exoneracoes": 4,
       "processos_demissoes": 8,
-      "impactos_exoneracoes": 3,
+      "impactos_exoneracoes": 4,
       "impactos_demissoes": 8
     },
     "21º BPM": {
-      "processos_exoneracoes": 1,
+      "processos_exoneracoes": 3,
       "processos_demissoes": 6,
-      "impactos_exoneracoes": 1,
+      "impactos_exoneracoes": 3,
       "impactos_demissoes": 6
     },
     "22º BPM": {
-      "processos_exoneracoes": 1,
+      "processos_exoneracoes": 2,
       "processos_demissoes": 6,
-      "impactos_exoneracoes": 1,
+      "impactos_exoneracoes": 2,
       "impactos_demissoes": 6
     },
     "23º BPM": {
@@ -137,9 +137,9 @@
     },
     "24º BPM": {
       "processos_exoneracoes": 1,
-      "processos_demissoes": 9,
+      "processos_demissoes": 10,
       "impactos_exoneracoes": 1,
-      "impactos_demissoes": 9
+      "impactos_demissoes": 10
     },
     "25º BPM": {
       "processos_exoneracoes": 6,
@@ -184,9 +184,9 @@
       "impactos_demissoes": 3
     },
     "31º BPM": {
-      "processos_exoneracoes": 2,
+      "processos_exoneracoes": 3,
       "processos_demissoes": 0,
-      "impactos_exoneracoes": 2,
+      "impactos_exoneracoes": 3,
       "impactos_demissoes": 0
     },
     "32º BPM": {
@@ -208,9 +208,9 @@
       "impactos_demissoes": 1
     },
     "3º BPM": {
-      "processos_exoneracoes": 2,
+      "processos_exoneracoes": 3,
       "processos_demissoes": 3,
-      "impactos_exoneracoes": 2,
+      "impactos_exoneracoes": 3,
       "impactos_demissoes": 3
     },
     "4º BPM": {
@@ -226,9 +226,9 @@
       "impactos_demissoes": 3
     },
     "6º BPM": {
-      "processos_exoneracoes": 2,
+      "processos_exoneracoes": 4,
       "processos_demissoes": 13,
-      "impactos_exoneracoes": 2,
+      "impactos_exoneracoes": 4,
       "impactos_demissoes": 13
     },
     "7º BPM": {
@@ -256,9 +256,9 @@
       "impactos_demissoes": 1
     },
     "RAIO - 2º BPM": {
-      "processos_exoneracoes": 1,
+      "processos_exoneracoes": 2,
       "processos_demissoes": 3,
-      "impactos_exoneracoes": 1,
+      "impactos_exoneracoes": 2,
       "impactos_demissoes": 3
     },
     "RAIO - 3º BPM": {
@@ -322,9 +322,9 @@
       "impactos_demissoes": 4
     },
     "BPMA": {
-      "processos_exoneracoes": 2,
+      "processos_exoneracoes": 3,
       "processos_demissoes": 5,
-      "impactos_exoneracoes": 2,
+      "impactos_exoneracoes": 3,
       "impactos_demissoes": 5
     },
     "BPRE": {
@@ -334,10 +334,10 @@
       "impactos_demissoes": 1
     },
     "BPTUR": {
-      "processos_exoneracoes": 5,
-      "processos_demissoes": 9,
-      "impactos_exoneracoes": 5,
-      "impactos_demissoes": 9
+      "processos_exoneracoes": 6,
+      "processos_demissoes": 11,
+      "impactos_exoneracoes": 6,
+      "impactos_demissoes": 11
     },
     "COTAM": {
       "processos_exoneracoes": 2,
@@ -382,5 +382,116 @@
     "efetivo_anterior": 581,
     "criterio_reinclusao_anterior": "Reinclusão solicitada pelo usuário em 10/11/2026; restauração da referência histórica de efetivo, com saldo conferido na SAPM 30/09/2026.",
     "criterio_atual": "Nova base fornecida pelo usuário: saldo final acumulado +77, efetivo 582; necessidade max(0,2+48+12-77)=0."
+  },
+  "conciliacao": {
+    "processos_anteriores": 371,
+    "processos_adicionados": 26,
+    "processos_retirados": 0,
+    "nups_distintos_legiveis": 396,
+    "registro_conciliado": "13º BPM, página 23, ordem 43 sem NUP. Mesma identificação, OPM, tipo e data da página 22 da relação anterior. Contado uma vez.",
+    "linhas_vazias": 3,
+    "novos_impactos_por_unidade": {
+      "11º BPM": {
+        "exoneracoes": 0,
+        "demissoes": 1
+      },
+      "12º BPM": {
+        "exoneracoes": 1,
+        "demissoes": 0
+      },
+      "19º BPM": {
+        "exoneracoes": 2,
+        "demissoes": 0
+      },
+      "1º BPM": {
+        "exoneracoes": 0,
+        "demissoes": 2
+      },
+      "20º BPM": {
+        "exoneracoes": 1,
+        "demissoes": 0
+      },
+      "21º BPM": {
+        "exoneracoes": 2,
+        "demissoes": 0
+      },
+      "22º BPM": {
+        "exoneracoes": 1,
+        "demissoes": 0
+      },
+      "24º BPM": {
+        "exoneracoes": 0,
+        "demissoes": 1
+      },
+      "31º BPM": {
+        "exoneracoes": 1,
+        "demissoes": 0
+      },
+      "3º BPM": {
+        "exoneracoes": 1,
+        "demissoes": 0
+      },
+      "6º BPM": {
+        "exoneracoes": 2,
+        "demissoes": 0
+      },
+      "RAIO - 2º BPM": {
+        "exoneracoes": 1,
+        "demissoes": 0
+      },
+      "BPMA": {
+        "exoneracoes": 1,
+        "demissoes": 0
+      },
+      "BPTUR": {
+        "exoneracoes": 1,
+        "demissoes": 2
+      }
+    },
+    "nups_legiveis_com_repeticoes": 408,
+    "anos_dos_nups": {
+      "2024": 2,
+      "2025": 6,
+      "2026": 389
+    },
+    "novos_nups_por_ano": {
+      "2024": 2,
+      "2025": 1,
+      "2026": 23
+    },
+    "novos_processos_fora_das_53": {
+      "exoneracoes": 2,
+      "demissoes": 4
+    },
+    "alteracoes_de_unidade": 0,
+    "alteracoes_de_categoria": 0
+  },
+  "lancamentos_por_secao": {
+    "exoneracoes": [
+      11,
+      7,
+      7,
+      27,
+      19,
+      8,
+      16,
+      7,
+      6,
+      5,
+      4
+    ],
+    "demissoes": [
+      11,
+      2,
+      0,
+      10,
+      156,
+      80,
+      18,
+      6,
+      6,
+      2,
+      1
+    ]
   }
 }

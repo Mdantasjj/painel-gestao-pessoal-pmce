@@ -1,12 +1,16 @@
 # Comparação de alocação dos novos soldados
 
-## Projeção de 10/12/2026
+## Projeção revisada em 22/12/2026
+
+A relação de janeiro a novembro acrescenta 26 pedidos à anterior. Os 15 dos BPMs e os cinco das especializadas entram na revisão por unidade. Os seis de outras OPMs entram somente no estudo de perdas. A atualização não altera o relatório de ativos.
+
+A revisão recalcula a necessidade de cada unidade com os pedidos novos, mantendo os demais componentes da pesquisa original. O saldo anterior do 31º BPM absorve um pedido. Os outros 19 aumentam a necessidade de referência para fins de cálculo. Em seguida o saldo das movimentações absorve outros dois, no 20º e no 24º BPM. A projeção passa de 329 para 346 PMs. A coluna de necessidade pesquisada preserva 1.644 PMs.
 
 A pesquisa de 10/11/2026 fixa a necessidade anterior de cada unidade. A série de movimentações que alimentou a pesquisa fechou em 30/09, exceto no BPGEP, com posição de 04/11. A atualização considera registros a partir do dia seguinte a cada fechamento até 10/12, inclusive. As 2.047 entradas das 53 unidades incluem os 1.491 classificados uma vez. As 569 saídas são debitadas nas origens. Os totais representam movimentos nas unidades estudadas, inclusive entre elas.
 
-Para cada unidade calculamos o saldo de entradas menos saídas. A necessidade projetada é a necessidade pesquisada menos esse saldo, com mínimo de zero. A soma é feita depois desse cálculo, inclusive nas nove unidades do BPRAIO. A necessidade de 1.644 passa a 329. A redução líquida é de 1.315 PMs. As especializadas ficam separadas dos CRPMs. A apresentação de todos os classificados continua a confirmar.
+Para cada unidade calculamos o saldo de entradas menos saídas. A necessidade projetada é a necessidade revisada menos esse saldo, com mínimo de zero. A soma é feita depois desse cálculo, inclusive nas nove unidades do BPRAIO. A necessidade de 1.644 passa a 346. A redução líquida é de 1.298 PMs. As especializadas ficam separadas dos CRPMs. A apresentação de todos os classificados continua a confirmar.
 
-O efetivo ativo vem diretamente do relatório de 10/12. Cada uma das 261 linhas consolidadas entra em apenas uma unidade. Somar o saldo ao efetivo ativo repetiria movimentos já incorporados. Na tabela, o campo de perdas mantém o critério administrativo e o saldo acumulado. A reestruturação usa a média dos efetivos ativos em cada CRPM, arredondada para cima, e os ajustes do estudo. O cálculo das 317 vagas de reestruturação é independente da projeção de 329, pois a pesquisa já incluía a reestruturação original.
+O efetivo ativo vem diretamente do relatório de 10/12. Cada uma das 261 linhas consolidadas entra em apenas uma unidade. Somar o saldo ao efetivo ativo repetiria movimentos já incorporados. Na tabela, o campo de perdas mantém o critério administrativo e o saldo acumulado. A reestruturação usa a média dos efetivos ativos em cada CRPM, arredondada para cima, e os ajustes do estudo. O cálculo das 317 vagas de reestruturação é independente da projeção de 346, pois a pesquisa já incluía a reestruturação original.
 
 O projeto 2027–2030 mantém sua metodologia de somar os saldos negativos acumulados dos BPMs. Após atualizar as movimentações, os saldos negativos do 10º, 3º e 1º BPM correspondem a 27, 12 e 2 PMs. Aos 41 do POG somam-se as metas de implantação de 110 na Pronta-Resposta e 50 no BPTUR, mais 912 do RAIO e 360 do COPAC. A projeção é de 1.473 PMs. A entrada em uma unidade não comprova a destinação a uma companhia prevista.
 

@@ -1,16 +1,20 @@
 # Painel de Apresentação PMCE
 
-## Atualização de 18/12/2026
+## Atualização de 22/12/2026
 
-A análise situacional usa a posição de efetivo ativo de 10/12/2026 e a projeção de necessidade por unidade. A pesquisa original de **1.644 PMs** passa para **329 PMs**. O total projetado inclui 185 nos 34 BPMs e 144 nas 19 unidades especializadas. A apresentação dos classificados ainda depende de confirmação.
+O estudo de perdas reúne **1.244 registros**. Dos 409 lançamentos de janeiro a novembro da relação de 2026, foram retiradas 12 repetições. Os 397 processos conciliados incluem 113 pedidos de exoneração e 284 de demissão. Com os 80 registros agregados de 2025, os indicadores passam a 177 e 300. As 767 promoções requeridas permanecem inalteradas.
+
+Um registro sem NUP foi conciliado com a relação anterior pela identificação, tipo, unidade e data. A contagem segue a seção da fonte e inclui pedidos com NUP de anos anteriores. O agregado de 2025 não permite descartar sobreposição individual. Pedidos iniciados não comprovam desligamento efetivo.
+
+A análise situacional usa a posição de efetivo ativo de 10/12/2026 e a projeção de necessidade por unidade. A pesquisa original de **1.644 PMs** passa para **346 PMs**. O total projetado inclui 197 nos 34 BPMs e 149 nas 19 unidades especializadas. A apresentação dos classificados ainda depende de confirmação.
 
 | Grupo | Ativos em 10/12 | Entradas | Saídas | Saldo do período | Necessidade pesquisada | Necessidade projetada |
 |---|---:|---:|---:|---:|---:|---:|
-| 34 BPMs | 10.013 | 1.854 | 513 | +1.341 | 1.471 | 185 |
-| 19 especializadas | 6.676 | 193 | 56 | +137 | 173 | 144 |
-| Total das unidades | 16.689 | 2.047 | 569 | +1.478 | 1.644 | 329 |
+| 34 BPMs | 10.013 | 1.854 | 513 | +1.341 | 1.471 | 197 |
+| 19 especializadas | 6.676 | 193 | 56 | +137 | 173 | 149 |
+| Total das unidades | 16.689 | 2.047 | 569 | +1.478 | 1.644 | 346 |
 
-A reestruturação dos nove batalhões passa de 410 para 317 PMs ao atualizar as médias dos CRPMs. A projeção do projeto 2027–2030 passa de 1.986 para 1.473 PMs. Esses dois recortes têm critérios próprios e não se somam à necessidade de 329. A base administrativa de perdas continua com 1.218 registros. Consulte a [memória de cálculo](ALOCACAO_NOVOS_SOLDADOS.md).
+A reestruturação dos nove batalhões passa de 410 para 317 PMs ao atualizar as médias dos CRPMs. A projeção do projeto 2027–2030 passa de 1.986 para 1.473 PMs. Esses dois recortes têm critérios próprios e não se somam à necessidade de 346. Consulte a [memória de cálculo](ALOCACAO_NOVOS_SOLDADOS.md).
 
 ## Histórico das versões anteriores
 

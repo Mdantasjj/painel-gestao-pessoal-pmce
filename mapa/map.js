@@ -564,6 +564,7 @@ function battalionTooltip(properties) {
       <div><span>Reestruturação</span><strong>${properties.reestruturacao ? formatNumber(properties.reestruturacao) : '—'}</strong></div>
       <div><span>Requeridas 2025</span><strong>${formatNumber(properties.requeridas_2025)}</strong></div>
       <div><span>Requeridas 2026</span><strong>${formatNumber(properties.requeridas_2026)}</strong></div>
+      <div><span>Acréscimo por pedidos</span><strong>${formatNumber(properties.acrescimo_pedidos)}</strong></div>
       <div><span>Entradas</span><strong>${formatNumber(properties.entradas)}</strong></div>
       <div><span>Saídas</span><strong>${formatNumber(properties.saidas)}</strong></div>
     </div>
@@ -987,7 +988,7 @@ async function initialize() {
       fetch('data/tempos-medios-2026.json'),
       fetch('data/municipios-ceara-2026.geojson'),
       fetch('data/bairros-fortaleza.geojson'),
-      fetch('data/batalhoes-situacao.geojson?v=situacional-20261218'),
+      fetch('data/batalhoes-situacao.geojson?v=pedidos-20261222'),
       fetch('data/favelas-comunidades-urbanas-ceara-2022.geojson')
     ]);
     if (responses.some((response) => !response.ok)) throw new Error('Falha ao obter os dados geográficos.');

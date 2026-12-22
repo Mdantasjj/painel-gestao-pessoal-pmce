@@ -380,6 +380,96 @@
       }
     ]
   },
+  "exitReview": {
+    "through": "2026-11-30",
+    "baselineId": "necessidade-20261110",
+    "units": [
+      {
+        "unitId": "11º BPM",
+        "exonerations": 0,
+        "dismissals": 1,
+        "needDelta": 1
+      },
+      {
+        "unitId": "12º BPM",
+        "exonerations": 1,
+        "dismissals": 0,
+        "needDelta": 1
+      },
+      {
+        "unitId": "19º BPM",
+        "exonerations": 2,
+        "dismissals": 0,
+        "needDelta": 2
+      },
+      {
+        "unitId": "1º BPM",
+        "exonerations": 0,
+        "dismissals": 2,
+        "needDelta": 2
+      },
+      {
+        "unitId": "20º BPM",
+        "exonerations": 1,
+        "dismissals": 0,
+        "needDelta": 1
+      },
+      {
+        "unitId": "21º BPM",
+        "exonerations": 2,
+        "dismissals": 0,
+        "needDelta": 2
+      },
+      {
+        "unitId": "22º BPM",
+        "exonerations": 1,
+        "dismissals": 0,
+        "needDelta": 1
+      },
+      {
+        "unitId": "24º BPM",
+        "exonerations": 0,
+        "dismissals": 1,
+        "needDelta": 1
+      },
+      {
+        "unitId": "31º BPM",
+        "exonerations": 1,
+        "dismissals": 0,
+        "needDelta": 0
+      },
+      {
+        "unitId": "3º BPM",
+        "exonerations": 1,
+        "dismissals": 0,
+        "needDelta": 1
+      },
+      {
+        "unitId": "6º BPM",
+        "exonerations": 2,
+        "dismissals": 0,
+        "needDelta": 2
+      },
+      {
+        "unitId": "RAIO - 2º BPM",
+        "exonerations": 1,
+        "dismissals": 0,
+        "needDelta": 1
+      },
+      {
+        "unitId": "BPMA",
+        "exonerations": 1,
+        "dismissals": 0,
+        "needDelta": 1
+      },
+      {
+        "unitId": "BPTUR",
+        "exonerations": 1,
+        "dismissals": 2,
+        "needDelta": 3
+      }
+    ]
+  },
   "movements": {
     "through": "2026-12-10",
     "start": "2026-10-01",

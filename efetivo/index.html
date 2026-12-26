@@ -31,7 +31,6 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;justify-c
 button:hover{background:#dfebf3}button:focus-visible,input:focus-visible{outline:3px solid #ea9a24;outline-offset:2px}
 #open{background:var(--navy);color:white;margin-top:clamp(24px,4vh,46px);width:100%;padding:15px 0;font-size:1.1rem}
 #open:hover{background:var(--blue)}
-footer{background:var(--muted);padding:26px 0;color:var(--gray)}footer b{display:block;color:var(--navy);font-size:1.07rem;margin-bottom:6px;font-weight:600}
 dialog{color:inherit;border:none;border-radius:18px;padding:0;width:min(880px,94vw);height:min(85svh,820px);max-height:96svh;max-width:100vw;box-shadow:0 12px 80px #09213838}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#071f35aa}body:has(dialog[open]){overflow:hidden}
@@ -55,7 +54,6 @@ tbody tr:hover{background:#f5f9fb}th button{margin-left:auto;min-height:24px;pad
  .overview{display:flex;flex-direction:column;gap:25px}.ring{width:min(60vw,250px)}.summary{width:100%}main{padding:26px 0}
  .center b{font-size:clamp(1.8rem,8.5vw,2.5rem)}.center{font-size:.98rem}.center span{font-size:.75rem}
  .group h2{font-size:1.2rem}.row{margin-top:6px;font-size:.93rem}.row b{font-size:clamp(1.9rem,8vw,2.55rem);margin:0}.group+.group{padding-top:15px;margin-top:15px}
- footer{font-size:.91rem;padding:20px 0}footer b{font-size:.98rem}
  dialog{width:100%;height:100dvh;max-height:100dvh;border-radius:0}.title{padding:12px 14px}.title h2{font-size:1.22rem}.actions,.stats{padding:0 14px 12px}.filters button{padding:0 6px;font-size:.86rem}.stats{font-size:.88rem;gap:5px}
  th,td{padding:14px 10px;font-size:.87rem}td:first-child{overflow-wrap:anywhere}th:nth-child(2),td:nth-child(2){display:none}
 }
@@ -73,7 +71,6 @@ tbody tr:hover{background:#f5f9fb}th button{margin-left:auto;min-height:24px;pad
 <section class="group"><h2>Administrativo</h2><div class="row"><div><b id="adm"></b>policiais</div><div><b id="admPct"></b>do efetivo</div></div></section>
 <button type="button" id="open" aria-haspopup="dialog" aria-controls="detail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M14 9v11"/></svg>Detalhamento por unidade</button>
 </div></div></main>
-<footer><div class="wrap"><b>O grupo operacional inclui os 1.189 policiais da CAL e os 131 da CIOPAER.</b><p>Estimativa por unidade de lotação, com base no relatório de efetivo ativo de 10/12/2026.</p></div></footer>
 <dialog id="detail" aria-labelledby="heading">
 <div class="title"><h2 id="heading">Efetivo por unidade</h2><button id="close" aria-label="Fechar detalhamento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div class="actions">

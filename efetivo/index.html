@@ -8,14 +8,11 @@
 <style>
 *{box-sizing:border-box}
 :root{--navy:#102e49;--blue:#1458a0;--teal:#007f73;--gray:#486277;--line:#d7e1e8;--muted:#eff5f8;color:var(--navy);font:100%/1.4 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-body,h1,h2,p{margin:0}body{min-height:100svh;display:flex;flex-direction:column}
+body,h2,p{margin:0}body{min-height:100svh;display:flex;flex-direction:column}
 .wrap{width:min(85%,1100px);margin:auto}
-header{background:var(--navy);color:white;padding:clamp(24px,4vh,50px) 0}
-.top,.row,.title,.actions,.stats{display:flex;justify-content:space-between;align-items:center;gap:16px}
-.top strong{color:#a1e3d9;letter-spacing:.13em;text-transform:uppercase;font-size:clamp(.88rem,1.25vw,1.12rem)}
-time,button,h2{display:flex;align-items:center;gap:10px}
+.row,.title,.actions,.stats{display:flex;justify-content:space-between;align-items:center;gap:16px}
+button,h2{display:flex;align-items:center;gap:10px}
 svg{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-h1{font-size:clamp(2rem,3.9vw,3.25rem);line-height:1.17;letter-spacing:-.035em;margin-top:20px}
 main{display:flex;flex:1;align-items:center;padding:clamp(34px,6vh,84px) 0}
 .overview{display:grid;grid-template-columns:39% 53%;justify-content:space-between;align-items:center}
 .ring{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(white 0 .12%,var(--blue) .12% calc(var(--op) - .12%),white calc(var(--op) - .12%) calc(var(--op) + .12%),var(--teal) calc(var(--op) + .12%) 99.88%,white 99.88%);width:min(100%,420px);margin:auto}
@@ -50,7 +47,7 @@ td:nth-child(2){color:var(--gray)}td:nth-child(3){color:var(--blue)}tr.admin td:
 tbody tr:hover{background:#f5f9fb}th button{margin-left:auto;min-height:24px;padding:0;gap:5px}#empty{text-align:center;padding:36px 12px;color:var(--gray)}
 @media(max-width:850px){.wrap{width:90%}.overview{grid-template-columns:40% 55%}.actions{flex-direction:column;align-items:stretch;gap:12px}.filters button{flex:1}.search{flex:auto}th,td{padding:12px 14px}}
 @media(max-width:680px){
- .wrap{width:89%}.top{flex-wrap:wrap;gap:7px}.top strong{font-size:.82rem;letter-spacing:.09em}time{font-size:.87rem}h1{font-size:clamp(1.6rem,7vw,2.15rem);margin-top:13px}header{padding:21px 0}
+ .wrap{width:89%}
  .overview{display:flex;flex-direction:column;gap:25px}.ring{width:min(60vw,250px)}.summary{width:100%}main{padding:26px 0}
  .center b{font-size:clamp(1.8rem,8.5vw,2.5rem)}.center{font-size:.98rem}.center span{font-size:.75rem}
  .group h2{font-size:1.2rem}.row{margin-top:6px;font-size:.93rem}.row b{font-size:clamp(1.9rem,8vw,2.55rem);margin:0}.group+.group{padding-top:15px;margin-top:15px}
@@ -60,11 +57,7 @@ tbody tr:hover{background:#f5f9fb}th button{margin-left:auto;min-height:24px;pad
 </style>
 </head>
 <body>
-<header><div class="wrap">
-<div class="top"><strong>Polícia Militar do Ceará</strong><time datetime="2026-12-10"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></svg>10 de dezembro de 2026</time></div>
-<h1>Efetivo ativo por área de atuação</h1>
-</div></header>
-<main><div class="overview wrap">
+<main aria-label="Efetivo ativo da PMCE por área de atuação"><div class="overview wrap">
 <div class="ring"><div class="center"><span>Total</span><b id="total"></b>policiais</div></div>
 <div class="summary">
 <section class="group"><h2>Operacional</h2><div class="row"><div><b id="op"></b>policiais</div><div><b id="opPct"></b>do efetivo</div></div></section>

@@ -91,8 +91,24 @@ const directOffices={
   "CPO": "Célula de Promoção dos Oficiais",
   "CPP": "Célula de Promoção de Praças"
 };
-// Apenas a sigla exata da unidade de lotação determina o grupo, sem herdar a classificação do superior.
-const units=assignments.map(([name,num,parent])=>[name,num,Number(Object.hasOwn(directOffices,name)),parent]);
+// Vínculos intermediários sem linha de efetivo próprio na base de 10/12.
+// Organograma PMCE, itens 26.1 e 28.3: https://www.pm.ce.gov.br/organograma-pmce/
+const superior=new Map([['CEAP','DS'],['CEMS','COGEIC']]);
+for(const [name,,parent] of assignments)superior.set(name,parent);
+function administrativeOffice(name){
+ const visited=new Set();
+ for(let current=name;current&&!visited.has(current);current=superior.get(current)){
+   if(/^(CAL|CIOPS|CIOPAER)(-|$)/.test(current))return null;
+   if(Object.hasOwn(directOffices,current))return current;
+   if(superior.get(current)==='SEPAD')return null;
+   visited.add(current);
+ }
+ return null;
+}
+const units=assignments.map(([name,num,parent])=>{
+ const office=administrativeOffice(name);
+ return [name,num,Number(office!==null),parent,office];
+});
 const el=id=>document.getElementById(id);
 const number=n=>n.toLocaleString('pt-BR');
 const count=items=>items.reduce((n,item)=>n+item[1],0);
@@ -109,20 +125,21 @@ let group=-1,descending=true;
 const filters=document.querySelectorAll('[data-f]');
 function render(){
  const q=norm(el('query').value);
- const data=units.filter(([name,,area])=>(group<0||group===area)&&
-   (norm(name).includes(q)||(area===1&&norm(directOffices[name]).includes(q))));
+ const byOffice=Object.hasOwn(directOffices,q);
+ const data=units.filter(([name,,area,,office])=>(group<0||group===area)&&
+   (byOffice ? office===q : norm(name).includes(q)||(office&&norm(directOffices[office]).includes(q))));
  if(!descending)data.sort((a,b)=>a[1]-b[1]);
  const n=count(data);
  el('count').textContent=number(data.length)+(data.length===1?' unidade':' unidades');
  el('sum').textContent=number(n)+(n===1?' policial':' policiais');
  el('empty').hidden=!!data.length;
- el('rows').replaceChildren(...data.map(([name,num,admin,parent])=>{
+ el('rows').replaceChildren(...data.map(([name,num,admin,parent,office])=>{
    const tr=document.createElement('tr');
    if(admin)tr.className='admin';
    [name,parent,admin?'Administrativo':'Operacional',number(num)].forEach(value=>{tr.insertCell().textContent=value});
    if(admin){
      const desc=document.createElement('small');
-     desc.textContent=directOffices[name];
+     desc.textContent=office===name ? directOffices[office] : 'Vínculo administrativo: '+office;
      tr.cells[0].append(desc);
    }
    return tr;

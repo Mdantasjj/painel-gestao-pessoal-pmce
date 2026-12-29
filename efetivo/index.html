@@ -9,11 +9,11 @@
 *{box-sizing:border-box}
 :root{--navy:#102e49;--blue:#1458a0;--teal:#007f73;--gray:#486277;--line:#d7e1e8;--muted:#eff5f8;color:var(--navy);font:100%/1.4 "Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
 body,h2,p{margin:0}body{min-height:100svh;display:flex;flex-direction:column}
-.wrap{width:min(85%,1100px);margin:auto}
+.wrap{width:min(91%,1100px);margin:auto}
 .row,.title,.actions,.stats{display:flex;justify-content:space-between;align-items:center;gap:16px}
 button,h2{display:flex;align-items:center;gap:10px}
 svg{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
-main{display:flex;flex:1;align-items:center;padding:clamp(34px,6vh,84px) 0}
+main{display:flex;flex:1;align-items:center;padding:clamp(16px,4vh,48px) 0}
 .overview{display:grid;grid-template-columns:39% 53%;justify-content:space-between;align-items:center}
 .ring{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:conic-gradient(white 0 .12%,var(--blue) .12% calc(var(--op) - .12%),white calc(var(--op) - .12%) calc(var(--op) + .12%),var(--teal) calc(var(--op) + .12%) 99.88%,white 99.88%);width:min(100%,420px);margin:auto}
 .center{aspect-ratio:1;width:69%;border-radius:50%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray);font-size:clamp(1rem,1.7vw,1.5rem)}
@@ -28,7 +28,7 @@ button,input{font:inherit;color:inherit}button{border:0;cursor:pointer;justify-c
 button:hover{background:#dfebf3}button:focus-visible,input:focus-visible{outline:3px solid #ea9a24;outline-offset:2px}
 #open{background:var(--navy);color:white;margin-top:clamp(24px,4vh,46px);width:100%;padding:15px 0;font-size:1.1rem}
 #open:hover{background:var(--blue)}
-dialog{color:inherit;border:none;border-radius:18px;padding:0;width:min(880px,94vw);height:min(85svh,820px);max-height:96svh;max-width:100vw;box-shadow:0 12px 80px #09213838}
+dialog{color:inherit;border:none;border-radius:18px;padding:0;width:min(1200px,96vw);height:min(85svh,820px);max-height:96svh;max-width:100vw;box-shadow:0 12px 80px #09213838}
 dialog[open]{display:flex;flex-direction:column}
 dialog::backdrop{background:#071f35aa}body:has(dialog[open]){overflow:hidden}
 .title{padding:22px 26px 16px}.title h2{font-size:1.55rem}
@@ -55,29 +55,528 @@ tbody tr:hover{background:#f5f9fb}th button{margin-left:auto;min-height:24px;pad
  th,td{padding:14px 10px;font-size:.87rem}td:first-child{overflow-wrap:anywhere}th:nth-child(2),td:nth-child(2){display:none}
 }
 td small{display:block;font-weight:400;font-size:.87rem;line-height:1.4;color:var(--gray);margin-top:4px}
+[hidden]{display:none!important}
+
+
+.views{display:flex;gap:14px;align-items:stretch}
+.views .base{display:grid;grid-template-columns:1fr 1fr 1.23fr 1fr;flex:1;gap:4px;background:var(--muted);border-radius:14px;padding:5px}
+.views button{flex-direction:column;gap:3px;padding:10px 7px;color:var(--gray);font-size:.92rem;line-height:1.3}
+.views button b{font-size:1.32rem;color:var(--navy)}
+.views button[aria-pressed=true]{background:var(--navy);color:white}
+.views button[aria-pressed=true] b{color:white}
+.views .separate{border:1px solid #bdcdd8;padding:10px 20px;border-radius:14px}
+#context{font-size:.96rem;color:var(--gray);text-align:center;margin:14px 0 clamp(26px,5vh,62px)}
+.center span{font-size:.7em;letter-spacing:.07em;max-width:90%;text-align:center}
+.row div:last-child{max-width:62%}
+
+.title p{font-size:.89rem;color:var(--gray)}
+.ranking{display:flex;gap:8px;align-items:center;color:var(--navy);font-weight:600;font-size:.92rem;padding:6px 12px;background:var(--muted);border:1px solid var(--line)}
+.ranking[aria-pressed=true]{background:var(--navy);color:#fff}
+.search{min-width:150px}
+.stats{flex-wrap:wrap;gap:6px 12px}
+th,td{padding:12px 10px;text-align:right}
+th:first-child,td:first-child{padding-left:20px;text-align:left;min-width:180px;max-width:270px}
+th:nth-child(2),td:nth-child(2),th:nth-child(3),td:nth-child(3){text-align:left}
+th:last-child,td:last-child{padding-right:20px}
+th{vertical-align:middle;z-index:2;font-size:.86rem}
+th button{font-size:inherit;line-height:1.28;max-width:112px;text-align:right;gap:3px;padding:4px 0}
+th button svg{width:1em;height:1em}
+th button:hover{background:transparent;text-decoration:underline}
+th[aria-sort]{color:var(--blue)}
+td.metric{background:#edf6fc;font-weight:700;color:var(--navy)}
+th.metric{background:#d7eafa}
+td:last-child{font-weight:400}
+tr.admin td.metric{color:#006559;background:#e6f6f2}
+td small{font-size:.82rem}
+thead th:first-child,tbody td:first-child{position:sticky;left:0;box-shadow:1px 0 var(--line)}
+thead th:first-child{z-index:3}
+tbody td:first-child{background:white;z-index:1;overflow-wrap:anywhere}
+#detail .scroll{border-top:1px solid var(--line)}
+@media(max-width:1000px){
+ .actions{flex-wrap:wrap;gap:10px}
+ .views .separate{padding:8px}
+ .views button{font-size:.89rem}
+}
+@media(max-width:850px){
+ .views{gap:6px}
+ .views .base{grid-template-columns:repeat(2,1fr)}
+ .views .separate{max-width:24%}
+ .views button{padding:6px 3px;gap:0}
+ .views button b{font-size:1.1rem}
+ .actions{display:grid;grid-template-columns:1fr auto}
+ .filters{grid-column:1/-1}
+ .ranking{font-size:.85rem}
+ .scroll table{min-width:920px}
+}
+@media(max-width:680px){
+ .views{display:grid;grid-template-columns:1fr}
+ .views .separate{flex-direction:row;gap:12px;max-width:none;padding:4px 8px;min-height:38px;border-radius:10px}
+ .views button{font-size:.84rem}
+ .views .base{grid-template-columns:1fr 1.15fr}
+ #context{font-size:.86rem;margin:10px 0 18px}
+ .ring{width:min(52vw,226px)}
+ .center span{font-size:.66rem;max-width:86%}
+ .center b{font-size:clamp(1.6rem,7.3vw,2.35rem)}
+ .overview{gap:20px}
+ .row{font-size:.87rem}
+ .row b{font-size:clamp(1.75rem,7.7vw,2.5rem)}
+ #open{margin-top:20px;font-size:1rem}
+ dialog{width:100%}
+ .title p{font-size:.8rem}
+ .actions{gap:7px}
+ .search{padding:0 7px;min-width:0;gap:5px;height:44px}
+ .ranking{font-size:.8rem;padding:5px 7px;max-width:124px;line-height:1.15}
+ .stats{font-size:.83rem}
+ .scroll table{min-width:740px}
+ th:first-child,td:first-child{padding-left:10px;width:122px;min-width:122px;max-width:122px}
+ td small{font-size:.75rem}
+ th,td{padding:11px 7px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .title{padding-block:5px}.actions,.stats{padding-bottom:5px}.title p{display:none}
+ .actions{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center}
+}
+@media(min-width:681px){tr:not(.admin) td .sub{display:none}}
 </style>
 </head>
 <body>
-<main aria-label="Efetivo ativo da PMCE por área de atuação"><div class="overview wrap">
-<div class="ring"><div class="center"><span>Total</span><b id="total"></b>policiais</div></div>
+<main aria-label="Efetivo da PMCE por área de atuação">
+<div class="wrap">
+<div class="views" role="group" aria-label="Consultar por situação">
+<div class="base">
+<button data-view="total" aria-pressed="true">Efetivo total<b></b></button>
+<button data-view="available" aria-pressed="false">Disponíveis<b></b></button>
+<button data-view="temp" aria-pressed="false">Indisp. temporários<b></b></button>
+<button data-view="light" aria-pressed="false">Serviços leves<b></b></button>
+</div>
+<button class="separate" data-view="perm" aria-pressed="false">Indisp. definitivos<b></b></button>
+</div>
+<p id="context" aria-live="polite"></p>
+<div class="overview">
+<div class="ring"><div class="center"><span id="viewName"></span><b id="total"></b>policiais</div></div>
 <div class="summary">
-<section class="group"><h2>Operacional</h2><div class="row"><div><b id="op"></b>policiais</div><div><b id="opPct"></b>do efetivo</div></div></section>
-<section class="group"><h2>Administrativo</h2><div class="row"><div><b id="adm"></b>policiais</div><div><b id="admPct"></b>do efetivo</div></div></section>
+<section class="group"><h2>Operacional</h2><div class="row"><div><b id="op"></b>policiais</div><div><b id="opPct"></b><span class="basis"></span></div></div></section>
+<section class="group"><h2>Administrativo</h2><div class="row"><div><b id="adm"></b>policiais</div><div><b id="admPct"></b><span class="basis"></span></div></div></section>
 <button type="button" id="open" aria-haspopup="dialog" aria-controls="detail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M14 9v11"/></svg>Detalhamento por unidade</button>
-</div></div></main>
+</div></div></div></main>
 <dialog id="detail" aria-labelledby="heading">
-<div class="title"><h2 id="heading">Efetivo por unidade</h2><button id="close" aria-label="Fechar detalhamento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+<div class="title"><div><h2 id="heading">Efetivo por unidade</h2><p>28/12/2026 às 14h27 · Indisponíveis definitivos fora do efetivo total</p></div><button id="close" aria-label="Fechar detalhamento"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
 <div class="actions">
 <div class="filters" role="group" aria-label="Filtrar por grupo"><button data-f="-1" aria-pressed="true">Todas</button><button data-f="0" aria-pressed="false">Operacional</button><button data-f="1" aria-pressed="false">Administrativo</button></div>
 <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="Buscar unidade" aria-label="Buscar unidade" autocomplete="off"></label>
+<button class="ranking" id="rank" aria-pressed="false" title="Ordenar pela proporção de indisponíveis temporários na unidade">Maior % de indisponíveis temporários</button>
 </div>
 <div class="stats" aria-live="polite"><span id="count"></span><b id="sum"></b></div>
 <div class="scroll" tabindex="0" aria-label="Lista de unidades">
-<table aria-label="Efetivo por unidade de lotação"><thead><tr><th>Unidade</th><th>Superior</th><th>Grupo</th><th id="order" aria-sort="descending"><button id="sort">Policiais <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></th></tr></thead><tbody id="rows"></tbody></table>
+<table aria-label="Efetivo por unidade de lotação"><thead><tr id="columns"></tr></thead><tbody id="rows"></tbody></table>
 <p id="empty" hidden>Nenhuma unidade encontrada.</p>
 </div></dialog>
 <script>
-const assignments=[["CAL",1189,"COGEIC"],["CGP",465,"DPGI"],["1ªCPG",419,"QCG"],["2ªCIA/BPRE",355,"BPRE"],["1ªCIA/1ºBPRAIO",279,"1ºBPRAIO"],["1ªCIA/2ºBPM",233,"2ºBPM"],["1ªCIA/5ºBPM",228,"5ºBPM"],["1ªCIA/BPTUR",226,"BPTUR"],["1ªCIA/8ºBPM",207,"8ºBPM"],["3ªCPG",206,"QCG"],["1ªCIA/11ºBPM",203,"11ºBPM"],["2ªCIA/21ºBPM",203,"21ºBPM"],["1ªCIA/18ºBPM",199,"18ºBPM"],["1ªCIA/BPRE",199,"BPRE"],["1ªCIA/12ºBPM",195,"12ºBPM"],["1ªCIA/14ºBPM",194,"14ºBPM"],["1ªCIA/1ºBPM",184,"1ºBPM"],["1ªCIA/17ºBPM",176,"17ºBPM"],["1ªCIA/32ºBPM",164,"32ºBPM"],["1ªCIA/29ºBPM",161,"29ºBPM"],["1ªCIA/BPMA",156,"BPMA"],["1ªCIA/4ºBPM",154,"4ºBPM"],["1ªCIA/7ºBPM",153,"7ºBPM"],["1ªCIA/2ºBPRAIO",151,"2ºBPRAIO"],["1ªCIA/24ºBPM",150,"24ºBPM"],["1ªCIA/30ºBPM",150,"30ºBPM"],["2ªCIA/17ºBPM",147,"17ºBPM"],["2ªCIA/18ºBPM",147,"18ºBPM"],["2ªCIA/1ºBPRAIO",145,"1ºBPRAIO"],["2CIA/BPCHOQ-GPA",145,"1BPCHOQUE-CDC"],["1ªCIA/16ºBPM",144,"16ºBPM"],["3ªCIA/1ºBPRAIO",141,"1ºBPRAIO"],["3ªCIA/2ºBPM",141,"2ºBPM"],["1ªCIA/10ºBPM",139,"10ºBPM"],["1ªCIA/BPGEP",138,"BPGEP"],["1ªCIA/15ºBPM",137,"15ºBPM"],["2ªCIA/19ºBPM",136,"19ºBPM"],["1ªCIA/26ºBPM",135,"26ºBPM"],["1ªCIA/19ºBPM",132,"19ºBPM"],["2ªCIA/14ºBPM",130,"14ºBPM"],["1ªCIA/20ºBPM",129,"20ºBPM"],["3ªCIA/19ºBPM",129,"19ºBPM"],["2ªCIA/24ºBPM",127,"24ºBPM"],["1ªCIA/27ºBPM",124,"27ºBPM"],["1ªCIA/34ºBPM",123,"34ºBPM"],["4ªCIA/3ºBPM",120,"3ºBPM"],["1ªCIA/22ºBPM",119,"22ºBPM"],["2ªCIA/20ºBPM",119,"20ºBPM"],["1ªCIA/25ºBPM",117,"25ºBPM"],["1ªCIA/31ºBPM",117,"31ºBPM"],["1ªCIA/BEPI",117,"4BPCHOQUE-BEPI"],["2ªCIA/16ºBPM",117,"16ºBPM"],["1ªCIA/23ºBPM",115,"23ºBPM"],["2ªCIA/BPGEP",115,"BPGEP"],["1ªCIA/33ºBPM",110,"33ºBPM"],["2ªCIA/26ºBPM",109,"26ºBPM"],["2ªCIA/2ºBPM",107,"2ºBPM"],["1ªCIA/COPAC",105,"COPAC"],["3ªCIA/11ºBPM",105,"11ºBPM"],["3ªCIA/20ºBPM",105,"20ºBPM"],["1ªCIA/6ºBPM",104,"6ºBPM"],["2ªCIA/12ºBPM",103,"12ºBPM"],["2ªCIA/1ºBPM",103,"1ºBPM"],["1ªCIA/9ºBPM",101,"9ºBPM"],["5ºCRPM",101,"DPGO"],["2ªCIA/COTAM",100,"2BPCHOQUE-COTAM"],["3CIA/BPCHOQ-PE",100,"1BPCHOQUE-CDC"],["1ªCIA/21ºBPM",98,"21ºBPM"],["2ªCIA/11ºBPM",98,"11ºBPM"],["3ªCIA/BPTUR",98,"BPTUR"],["3ªCIA/7ºBPM",96,"7ºBPM"],["1ªCIA/28ºBPM",95,"28ºBPM"],["2ªCPG",95,"QCG"],["4BPCHOQUE-BEPI",94,"CPCHOQUE"],["3ªCIA/BEPI",93,"4BPCHOQUE-BEPI"],["CIOPAER-FORT",91,"SEPAD"],["2ªCIA/6ºBPRAIO",89,"6ºBPRAIO"],["3ªCIA/9ºBPM",89,"9ºBPM"],["4ªCIA/BEPI",89,"4BPCHOQUE-BEPI"],["1ªCIA/3ºBPM",88,"3ºBPM"],["2ªCIA/22ºBPM",88,"22ºBPM"],["2ªCIA/29ºBPM",88,"29ºBPM"],["2ªCIA/6ºBPM",87,"6ºBPM"],["3ªCIA/6ºBPM",87,"6ºBPM"],["2ªCIA/15ºBPM",86,"15ºBPM"],["2ªCIA/BEPI",86,"4BPCHOQUE-BEPI"],["2BPCHOQUE-COTAM",85,"CPCHOQUE"],["3ºBPM",85,"3ºCRPM"],["3ªCIA/COPAC",83,"COPAC"],["5ªCIA/BPGEP",82,"BPGEP"],["2ªCIA/23ºBPM",80,"23ºBPM"],["3ªCIA/3ºBPM",80,"3ºBPM"],["26ºBPM",79,"2ºCRPM"],["1ªCIA/5ºBPRAIO",78,"5ºBPRAIO"],["2ªCIA/3ºBPM",78,"3ºBPM"],["2ªCIA/8ºBPM",78,"8ºBPM"],["3ªCIA/16ºBPM",77,"16ºBPM"],["4ªCIA/BPTUR",76,"BPTUR"],["DS",76,"DPGI"],["2ºESQ/RPMONT",75,"RPMONT"],["2ªCIA/7ºBPM",74,"7ºBPM"],["COIN/SSPDS",74,"SEPAD"],["2ªCIA/COPAC",72,"COPAC"],["4ªCIA/23ºBPM",72,"23ºBPM"],["ASINT",72,"CMTE-GERAL"],["2ªCIA/4ºBPM",71,"4ºBPM"],["CGD",71,"SEPAD"],["1ªCIA/13ºBPM",70,"13ºBPM"],["1CIA/BPCHOQ-CDC",70,"1BPCHOQUE-CDC"],["2ªCIA/27ºBPM",70,"27ºBPM"],["4ªCIA/2ºBPM",70,"2ºBPM"],["CBMPM",70,"QCG"],["1ªCIA/4ºBPRAIO",68,"4ºBPRAIO"],["2ªCIA/28ºBPM",68,"28ºBPM"],["3ªCIA/5ºBPM",68,"5ºBPM"],["3ªCIA/BPGEP",67,"BPGEP"],["CCS",67,"QCG"],["CECOPE",66,"CGP"],["1ªCIA/3ºBPRAIO",65,"3ºBPRAIO"],["1ªCIA/COTAM",65,"2BPCHOQUE-COTAM"],["3ªCIA/23ºBPM",64,"23ºBPM"],["4ªCIA/9ºBPM",64,"9ºBPM"],["2ªCIA/30ºBPM",63,"30ºBPM"],["2ªCIA/34ºBPM",63,"34ºBPM"],["AESP",63,"SEPAD"],["2ªCIA/32ºBPM",62,"32ºBPM"],["1ºCOL/CCPM-GEF",61,"CCPM"],["2ªCIA/25ºBPM",61,"25ºBPM"],["2ªCIA/BPTUR",61,"BPTUR"],["4CIA/BPCHOQ",60,"1BPCHOQUE-CDC"],["2ªCIA/BPMA",56,"BPMA"],["CIOPS-FORT",56,"SEPAD"],["6ºBPM",55,"1ºCRPM"],["2ªCIA/9ºBPM",54,"9ºBPM"],["1ºESQ/RPMONT",51,"RPMONT"],["2ªCIA/31ºBPM",51,"31ºBPM"],["1ºCRPM",50,"DPGO"],["1PEL-1CIA/6RAIO",49,"1ªCIA/6ºBPRAIO"],["2ªCIA/7ºBPRAIO",49,"7ºBPRAIO"],["3ªCIA/6ºBPRAIO",49,"6ºBPRAIO"],["1ªCIA/7ºBPRAIO",47,"7ºBPRAIO"],["2ªCIA/5ºBPM",47,"5ºBPM"],["HPM",47,"DS"],["2ªCIA/10ºBPM",46,"10ºBPM"],["1ªCIA/8ºBPRAIO",45,"8ºBPRAIO"],["2ªCIA/5ºBPRAIO",45,"5ºBPRAIO"],["4ªCIA/BPGEP",45,"BPGEP"],["BPRE",44,"CPE"],["BPGEP",43,"CPE"],["1ªCIA/6ºBPRAIO",42,"6ºBPRAIO"],["2ºCOL/CCPM-CHMJ",42,"CCPM"],["5ªCIA/BPTUR",42,"BPTUR"],["CM",41,"SEPAD"],["COP",40,"DPGO"],["COPAC",40,"CPE"],["3ªCIA/3ºBPRAIO",39,"3ºBPRAIO"],["3ªCIA/5ºBPRAIO",38,"5ºBPRAIO"],["2ªCIA/33ºBPM",37,"33ºBPM"],["2PEL-1CIA/6RAIO",37,"1ªCIA/6ºBPRAIO"],["4ªCIA/6ºBPRAIO",37,"6ºBPRAIO"],["3ªCIA/13ºBPM",36,"13ºBPM"],["CPJMD",36,"SUBCMTE-GERAL"],["2ªCIA/BOPE-IT",35,"3BPCHOQUE-BOPE"],["COAFI",35,"DPGI"],["GIT",35,"SEPAD"],["34ºBPM",34,"4ºCRPM"],["5ªCIA/5ºBPRAIO",34,"5ºBPRAIO"],["CIOPS-JUAZ NOR",34,"SEPAD"],["COSOL/SSPDS",34,"SEPAD"],["1ªCIA/BOPE-OE",33,"3BPCHOQUE-BOPE"],["2ªCIA/13ºBPM",33,"13ºBPM"],["2ªCIA/3ºBPRAIO",33,"3ºBPRAIO"],["2ªCIA/4ºBPRAIO",33,"4ºBPRAIO"],["3ªCIA/7ºBPRAIO",33,"7ºBPRAIO"],["COGEIC",33,"DPGI"],["1PEL-2CIA/5RAIO",32,"2ªCIA/5ºBPRAIO"],["15ºBPM",31,"6ºCRPM"],["1ªCIA/9ºBPRAIO",31,"9ºBPRAIO"],["1PEL-1CIA/7RAIO",31,"1ªCIA/7ºBPRAIO"],["1PEL-4CIA/6RAIO",31,"4ªCIA/6ºBPRAIO"],["2PEL-2CIA/5RAIO",31,"2ªCIA/5ºBPRAIO"],["4ªCIA/5ºBPRAIO",31,"5ºBPRAIO"],["10ºBPM",30,"4ºCRPM"],["1PEL-1CIA/2RAIO",30,"1ªCIA/2ºBPRAIO"],["1PEL-1CIA/3RAIO",30,"1ªCIA/3ºBPRAIO"],["1PEL-2CIA/3RAIO",30,"2ªCIA/3ºBPRAIO"],["1PEL-3CIA/6RAIO",30,"3ªCIA/6ºBPRAIO"],["2PEL-4CIA/6RAIO",30,"4ªCIA/6ºBPRAIO"],["3ªCIA/BPMA",30,"BPMA"],["COLOG",30,"DPGI"],["2ªCIA/2ºBPRAIO",29,"2ºBPRAIO"],["2ªCIA/9ºBPRAIO",29,"9ºBPRAIO"],["3ªCIA/4ºBPRAIO",29,"4ºBPRAIO"],["NUGRR",29,"CPRR"],["27ºBPM",28,"3ºCRPM"],["3PEL-1CIA/7RAIO",28,"1ªCIA/7ºBPRAIO"],["AGCG",28,"CMTE-GERAL"],["CEMOT",28,"COLOG"],["11ºBPM",27,"7ºCRPM"],["1PEL-1CIA/8RAIO",27,"1ªCIA/8ºBPRAIO"],["1PEL-2CIA/9RAIO",27,"2ªCIA/9ºBPRAIO"],["2PEL-1CIA/8RAIO",27,"1ªCIA/8ºBPRAIO"],["5ªCIA/COPAC",27,"COPAC"],["14ºBPM",26,"6ºCRPM"],["17ºBPM",26,"1ºCRPM"],["1PEL-2CIA/2RAIO",26,"2ªCIA/2ºBPRAIO"],["1PEL-4CIA/4RAIO",26,"4ªCIA/4ºBPRAIO"],["1PEL-4CIA/5RAIO",26,"4ªCIA/5ºBPRAIO"],["2PEL-3CIA/3RAIO",26,"3ªCIA/3ºBPRAIO"],["3ºCOL/CCPM-TML",26,"CCPM"],["1PEL-2CIA/4RAIO",25,"2ªCIA/4ºBPRAIO"],["1PEL-3CIA/3RAIO",25,"3ªCIA/3ºBPRAIO"],["1PEL-3CIA/4RAIO",25,"3ªCIA/4ºBPRAIO"],["2PEL-1CIA/3RAIO",25,"1ªCIA/3ºBPRAIO"],["2PEL-2CIA/2RAIO",25,"2ªCIA/2ºBPRAIO"],["2PEL-3CIA/6RAIO",25,"3ªCIA/6ºBPRAIO"],["3PEL-4CIA/6RAIO",25,"4ªCIA/6ºBPRAIO"],["4ªCIA/COPAC",25,"COPAC"],["1PEL-1CIA/4RAIO",24,"1ªCIA/4ºBPRAIO"],["1PEL-2CIA/7RAIO",24,"2ªCIA/7ºBPRAIO"],["1PEL-2CIA/8RAIO",24,"2ªCIA/8ºBPRAIO"],["1PEL-5CIA/5RAIO",24,"5ªCIA/5ºBPRAIO"],["2ªCIA/8ºBPRAIO",24,"8ºBPRAIO"],["2PEL-4CIA/5RAIO",24,"4ªCIA/5ºBPRAIO"],["CIOPAER-JUAZ NO",24,"SEPAD"],["2PEL-3CIA/7RAIO",23,"3ªCIA/7ºBPRAIO"],["2PEL-4CIA/4RAIO",23,"4ªCIA/4ºBPRAIO"],["3PEL-1CIA/5RAIO",23,"1ªCIA/5ºBPRAIO"],["3PEL-1CIA/8RAIO",23,"1ªCIA/8ºBPRAIO"],["3PEL-2CIA/5RAIO",23,"2ªCIA/5ºBPRAIO"],["4PEL-2CIA/5RAIO",23,"2ªCIA/5ºBPRAIO"],["QCG",23,"SUBCMTE-GERAL"],["1PEL-1CIA/5RAIO",22,"1ªCIA/5ºBPRAIO"],["1PEL-3CIA/5RAIO",22,"3ªCIA/5ºBPRAIO"],["23ºBPM",22,"2ºCRPM"],["2PEL-2CIA/3RAIO",22,"2ªCIA/3ºBPRAIO"],["3PEL-2CIA/9RAIO",22,"2ªCIA/9ºBPRAIO"],["4ªCIA/4ºBPRAIO",22,"4ºBPRAIO"],["4PEL-2CIA/8RAIO",22,"2ªCIA/8ºBPRAIO"],["CCPM",22,"DPGI"],["COTIC",22,"DPGI"],["2ºCRPM",21,"DPGO"],["2PEL-3CIA/4RAIO",21,"3ªCIA/4ºBPRAIO"],["2PEL-5CIA/5RAIO",21,"5ªCIA/5ºBPRAIO"],["3PEL-1CIA/4RAIO",21,"1ªCIA/4ºBPRAIO"],["3PEL-1CIA/9RAIO",21,"1ªCIA/9ºBPRAIO"],["3PEL-2CIA/8RAIO",21,"2ªCIA/8ºBPRAIO"],["3PEL-3CIA/4RAIO",21,"3ªCIA/4ºBPRAIO"],["2PEL-1CIA/5RAIO",20,"1ªCIA/5ºBPRAIO"],["4ºCOL/CCPM-MJP",20,"CCPM"],["6ºCRPM",20,"DPGO"],["1PEL-1CIA/9RAIO",19,"1ªCIA/9ºBPRAIO"],["1PEL-3CIA/7RAIO",19,"3ªCIA/7ºBPRAIO"],["3PEL-4CIA/4RAIO",19,"4ªCIA/4ºBPRAIO"],["BPTUR",19,"CPE"],["CIOPS-SOBRAL",19,"SEPAD"],["28ºBPM",18,"3ºCRPM"],["2PEL-1CIA/9RAIO",18,"1ªCIA/9ºBPRAIO"],["2PEL-2CIA/8RAIO",18,"2ªCIA/8ºBPRAIO"],["COGEPRO",18,"DPGI"],["CPE",18,"DPGO"],["CEMBEL",17,"COLOG"],["2PEL-1CIA/4RAIO",16,"1ªCIA/4ºBPRAIO"],["ASSCOM",16,"CMTE-GERAL"],["SUBCMTE-GERAL",16,"SUBCMTE-GERAL"],["16ºBPM",15,"5ºCRPM"],["30ºBPM",15,"8ºCRPM"],["7ºCRPM",15,"DPGO"],["CESB",15,"DS"],["PGE",14,"SEPAD"],["4ºCRPM",13,"DPGO"],["CESUP",13,"COLOG"],["DFNSP",13,"SEPAD"],["DPGI",13,"DPGI"],["13ºBPM",12,"4ºCRPM"],["1ºBPRAIO",12,"CPRAIO"],["5ºBPM",12,"1ºCRPM"],["CEGPA",12,"COLOG"],["18ºBPM",11,"1ºCRPM"],["2PEL-2CIA/9RAIO",11,"2ªCIA/9ºBPRAIO"],["32ºBPM",11,"4ºCRPM"],["3ºCRPM",11,"DPGO"],["22ºBPM",10,"5ºCRPM"],["8ºCRPM",10,"DPGO"],["ASSJUR",10,"CMTE-GERAL"],["1BPCHOQUE-CDC",9,"CPCHOQUE"],["1ºBPM",9,"8ºCRPM"],["3BPCHOQUE-BOPE",9,"CPCHOQUE"],["CEAB",9,"DS"],["CODIP",9,"DPGI"],["SENASP",9,"SEPAD"],["7ºBPM",8,"3ºCRPM"],["9ºBPM",8,"8ºCRPM"],["NUGFPAG",8,"CFP"],["SUPESP",8,"SEPAD"],["2ºBPM",7,"4ºCRPM"],["BPMA",7,"CPE"],["CEAG",7,"DPGI"],["CIOPAER-QUIXADÁ",7,"SEPAD"],["CIOPAER-SOBRAL",7,"SEPAD"],["31ºBPM",6,"8ºCRPM"],["AJM",6,"SEPAD"],["CIOPS-CANINDÉ",6,"SEPAD"],["COPEM",6,"SEPAD"],["NUEPFE",6,"CEPE"],["OUVID",6,"CMTE-GERAL"],["19ºBPM",5,"5ºCRPM"],["21ºBPM",5,"1ºCRPM"],["24ºBPM",5,"6ºCRPM"],["25ºBPM",5,"6ºCRPM"],["29ºBPM",5,"7ºCRPM"],["33ºBPM",5,"4ºCRPM"],["BSP",5,"QCG"],["CIOPS-BATURITE",5,"SEPAD"],["CIOPS-CAMOCIM",5,"SEPAD"],["CIOPS-CRATEÚS",5,"SEPAD"],["CIOPS-EUSÉBIO",5,"SEPAD"],["COTIC/SSPDS",5,"SEPAD"],["CPCHOQUE",5,"DPGO"],["CPRAIO",5,"DPGO"],["NGPP",5,"CPRR"],["1ªCIA/BSP",4,"BSP"],["ASCOI",4,"CMTE-GERAL"],["CIOPS-TIANGUÁ",4,"SEPAD"],["CODES/SSPDS",4,"SEPAD"],["COPOL/SSPDS",4,"SEPAD"],["NUCP",4,"QCG"],["PEFOCE",4,"SEPAD"],["12ºBPM",3,"2ºCRPM"],["20ºBPM",3,"1ºCRPM"],["4ºBPRAIO",3,"CPRAIO"],["5ºBPRAIO",3,"CPRAIO"],["ABIPS",3,"SEPAD"],["CEARAPREV",3,"SEPAD"],["COGEP/SSPDS",3,"SEPAD"],["NUAB - NORTE",3,"CEAB"],["RPMONT",3,"CPCHOQUE"],["SEPAD",3,"CECOPE"],["SSPDS(SEDE)",3,"SEPAD"],["2ºBPRAIO",2,"CPRAIO"],["3ºBPRAIO",2,"CPRAIO"],["4ºBPM",2,"7ºCRPM"],["6ºBPRAIO",2,"CPRAIO"],["8ºBPM",2,"5ºCRPM"],["AAGS/SSPDS",2,"SEPAD"],["CFP",2,"CGP"],["CIOPAER-CRATEÚS",2,"SEPAD"],["CIOPS-QUIXADA",2,"SEPAD"],["COAF/SSPDS",2,"SEPAD"],["CPRR",2,"CGP"],["DPGO",2,"DPGO"],["DT-ITAIÇABA",2,"1ªCIA/30ºBPM"],["NUGEVE",2,"CFP"],["NUGP",2,"CECOPE"],["PREF-FORTALEZA",2,"SEPAD"],["7ºBPRAIO",1,"CPRAIO"],["8ºBPRAIO",1,"CPRAIO"],["9ºBPRAIO",1,"CPRAIO"],["AAPJ",1,"SEPAD"],["ASSCOM/SSPDS",1,"SEPAD"],["BPCHOQUE",1,"CPCHOQUE"],["CEAEI",1,"COGEIC"],["CEDINS",1,"CODIP"],["CEPE",1,"COGEPRO"],["CEPROC",1,"COGEPRO"],["CIOPS-ITAPIPOCA",1,"SEPAD"],["CMTE-GERAL",1,"CMTE-GERAL"],["CODIP/SSPDS",1,"SEPAD"],["DT-ACARAPE",1,"1ªCIA/29ºBPM"],["DT-ARNEIROZ",1,"1ªCIA/13ºBPM"],["DT-AURORA",1,"1ªCIA/2ºBPM"],["DT-CARIRIAÇU",1,"1ªCIA/2ºBPM"],["NUAB - INHAMUNS",1,"CEAB"],["NUAB - SC",1,"CEAB"],["NUAB - SUL",1,"CEAB"],["NUACFC",1,"CEAEI"],["NUADC",1,"COGEIC"],["NUDPC",1,"CEPROC"],["NUEGD-CGP",1,"CGP"],["NUEGD-COGEIC",1,"NUADC"],["NUEGD-CSASR",1,"CEAP"],["NUGAAED",1,"CECOPE"],["NUGEPECIT",1,"CECOPE"],["NUGEPP",1,"CEMS"],["PREF-BREJO SAN",1,"SEPAD"],["PREF-CAMOCIM",1,"SEPAD"],["PREF-FORQUILHA",1,"SEPAD"],["PREF-GRANJA",1,"SEPAD"],["PREF-IGUATU",1,"SEPAD"],["PREF-TAUA",1,"SEPAD"],["PREF-VIÇOSA CE",1,"SEPAD"],["SEXEC PGI",1,"SEPAD"],["TRF",1,"SEPAD"]];
+// Resumo, 28/12/2026. Apenas linhas de unidades, sem subtotais.
+// Unidade, superior, disponíveis, temporários, serviços leves, definitivos.
+const assignments=[
+ ["CMTE-GERAL","CMTE-GERAL",1,0,0,0],
+ ["AGCG","CMTE-GERAL",24,2,2,1],
+ ["ASSJUR","CMTE-GERAL",9,1,0,0],
+ ["ASSCOM","CMTE-GERAL",16,1,0,0],
+ ["ASINT","CMTE-GERAL",70,2,0,1],
+ ["ASCOI","CMTE-GERAL",4,0,0,1],
+ ["OUVID","CMTE-GERAL",6,0,0,0],
+ ["SUBCMTE-GERAL","SUBCMTE-GERAL",15,1,0,1],
+ ["QCG","SUBCMTE-GERAL",25,2,0,0],
+ ["CPJMD","SUBCMTE-GERAL",34,2,0,0],
+ ["CPP","SUBCMTE-GERAL",0,0,0,1],
+ ["NUCP","QCG",4,0,0,0],
+ ["CCS","QCG",46,20,2,3],
+ ["1ªCPG","QCG",412,6,1,1],
+ ["2ªCPG","QCG",91,3,1,7],
+ ["3ªCPG","QCG",203,3,0,5],
+ ["CBMPM","QCG",56,11,3,5],
+ ["BSP","QCG",4,0,1,0],
+ ["1ªCIA/BSP","BSP",1,2,1,0],
+ ["2ªCIA/BSP","BSP",1,0,0,0],
+ ["DPGI","DPGI",11,1,1,0],
+ ["CODIP","DPGI",8,0,0,0],
+ ["COLOG","DPGI",26,6,1,8],
+ ["COAFI","DPGI",30,5,0,0],
+ ["CGP","DPGI",292,32,2,101],
+ ["CCPM","DPGI",20,2,0,0],
+ ["COGEPRO","DPGI",17,2,0,0],
+ ["COGEIC","DPGI",25,2,2,8],
+ ["COTIC","DPGI",18,4,0,0],
+ ["CEAG","DPGI",4,2,1,0],
+ ["DS","DPGI",70,4,3,2],
+ ["CEDINS","CODIP",0,0,1,0],
+ ["CEGPA","COLOG",9,2,1,0],
+ ["CEMOT","COLOG",28,3,5,2],
+ ["CEMBEL","COLOG",13,3,1,3],
+ ["CESUP","COLOG",12,0,1,3],
+ ["NURAR","CEMBEL",0,0,0,1],
+ ["NUEGD-CGP","CGP",0,0,1,0],
+ ["CECOPE","CGP",31,26,2,344],
+ ["CPRR","CGP",2,0,0,1],
+ ["CFP","CGP",0,0,1,1],
+ ["NUGEPECIT","CECOPE",0,0,1,1],
+ ["NUGP","CECOPE",2,0,0,4],
+ ["NUGAAED","CECOPE",1,0,0,0],
+ ["SEPAD","CECOPE",3,0,0,0],
+ ["NUGRR","CPRR",16,10,2,1789],
+ ["NUGREF","CPRR",0,0,0,1],
+ ["NGPP","CPRR",2,1,2,1],
+ ["NUGEVE","CFP",1,0,1,0],
+ ["NUGFPAG","CFP",6,1,1,0],
+ ["1ºCOL/CCPM-GEF","CCPM",53,9,0,6],
+ ["2ºCOL/CCPM-CHMJ","CCPM",21,21,1,2],
+ ["3ºCOL/CCPM-TML","CCPM",24,2,0,6],
+ ["4ºCOL/CCPM-MJP","CCPM",19,1,0,1],
+ ["NUEGD-CSASR","CEAP",1,0,0,0],
+ ["NUAB - SUL","CEAB",1,0,0,0],
+ ["NUAB - NORTE","CEAB",3,0,0,0],
+ ["NUAB - SC","CEAB",1,0,0,1],
+ ["NUAB - INHAMUNS","CEAB",1,0,0,0],
+ ["CEPE","COGEPRO",0,1,0,0],
+ ["CEPROC","COGEPRO",1,0,0,0],
+ ["NUEPFE","CEPE",4,1,1,0],
+ ["NUDPC","CEPROC",0,1,0,0],
+ ["CAL","COGEIC",591,5,0,1],
+ ["NUADC","COGEIC",1,0,0,0],
+ ["CEAEI","COGEIC",1,0,0,0],
+ ["NUEGD-COGEIC","NUADC",1,0,0,0],
+ ["NUACFC","CEAEI",1,0,0,0],
+ ["NUGEPROS","CEMS",0,0,0,1],
+ ["NUGEPP","CEMS",1,0,0,0],
+ ["DPGO","DPGO",2,0,0,0],
+ ["COP","DPGO",36,4,0,3],
+ ["SEXEC PGI","SEPAD",1,0,0,0],
+ ["PREF-TAUA","SEPAD",1,0,0,0],
+ ["PREF-BREJO SAN","SEPAD",1,0,0,0],
+ ["PREF-FORTALEZA","SEPAD",2,0,0,0],
+ ["PREF-IGUATU","SEPAD",1,0,0,0],
+ ["AESP","SEPAD",61,2,0,0],
+ ["CIOPS-FORT","SEPAD",51,4,0,3],
+ ["CIOPAER-JUAZ NO","SEPAD",21,3,0,0],
+ ["CIOPAER-QUIXADÁ","SEPAD",6,1,0,0],
+ ["CIOPAER-SOBRAL","SEPAD",6,1,0,1],
+ ["CGD","SEPAD",65,5,0,11],
+ ["CIOPAER-FORT","SEPAD",80,11,0,2],
+ ["CM","SEPAD",38,3,0,3],
+ ["COIN/SSPDS","SEPAD",72,2,0,4],
+ ["CIOPS-SOBRAL","SEPAD",19,1,0,4],
+ ["COTIC/SSPDS","SEPAD",5,0,0,0],
+ ["COPEM","SEPAD",6,0,0,0],
+ ["PEFOCE","SEPAD",3,1,0,0],
+ ["CODES/SSPDS","SEPAD",3,1,0,0],
+ ["DFNSP","SEPAD",12,1,0,0],
+ ["HGPM","SEPAD",0,0,0,2],
+ ["COSOL/SSPDS","SEPAD",34,1,0,1],
+ ["GIT","SEPAD",32,3,0,0],
+ ["AJM","SEPAD",5,1,0,0],
+ ["PGE","SEPAD",7,7,0,3],
+ ["CIOPS-JUAZ NOR","SEPAD",30,4,0,2],
+ ["COAF/SSPDS","SEPAD",2,0,0,0],
+ ["COGEP/SSPDS","SEPAD",3,0,0,1],
+ ["PREF-GRANJA","SEPAD",1,0,0,0],
+ ["COPOL/SSPDS","SEPAD",3,1,0,0],
+ ["TRF","SEPAD",1,0,0,0],
+ ["ABIPS","SEPAD",3,0,0,0],
+ ["ASSCOM/SSPDS","SEPAD",1,0,0,0],
+ ["CODIP/SSPDS","SEPAD",0,0,1,1],
+ ["SENASP","SEPAD",10,0,0,0],
+ ["AAPJ","SEPAD",1,0,0,0],
+ ["AAGS/SSPDS","SEPAD",2,0,0,0],
+ ["PREF-FORQUILHA","SEPAD",1,0,0,0],
+ ["SUPESP","SEPAD",6,2,0,0],
+ ["CEARAPREV","SEPAD",2,0,0,1],
+ ["SSPDS(SEDE)","SEPAD",3,0,0,0],
+ ["CIOPS-EUSÉBIO","SEPAD",5,0,0,2],
+ ["PREF-VIÇOSA CE","SEPAD",1,0,0,0],
+ ["PREF-CAMOCIM","SEPAD",0,1,0,0],
+ ["CIOPAER-CRATEÚS","SEPAD",2,0,0,0],
+ ["CIOPS-QUIXADA","SEPAD",2,0,0,0],
+ ["CIOPS-ARACATI","SEPAD",2,1,0,0],
+ ["CIOPS-BATURITE","SEPAD",5,0,0,0],
+ ["CIOPS-CAMOCIM","SEPAD",5,0,0,0],
+ ["CIOPS-IGUATU","SEPAD",5,1,0,0],
+ ["CIOPS-TIANGUÁ","SEPAD",9,1,0,0],
+ ["CIOPS-BREJO SAN","SEPAD",6,0,0,0],
+ ["CIOPS-CRATEÚS","SEPAD",10,0,0,0],
+ ["CIOPS-ITAPIPOCA","SEPAD",7,0,0,0],
+ ["CIOPS-CANINDÉ","SEPAD",11,0,0,1],
+ ["CIOPS-CAMPOS SA","SEPAD",4,0,0,0],
+ ["CESB","DS",14,0,1,1],
+ ["CEAB","DS",9,0,0,0],
+ ["HPM","DS",46,3,1,5],
+ ["1ºCRPM","DPGO",42,8,0,12],
+ ["5ºBPM","1ºCRPM",9,3,0,0],
+ ["17ºBPM","1ºCRPM",23,4,0,1],
+ ["18ºBPM","1ºCRPM",8,1,1,0],
+ ["20ºBPM","1ºCRPM",2,1,0,1],
+ ["21ºBPM","1ºCRPM",3,1,0,2],
+ ["6ºBPM","1ºCRPM",9,2,0,0],
+ ["1ªCIA/5ºBPM","5ºBPM",189,52,0,22],
+ ["2ªCIA/5ºBPM","5ºBPM",38,18,2,7],
+ ["3ªCIA/5ºBPM","5ºBPM",70,14,0,3],
+ ["1ªCIA/17ºBPM","17ºBPM",160,39,2,4],
+ ["2ªCIA/17ºBPM","17ºBPM",125,46,3,5],
+ ["1ªCIA/18ºBPM","18ºBPM",146,48,1,6],
+ ["2ªCIA/18ºBPM","18ºBPM",103,36,3,7],
+ ["1ªCIA/20ºBPM","20ºBPM",116,31,7,4],
+ ["2ªCIA/20ºBPM","20ºBPM",112,31,0,12],
+ ["3ªCIA/20ºBPM","20ºBPM",105,21,2,9],
+ ["1ªCIA/21ºBPM","21ºBPM",102,22,3,9],
+ ["2ªCIA/21ºBPM","21ºBPM",197,32,5,15],
+ ["1ªCIA/6ºBPM","6ºBPM",88,32,0,13],
+ ["2ªCIA/6ºBPM","6ºBPM",69,24,5,10],
+ ["3ªCIA/6ºBPM","6ºBPM",71,28,0,5],
+ ["5ºCRPM","DPGO",71,28,2,4],
+ ["8ºBPM","5ºCRPM",2,0,0,1],
+ ["16ºBPM","5ºCRPM",15,0,1,1],
+ ["19ºBPM","5ºCRPM",3,1,0,0],
+ ["22ºBPM","5ºCRPM",57,2,0,1],
+ ["1ªCIA/8ºBPM","8ºBPM",169,45,0,3],
+ ["2ªCIA/8ºBPM","8ºBPM",45,23,1,6],
+ ["1ªCIA/16ºBPM","16ºBPM",138,23,7,9],
+ ["2ªCIA/16ºBPM","16ºBPM",129,15,3,4],
+ ["3ªCIA/16ºBPM","16ºBPM",89,12,2,1],
+ ["1ªCIA/19ºBPM","19ºBPM",102,25,1,6],
+ ["2ªCIA/19ºBPM","19ºBPM",134,17,4,8],
+ ["3ªCIA/19ºBPM","19ºBPM",100,28,1,9],
+ ["1ªCIA/22ºBPM","22ºBPM",95,22,3,8],
+ ["2ªCIA/22ºBPM","22ºBPM",70,18,1,8],
+ ["2ºCRPM","DPGO",19,2,0,1],
+ ["12ºBPM","2ºCRPM",2,0,0,0],
+ ["23ºBPM","2ºCRPM",19,4,0,2],
+ ["26ºBPM","2ºCRPM",2,0,0,5],
+ ["1ªCIA/12ºBPM","12ºBPM",214,33,4,7],
+ ["2ªCIA/12ºBPM","12ºBPM",110,20,1,7],
+ ["1ªCIA/23ºBPM","23ºBPM",95,19,0,2],
+ ["2ªCIA/23ºBPM","23ºBPM",64,11,5,2],
+ ["3ªCIA/23ºBPM","23ºBPM",62,2,0,3],
+ ["4ªCIA/23ºBPM","23ºBPM",64,7,0,7],
+ ["1ªCIA/26ºBPM","26ºBPM",119,22,1,6],
+ ["2ªCIA/26ºBPM","26ºBPM",151,11,1,6],
+ ["6ºCRPM","DPGO",18,2,0,4],
+ ["14ºBPM","6ºCRPM",26,1,0,1],
+ ["15ºBPM","6ºCRPM",25,3,1,4],
+ ["24ºBPM","6ºCRPM",3,3,0,1],
+ ["25ºBPM","6ºCRPM",4,0,1,7],
+ ["1ªCIA/14ºBPM","14ºBPM",186,34,2,7],
+ ["2ªCIA/14ºBPM","14ºBPM",131,22,3,8],
+ ["1ªCIA/15ºBPM","15ºBPM",131,24,1,5],
+ ["2ªCIA/15ºBPM","15ºBPM",95,10,1,7],
+ ["1ªCIA/24ºBPM","24ºBPM",113,28,3,18],
+ ["2ªCIA/24ºBPM","24ºBPM",105,24,0,9],
+ ["1ªCIA/25ºBPM","25ºBPM",90,24,0,10],
+ ["2ªCIA/25ºBPM","25ºBPM",52,9,0,3],
+ ["3ºCRPM","DPGO",8,2,0,0],
+ ["3ºBPM","3ºCRPM",26,4,0,0],
+ ["7ºBPM","3ºCRPM",8,0,0,0],
+ ["27ºBPM","3ºCRPM",11,1,0,9],
+ ["28ºBPM","3ºCRPM",31,2,1,10],
+ ["1ªCIA/3ºBPM","3ºBPM",90,20,0,7],
+ ["2ªCIA/3ºBPM","3ºBPM",72,5,0,12],
+ ["3ªCIA/3ºBPM","3ºBPM",69,8,2,0],
+ ["4ªCIA/3ºBPM","3ºBPM",140,10,1,0],
+ ["1ªCIA/7ºBPM","7ºBPM",133,17,2,5],
+ ["2ªCIA/7ºBPM","7ºBPM",66,8,0,4],
+ ["3ªCIA/7ºBPM","7ºBPM",84,12,0,5],
+ ["1ªCIA/27ºBPM","27ºBPM",124,17,0,8],
+ ["2ªCIA/27ºBPM","27ºBPM",72,10,0,7],
+ ["1ªCIA/28ºBPM","28ºBPM",66,13,0,1],
+ ["2ªCIA/28ºBPM","28ºBPM",63,5,0,3],
+ ["7ºCRPM","DPGO",12,1,0,0],
+ ["4ºBPM","7ºCRPM",2,0,0,0],
+ ["11ºBPM","7ºCRPM",22,2,0,3],
+ ["29ºBPM","7ºCRPM",5,1,0,0],
+ ["1ªCIA/4ºBPM","4ºBPM",149,7,1,20],
+ ["2ªCIA/4ºBPM","4ºBPM",62,9,0,7],
+ ["1ªCIA/11ºBPM","11ºBPM",188,19,1,13],
+ ["2ªCIA/11ºBPM","11ºBPM",83,14,1,8],
+ ["3ªCIA/11ºBPM","11ºBPM",105,1,0,3],
+ ["1ªCIA/29ºBPM","29ºBPM",118,41,3,8],
+ ["2ªCIA/29ºBPM","29ºBPM",80,7,1,1],
+ ["DT-ACARAPE","1ªCIA/29ºBPM",1,0,0,0],
+ ["4ºCRPM","DPGO",12,0,0,0],
+ ["2ºBPM","4ºCRPM",5,0,0,0],
+ ["10ºBPM","4ºCRPM",8,0,0,2],
+ ["13ºBPM","4ºCRPM",41,1,0,0],
+ ["32ºBPM","4ºCRPM",10,1,0,1],
+ ["33ºBPM","4ºCRPM",29,0,0,0],
+ ["34ºBPM","4ºCRPM",12,0,0,1],
+ ["1ªCIA/2ºBPM","2ºBPM",215,17,0,19],
+ ["2ªCIA/2ºBPM","2ºBPM",100,13,0,9],
+ ["3ªCIA/2ºBPM","2ºBPM",141,15,1,17],
+ ["4ªCIA/2ºBPM","2ºBPM",61,10,0,0],
+ ["1ªCIA/10ºBPM","10ºBPM",144,11,4,14],
+ ["2ªCIA/10ºBPM","10ºBPM",44,3,0,3],
+ ["1ªCIA/13ºBPM","13ºBPM",66,9,0,5],
+ ["2ªCIA/13ºBPM","13ºBPM",29,4,0,4],
+ ["3ªCIA/13ºBPM","13ºBPM",32,3,1,2],
+ ["DT-ARNEIROZ","1ªCIA/13ºBPM",1,0,0,0],
+ ["1ªCIA/32ºBPM","32ºBPM",147,15,3,4],
+ ["2ªCIA/32ºBPM","32ºBPM",52,9,0,5],
+ ["1ªCIA/33ºBPM","33ºBPM",100,11,0,6],
+ ["2ªCIA/33ºBPM","33ºBPM",46,2,0,1],
+ ["1ªCIA/34ºBPM","34ºBPM",117,16,0,4],
+ ["2ªCIA/34ºBPM","34ºBPM",74,4,0,6],
+ ["8ºCRPM","DPGO",9,1,0,1],
+ ["1ºBPM","8ºCRPM",8,0,0,0],
+ ["9ºBPM","8ºCRPM",4,2,0,4],
+ ["30ºBPM","8ºCRPM",15,0,0,4],
+ ["31ºBPM","8ºCRPM",5,1,0,1],
+ ["1ªCIA/1ºBPM","1ºBPM",156,29,1,7],
+ ["2ªCIA/1ºBPM","1ºBPM",102,13,2,9],
+ ["1ªCIA/9ºBPM","9ºBPM",93,10,0,10],
+ ["2ªCIA/9ºBPM","9ºBPM",49,11,0,2],
+ ["3ªCIA/9ºBPM","9ºBPM",80,12,0,3],
+ ["4ªCIA/9ºBPM","9ºBPM",54,9,2,1],
+ ["1ªCIA/30ºBPM","30ºBPM",117,20,1,4],
+ ["2ªCIA/30ºBPM","30ºBPM",67,9,0,5],
+ ["DT-ITAIÇABA","1ªCIA/30ºBPM",2,0,0,0],
+ ["1ªCIA/31ºBPM","31ºBPM",91,22,3,6],
+ ["2ªCIA/31ºBPM","31ºBPM",50,3,0,1],
+ ["DT-ERERÊ","1ªCIA/31ºBPM",0,0,0,1],
+ ["CPE","DPGO",12,6,0,1],
+ ["BPMA","CPE",6,1,0,2],
+ ["BPTUR","CPE",15,4,0,0],
+ ["BPRE","CPE",36,6,2,1],
+ ["BPGEP","CPE",38,6,0,6],
+ ["COPAC","CPE",37,1,1,0],
+ ["1ªCIA/BPMA","BPMA",138,16,2,8],
+ ["2ªCIA/BPMA","BPMA",49,7,0,2],
+ ["3ªCIA/BPMA","BPMA",27,3,0,0],
+ ["1ªCIA/BPTUR","BPTUR",194,27,3,9],
+ ["2ªCIA/BPTUR","BPTUR",58,2,0,3],
+ ["3ªCIA/BPTUR","BPTUR",90,8,0,3],
+ ["4ªCIA/BPTUR","BPTUR",65,11,0,2],
+ ["5ªCIA/BPTUR","BPTUR",38,4,0,0],
+ ["1ªCIA/BPRE","BPRE",191,9,0,7],
+ ["2ªCIA/BPRE","BPRE",323,31,0,13],
+ ["1ªCIA/BPGEP","BPGEP",115,17,3,20],
+ ["2ªCIA/BPGEP","BPGEP",97,12,2,19],
+ ["3ªCIA/BPGEP","BPGEP",60,6,0,9],
+ ["4ªCIA/BPGEP","BPGEP",40,5,0,6],
+ ["5ªCIA/BPGEP","BPGEP",37,43,1,9],
+ ["1ªCIA/COPAC","COPAC",99,4,0,3],
+ ["2ªCIA/COPAC","COPAC",71,1,0,2],
+ ["3ªCIA/COPAC","COPAC",74,12,0,3],
+ ["4ªCIA/COPAC","COPAC",23,2,0,0],
+ ["5ªCIA/COPAC","COPAC",24,2,1,0],
+ ["CPCHOQUE","DPGO",5,0,0,0],
+ ["RPMONT","CPCHOQUE",2,0,1,1],
+ ["1BPCHOQUE-CDC","CPCHOQUE",11,0,0,0],
+ ["2BPCHOQUE-COTAM","CPCHOQUE",107,7,0,0],
+ ["3BPCHOQUE-BOPE","CPCHOQUE",7,2,0,1],
+ ["4BPCHOQUE-BEPI","CPCHOQUE",90,4,0,3],
+ ["1ºESQ/RPMONT","RPMONT",40,11,0,0],
+ ["2ºESQ/RPMONT","RPMONT",62,12,0,8],
+ ["1CIA/BPCHOQ-CDC","1BPCHOQUE-CDC",59,8,1,0],
+ ["2CIA/BPCHOQ-GPA","1BPCHOQUE-CDC",138,6,1,9],
+ ["3CIA/BPCHOQ-PE","1BPCHOQUE-CDC",95,6,0,3],
+ ["4CIA/BPCHOQ","1BPCHOQUE-CDC",52,6,2,5],
+ ["1ªCIA/COTAM","2BPCHOQUE-COTAM",65,0,1,0],
+ ["2ªCIA/COTAM","2BPCHOQUE-COTAM",99,0,1,1],
+ ["1ªCIA/BOPE-OE","3BPCHOQUE-BOPE",27,6,0,0],
+ ["2ªCIA/BOPE-IT","3BPCHOQUE-BOPE",32,3,0,0],
+ ["1ªCIA/BEPI","4BPCHOQUE-BEPI",112,5,0,0],
+ ["2ªCIA/BEPI","4BPCHOQUE-BEPI",77,9,0,0],
+ ["3ªCIA/BEPI","4BPCHOQUE-BEPI",84,10,0,1],
+ ["4ªCIA/BEPI","4BPCHOQUE-BEPI",81,8,0,0],
+ ["CPRAIO","DPGO",4,1,0,2],
+ ["1ºBPRAIO","CPRAIO",9,3,0,0],
+ ["2ºBPRAIO","CPRAIO",2,0,0,0],
+ ["3ºBPRAIO","CPRAIO",1,1,0,0],
+ ["4ºBPRAIO","CPRAIO",2,1,0,0],
+ ["5ºBPRAIO","CPRAIO",4,0,0,0],
+ ["6ºBPRAIO","CPRAIO",2,0,0,0],
+ ["7ºBPRAIO","CPRAIO",2,0,0,0],
+ ["8ºBPRAIO","CPRAIO",0,1,0,0],
+ ["9ºBPRAIO","CPRAIO",1,0,0,0],
+ ["1ªCIA/1ºBPRAIO","1ºBPRAIO",252,23,2,1],
+ ["2ªCIA/1ºBPRAIO","1ºBPRAIO",130,15,1,4],
+ ["3ªCIA/1ºBPRAIO","1ºBPRAIO",131,9,1,2],
+ ["1ªCIA/2ºBPRAIO","2ºBPRAIO",142,8,0,2],
+ ["2ªCIA/2ºBPRAIO","2ºBPRAIO",26,1,2,0],
+ ["1PEL-1CIA/2RAIO","1ªCIA/2ºBPRAIO",26,4,0,0],
+ ["1PEL-2CIA/2RAIO","2ªCIA/2ºBPRAIO",26,0,0,0],
+ ["2PEL-2CIA/2RAIO","2ªCIA/2ºBPRAIO",24,1,0,0],
+ ["1ªCIA/3ºBPRAIO","3ºBPRAIO",60,5,0,1],
+ ["2ªCIA/3ºBPRAIO","3ºBPRAIO",30,3,0,1],
+ ["3ªCIA/3ºBPRAIO","3ºBPRAIO",35,3,0,0],
+ ["1PEL-1CIA/3RAIO","1ªCIA/3ºBPRAIO",29,2,0,0],
+ ["2PEL-1CIA/3RAIO","1ªCIA/3ºBPRAIO",22,3,0,0],
+ ["1PEL-2CIA/3RAIO","2ªCIA/3ºBPRAIO",27,3,0,0],
+ ["2PEL-2CIA/3RAIO","2ªCIA/3ºBPRAIO",21,2,0,0],
+ ["1PEL-3CIA/3RAIO","3ªCIA/3ºBPRAIO",23,2,0,0],
+ ["2PEL-3CIA/3RAIO","3ªCIA/3ºBPRAIO",23,3,0,0],
+ ["1ªCIA/4ºBPRAIO","4ºBPRAIO",63,5,0,0],
+ ["2ªCIA/4ºBPRAIO","4ºBPRAIO",30,3,0,0],
+ ["3ªCIA/4ºBPRAIO","4ºBPRAIO",26,3,0,0],
+ ["4ªCIA/4ºBPRAIO","4ºBPRAIO",22,0,0,0],
+ ["1PEL-1CIA/4RAIO","1ªCIA/4ºBPRAIO",22,1,0,0],
+ ["2PEL-1CIA/4RAIO","1ªCIA/4ºBPRAIO",15,2,0,0],
+ ["3PEL-1CIA/4RAIO","1ªCIA/4ºBPRAIO",20,1,0,0],
+ ["1PEL-2CIA/4RAIO","2ªCIA/4ºBPRAIO",25,0,0,1],
+ ["1PEL-3CIA/4RAIO","3ªCIA/4ºBPRAIO",24,2,0,1],
+ ["2PEL-3CIA/4RAIO","3ªCIA/4ºBPRAIO",22,0,0,0],
+ ["3PEL-3CIA/4RAIO","3ªCIA/4ºBPRAIO",20,2,0,0],
+ ["1PEL-4CIA/4RAIO","4ªCIA/4ºBPRAIO",24,2,0,0],
+ ["2PEL-4CIA/4RAIO","4ªCIA/4ºBPRAIO",23,0,0,0],
+ ["3PEL-4CIA/4RAIO","4ªCIA/4ºBPRAIO",18,0,0,0],
+ ["1ªCIA/5ºBPRAIO","5ºBPRAIO",76,2,0,5],
+ ["2ªCIA/5ºBPRAIO","5ºBPRAIO",42,3,0,1],
+ ["3ªCIA/5ºBPRAIO","5ºBPRAIO",34,3,1,0],
+ ["4ªCIA/5ºBPRAIO","5ºBPRAIO",28,2,0,0],
+ ["5ªCIA/5ºBPRAIO","5ºBPRAIO",31,3,0,1],
+ ["1PEL-1CIA/5RAIO","1ªCIA/5ºBPRAIO",20,2,0,0],
+ ["2PEL-1CIA/5RAIO","1ªCIA/5ºBPRAIO",17,2,0,3],
+ ["3PEL-1CIA/5RAIO","1ªCIA/5ºBPRAIO",23,0,0,0],
+ ["1PEL-2CIA/5RAIO","2ªCIA/5ºBPRAIO",27,5,0,0],
+ ["2PEL-2CIA/5RAIO","2ªCIA/5ºBPRAIO",27,2,0,0],
+ ["3PEL-2CIA/5RAIO","2ªCIA/5ºBPRAIO",23,1,0,0],
+ ["4PEL-2CIA/5RAIO","2ªCIA/5ºBPRAIO",20,3,0,0],
+ ["1PEL-3CIA/5RAIO","3ªCIA/5ºBPRAIO",20,2,0,0],
+ ["1PEL-4CIA/5RAIO","4ªCIA/5ºBPRAIO",25,1,0,1],
+ ["2PEL-4CIA/5RAIO","4ªCIA/5ºBPRAIO",22,2,0,0],
+ ["1PEL-5CIA/5RAIO","5ªCIA/5ºBPRAIO",23,1,0,1],
+ ["2PEL-5CIA/5RAIO","5ªCIA/5ºBPRAIO",22,0,0,0],
+ ["1ªCIA/6ºBPRAIO","6ºBPRAIO",41,1,1,1],
+ ["2ªCIA/6ºBPRAIO","6ºBPRAIO",85,3,0,1],
+ ["3ªCIA/6ºBPRAIO","6ºBPRAIO",45,4,0,0],
+ ["4ªCIA/6ºBPRAIO","6ºBPRAIO",37,0,0,0],
+ ["1PEL-1CIA/6RAIO","1ªCIA/6ºBPRAIO",51,0,0,0],
+ ["2PEL-1CIA/6RAIO","1ªCIA/6ºBPRAIO",32,5,0,1],
+ ["1PEL-3CIA/6RAIO","3ªCIA/6ºBPRAIO",27,4,0,0],
+ ["2PEL-3CIA/6RAIO","3ªCIA/6ºBPRAIO",25,0,0,0],
+ ["1PEL-4CIA/6RAIO","4ªCIA/6ºBPRAIO",27,4,0,0],
+ ["2PEL-4CIA/6RAIO","4ªCIA/6ºBPRAIO",28,2,0,0],
+ ["3PEL-4CIA/6RAIO","4ªCIA/6ºBPRAIO",25,0,0,0],
+ ["1ªCIA/7ºBPRAIO","7ºBPRAIO",43,4,0,0],
+ ["2ªCIA/7ºBPRAIO","7ºBPRAIO",43,6,0,0],
+ ["3ªCIA/7ºBPRAIO","7ºBPRAIO",31,2,0,0],
+ ["1PEL-1CIA/7RAIO","1ªCIA/7ºBPRAIO",29,2,0,0],
+ ["3PEL-1CIA/7RAIO","1ªCIA/7ºBPRAIO",24,4,0,0],
+ ["1PEL-2CIA/7RAIO","2ªCIA/7ºBPRAIO",22,1,1,0],
+ ["1PEL-3CIA/7RAIO","3ªCIA/7ºBPRAIO",18,2,0,0],
+ ["2PEL-3CIA/7RAIO","3ªCIA/7ºBPRAIO",23,0,0,0],
+ ["1ªCIA/8ºBPRAIO","8ºBPRAIO",39,4,0,1],
+ ["2ªCIA/8ºBPRAIO","8ºBPRAIO",24,0,0,0],
+ ["1PEL-1CIA/8RAIO","1ªCIA/8ºBPRAIO",24,4,0,0],
+ ["2PEL-1CIA/8RAIO","1ªCIA/8ºBPRAIO",25,3,0,0],
+ ["3PEL-1CIA/8RAIO","1ªCIA/8ºBPRAIO",19,4,0,0],
+ ["1PEL-2CIA/8RAIO","2ªCIA/8ºBPRAIO",23,1,0,0],
+ ["2PEL-2CIA/8RAIO","2ªCIA/8ºBPRAIO",18,2,0,0],
+ ["3PEL-2CIA/8RAIO","2ªCIA/8ºBPRAIO",16,4,0,0],
+ ["4PEL-2CIA/8RAIO","2ªCIA/8ºBPRAIO",19,2,0,0],
+ ["1ªCIA/9ºBPRAIO","9ºBPRAIO",28,3,0,0],
+ ["2ªCIA/9ºBPRAIO","9ºBPRAIO",29,0,0,0],
+ ["1PEL-1CIA/9RAIO","1ªCIA/9ºBPRAIO",17,2,0,0],
+ ["2PEL-1CIA/9RAIO","1ªCIA/9ºBPRAIO",18,1,0,0],
+ ["3PEL-1CIA/9RAIO","1ªCIA/9ºBPRAIO",19,1,0,0],
+ ["1PEL-2CIA/9RAIO","2ªCIA/9ºBPRAIO",25,3,0,0],
+ ["2PEL-2CIA/9RAIO","2ªCIA/9ºBPRAIO",12,0,0,0],
+ ["3PEL-2CIA/9RAIO","2ªCIA/9ºBPRAIO",22,0,0,0]
+];
 const directOffices={
   "CODIP": "Coordenadoria de Desenvolvimento Institucional e Planejamento",
   "COLOG": "Comando Logístico",
@@ -91,10 +590,10 @@ const directOffices={
   "CPO": "Célula de Promoção dos Oficiais",
   "CPP": "Célula de Promoção de Praças"
 };
-// Vínculos intermediários sem linha de efetivo próprio na base de 10/12.
+// Vínculos intermediários sem linha de efetivo próprio na base de 28/12.
 // Organograma PMCE, itens 26.1 e 28.3: https://www.pm.ce.gov.br/organograma-pmce/
 const superior=new Map([['CEAP','DS'],['CEMS','COGEIC']]);
-for(const [name,,parent] of assignments)superior.set(name,parent);
+for(const [name,parent] of assignments)superior.set(name,parent);
 function administrativeOffice(name){
  const visited=new Set();
  for(let current=name;current&&!visited.has(current);current=superior.get(current)){
@@ -105,64 +604,143 @@ function administrativeOffice(name){
  }
  return null;
 }
-const units=assignments.map(([name,num,parent])=>{
+
+const units=assignments.map(([name,parent,available,temp,light,perm])=>{
  const office=administrativeOffice(name);
- return [name,num,Number(office!==null),parent,office];
+ const total=available+temp+light;
+ return {name,parent,available,temp,light,perm,total,office,area:Number(office!==null),
+   rate:total?temp/total:null,readyRate:total?available/total:null};
 });
 const el=id=>document.getElementById(id);
 const number=n=>n.toLocaleString('pt-BR');
-const count=items=>items.reduce((n,item)=>n+item[1],0);
-const total=count(units);
-el('total').textContent=number(total);
-['op','adm'].forEach((id,i)=>{
- const n=count(units.filter(r=>r[2]===i));
- el(id).textContent=number(n);
- el(id+'Pct').textContent=(n/total).toLocaleString('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
- if(!i)document.querySelector('.ring').style.setProperty('--op',n/total*100+'%');
-});
+const percent=n=>n===null?'—':n.toLocaleString('pt-BR',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2});
+const count=(items,key)=>items.reduce((sum,item)=>sum+item[key],0);
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,'');
-let group=-1,descending=true;
+const views={
+ total:['Total','do efetivo','Efetivo total sem os indisponíveis definitivos.'],
+ available:['Disponíveis','dos disponíveis'],
+ temp:['Temporários','dos temporários'],
+ light:['Serviços leves','em serviços leves'],
+ perm:['Definitivos','dos definitivos','Consulta separada. Os indisponíveis definitivos não entram no efetivo total.']
+};
+const titles={total:'Efetivo total',available:'Disponíveis',temp:'Indisp. temporários',light:'Serviços leves',perm:'Indisp. definitivos',rate:'% indisp. temporários',readyRate:'% disponível'};
+const viewButtons=document.querySelectorAll('[data-view]');
 const filters=document.querySelectorAll('[data-f]');
-function render(){
- const q=norm(el('query').value);
+let view='total',group=-1,sortKey='total',descending=true;
+const base=count(units,'total');
+function overview(key){
+ view=sortKey=key;
+ descending=true;
+ const n=count(units,key);
+ viewButtons.forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.view===key)));
+ el('viewName').textContent=views[key][0];
+ el('total').textContent=number(n);
+ const notes={available:'estão disponíveis',temp:'estão temporariamente indisponíveis',light:'estão em serviços leves'};
+ el('context').textContent=views[key][2]||percent(n/base)+' do efetivo total '+notes[key]+'.';
+ document.querySelectorAll('.basis').forEach(label=>label.textContent=views[key][1]);
+ ['op','adm'].forEach((id,area)=>{
+  const value=count(units.filter(r=>r.area===area),key);
+  el(id).textContent=number(value);
+  el(id+'Pct').textContent=percent(value/n);
+  if(!area)document.querySelector('.ring').style.setProperty('--op',value/n*100+'%');
+ });
+}
+viewButtons.forEach(btn=>{
+ btn.querySelector('b').textContent=number(count(units,btn.dataset.view));
+ btn.onclick=()=>overview(btn.dataset.view);
+});
+function sortedRows(q){
  const byOffice=Object.hasOwn(directOffices,q);
- const data=units.filter(([name,,area,,office])=>(group<0||group===area)&&
-   (byOffice ? office===q : norm(name).includes(q)||(office&&norm(directOffices[office]).includes(q))));
- if(!descending)data.sort((a,b)=>a[1]-b[1]);
- const n=count(data);
+ const rows=units.filter(({name,office,area})=>(group<0||group===area)&&
+  (byOffice?office===q:norm(name).includes(q)||(office&&norm(directOffices[office]).includes(q))));
+ return rows.sort((a,b)=>{
+  const x=a[sortKey],y=b[sortKey];
+  if(x===null||y===null)return (x===null)-(y===null);
+  return (descending?y-x:x-y)||b[view]-a[view]||a.name.localeCompare(b.name,'pt-BR',{numeric:true});
+ });
+}
+function render(){
+ const data=sortedRows(norm(el('query').value));
+ const n=count(data,view);
  el('count').textContent=number(data.length)+(data.length===1?' unidade':' unidades');
- el('sum').textContent=number(n)+(n===1?' policial':' policiais');
- el('empty').hidden=!!data.length;
- el('rows').replaceChildren(...data.map(([name,num,admin,parent,office])=>{
-   const tr=document.createElement('tr');
-   if(admin)tr.className='admin';
-   [name,parent,admin?'Administrativo':'Operacional',number(num)].forEach(value=>{tr.insertCell().textContent=value});
-   if(admin){
-     const desc=document.createElement('small');
-     desc.textContent=office===name ? directOffices[office] : 'Vínculo administrativo: '+office;
-     tr.cells[0].append(desc);
+ el('sum').textContent=titles[view]+' • '+number(n)+(n===1?' policial':' policiais');
+ el('empty').hidden=data.length>0;
+ el('rank').setAttribute('aria-pressed',String(sortKey==='rate'&&descending));
+ const keys=[view,...Object.keys(titles).filter(k=>k!==view)];
+ const header=el('columns');
+ header.replaceChildren();
+ for(const title of ['Unidade','Superior','Grupo',...keys]){
+  const th=document.createElement('th');
+  th.scope='col';
+  if(!Object.hasOwn(titles,title))th.textContent=title;
+  else{
+   const btn=document.createElement('button');
+   btn.textContent=titles[title];
+   if(title===view)th.className='metric';
+   if(title===sortKey){
+    th.setAttribute('aria-sort',descending?'descending':'ascending');
+    btn.textContent+=descending?' ▾':' ▴';
    }
-   return tr;
+   btn.onclick=()=>{
+    descending=sortKey===title?!descending:true;
+    sortKey=title;
+    render();
+    header.querySelector('[aria-sort] button').focus({preventScroll:true});
+   };
+   th.append(btn);
+  }
+  header.append(th);
+ }
+ el('rows').replaceChildren(...data.map(r=>{
+  const tr=document.createElement('tr');
+  if(r.area)tr.className='admin';
+  const first=tr.insertCell();
+  first.textContent=r.name;
+  const desc=document.createElement('small');
+  desc.textContent=r.office===r.name?directOffices[r.name]:(r.office?'Adm. • '+r.office:'Operacional');
+  desc.className='sub';
+  first.append(desc);
+  tr.insertCell().textContent=r.parent;
+  tr.insertCell().textContent=r.area?'Administrativo':'Operacional';
+  keys.forEach(k=>{
+   const td=tr.insertCell();
+   td.textContent=k==='rate'||k==='readyRate'?percent(r[k]):number(r[k]);
+   if(k===view)td.className='metric';
+  });
+  return tr;
  }));
  document.querySelector('.scroll').scrollTop=0;
 }
+el('rank').onclick=()=>{
+ sortKey=sortKey==='rate'&&descending?view:'rate';
+ descending=true;
+ render();
+ const pane=document.querySelector('.scroll');
+ pane.scrollLeft=sortKey==='rate'?pane.scrollWidth:0;
+};
 filters.forEach(btn=>btn.onclick=()=>{
  group=Number(btn.dataset.f);
  filters.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
  render();
 });
 el('query').oninput=render;
-el('sort').onclick=()=>{
- descending=!descending;
- el('order').setAttribute('aria-sort',descending?'descending':'ascending');
- document.querySelector('#sort svg').style.transform=descending?'none':'rotate(180deg)';
+el('open').onclick=()=>{
+ group=-1;
+ el('query').value='';
+ filters.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f==='-1')));
+ sortKey=view;
+ descending=true;
  render();
+ el('detail').showModal();
+ document.querySelector('.scroll').scrollLeft=0;
 };
-el('open').onclick=()=>{render();el('detail').showModal()};
 el('close').onclick=()=>el('detail').close();
 el('detail').onclick=e=>{
  if(e.target!==el('detail'))return;
  const r=e.target.getBoundingClientRect();
  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close();
 };
-</script></body></html>
+overview('total');
+</script>
+</body>
+</html>
